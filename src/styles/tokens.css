@@ -1,0 +1,26 @@
+/* Design tokens, measured from the live site. Page CSS exported from Framer still carries literal values;
+   use these for anything new, and swap literals over as sections are redesigned. */
+:root {
+  --color-ink: #212324;
+  --color-body: rgb(65, 68, 73);
+  --color-muted: rgb(117, 117, 117);
+  --color-page: rgb(254, 254, 254);
+  --color-hero: rgb(250, 250, 250);
+  --color-card: rgb(246, 246, 246);
+  --color-control: rgb(238, 238, 238);
+  --color-line: rgb(226, 226, 226);
+
+  --font-display: "Instrument Serif", "Instrument Serif Placeholder", serif;
+  --font-body: "Geist", "Geist Placeholder", sans-serif;
+  --font-ui: "Inter", "Inter Placeholder", sans-serif;
+
+  --radius-sm: 4px;
+  --radius-image: 12px;
+  --radius-panel: 16px;
+  --radius-card: 24px;
+  --radius-hero: 32px;
+  --radius-pill: 999px;
+
+  --page-gutter: 72px;      /* 5% of 1440 */
+  --page-width: 1296px;
+}

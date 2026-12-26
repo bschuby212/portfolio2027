@@ -1,0 +1,7 @@
+/* FAQ rows. Open layout comes from the .framer-v-12temxj rules in the page CSS. */
+[data-c="faq"] .framer-Wsd83 { cursor: pointer; overflow: hidden; }
+[data-c="faq"] .framer-osmw8q, [data-c="faq"] .framer-1x5a0ml { transition: transform .35s, width .35s, height .35s; }
+[data-c="faq"] .is-open .framer-osmw8q, [data-c="faq"] .is-open .framer-1x5a0ml { transform: rotate(90deg) !important; }
+[data-c="faq"] .is-open .framer-edpng3 { opacity: 1 !important; transform: none !important; transition: opacity .3s .15s; }
+[data-c="faq"] .is-open .framer-1ar9jyo { --extracted-r6o4lv: rgba(65, 68, 73, .8) !important; }
+[data-c="faq"] .is-open .framer-1ar9jyo .framer-text { --framer-font-family: "Geist", "Geist Placeholder", sans-serif; }

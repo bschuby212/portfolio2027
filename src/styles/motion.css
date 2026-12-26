@@ -1,0 +1,12 @@
+/* Entrance animation start state. main.js plays it; if the script never runs, CSS shows the page anyway. */
+.js [data-appear], .js [data-appear-inview] { opacity: .001; animation: appear-fallback 0s 4s forwards; }
+.js [data-appear].is-in, .js [data-appear-inview].is-in { opacity: 1; animation: none; }
+@keyframes appear-fallback { to { opacity: 1; } }
+
+@keyframes lets-talk-spin { from { transform: rotateY(-90deg); } to { transform: rotateY(-450deg); } }
+[data-c="lets-talk"] .framer-adreij { animation: lets-talk-spin 4s linear infinite; }
+[data-c="lets-talk"] .framer-1lxs0vr { transition: transform .4s cubic-bezier(.3, 1.3, .5, 1); }
+[data-c="lets-talk"]:hover .framer-1lxs0vr { transform: perspective(500px) scale(1.05) !important; }
+@media (prefers-reduced-motion: reduce) {
+  [data-c="lets-talk"] .framer-adreij { animation: none; }
+}

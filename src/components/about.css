@@ -1,0 +1,12 @@
+/* About page objects: albums, books, games, two truths and a lie. */
+[data-c="album"] .framer-1dw42cn, [data-c="album"] .framer-ornci1 { transition: left .5s cubic-bezier(.3, 1.2, .5, 1); cursor: pointer; }
+[data-c="album"] .framer-abzop1 { transition: transform .5s; }
+[data-c="album"] .framer-y3gpu-container { transition: opacity .3s, right .3s; }
+[data-c="album"].hover .framer-y3gpu-container, [data-c="album"].framer-v-is0x3f .framer-y3gpu-container { opacity: 1 !important; }
+[data-c="album"].framer-v-is0x3f .framer-abzop1 { transform: none !important; }
+
+[data-c="game"], [data-c="game"] * { transition: width .5s cubic-bezier(.2, .9, .3, 1), transform .5s cubic-bezier(.2, .9, .3, 1), left .5s, right .5s, top .5s, bottom .5s, opacity .3s; }
+[data-c="game"] [data-framer-name="Text"][hidden] { display: none; }
+
+[data-c="truth-card"] [data-reveal][hidden] { display: none; }
+[data-c="truth-card"] { cursor: pointer; }

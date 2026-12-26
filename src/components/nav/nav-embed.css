@@ -1,0 +1,62 @@
+/* The nav as it sits on the live site: the portfoliomusic /embed styles, scoped to the header slot. */
+[data-nav-slot] .pn-root {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  z-index: 9999 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0.55rem 1rem 0 !important;
+  gap: 0.85rem !important;
+  transform: none !important;
+  will-change: auto !important;
+  overflow: visible !important;
+  clip-path: none !important;
+  contain: none !important;
+  pointer-events: none;
+  align-items: flex-start !important;
+}
+
+[data-nav-slot] .pn,
+[data-nav-slot] .pn-music {
+  pointer-events: auto;
+  overflow: visible !important;
+  clip-path: none !important;
+  contain: none !important;
+}
+
+/*
+ * Embed: keep a visible filled-glass edge on #fff.
+ * Soft outer shadow only (tight) so it still reads without clipping hard.
+ */
+[data-nav-slot] .pn,
+[data-nav-slot] .pn-root .mp[data-embedded="true"],
+[data-nav-slot] .pn-root .mp[data-embedded="true"][data-playing="true"]:not([data-expanded="true"]),
+[data-nav-slot] .mp[data-embedded="true"]:not([data-expanded="true"]) {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 -1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 0 0 0.5px rgba(0, 0, 0, 0.04),
+    0 2px 8px rgba(0, 0, 0, 0.045) !important;
+  filter: none !important;
+}
+
+[data-nav-slot] .pn-root .mp[data-embedded="true"][data-expanded="true"],
+[data-nav-slot] .mp[data-embedded="true"][data-expanded="true"] {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.78) inset,
+    0 -1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 0 0 0.5px rgba(0, 0, 0, 0.04),
+    0 3px 10px rgba(0, 0, 0, 0.05) !important;
+  filter: none !important;
+}
+
+[data-nav-slot] .mp[data-embedded="true"] {
+  top: 0 !important;
+  bottom: auto !important;
+  transform-origin: top left !important;
+}

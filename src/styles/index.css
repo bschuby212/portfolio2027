@@ -1,0 +1,13 @@
+/* Everything every page loads. Page layout lives in ./pages/<page>.css, linked after this file. */
+@import './tokens.css';
+@import './fonts.css';
+@import './base.css';
+@import './motion.css';
+@import '../components/button.css';
+@import '../components/header.css';
+@import '../components/compare.css';
+@import '../components/faq.css';
+@import '../components/about.css';
+@import '../components/next-menu.css';
+
+html body { background: var(--color-page); }

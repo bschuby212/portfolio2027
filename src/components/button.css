@@ -1,0 +1,10 @@
+/* Buttons. JS adds .hover (the order swap needs it); these are the colour changes the live site makes. */
+[data-c="button"], [data-c="button"] * { transition: background-color .3s, color .3s, border-color .3s, fill .3s, stroke .3s; }
+[data-c="button"].framer-T4BmE.framer-v-a7mxuz.hover, [data-c="button"].framer-T4BmE.framer-v-mnymds.hover { background-color: rgba(65, 68, 73, .05) !important; }
+[data-c="button"].framer-v-a7mxuz.hover .framer-13c7h3x {
+  --border-bottom-width: 1px !important; --border-left-width: 1px !important; --border-right-width: 1px !important; --border-top-width: 1px !important;
+  --border-color: rgb(65, 68, 73) !important; --border-style: solid !important;
+  background-color: rgba(0, 0, 0, 0) !important;
+}
+[data-c="button"].framer-v-a7mxuz.hover .framer-2ecby2 { --21h8s6: rgb(65, 68, 73) !important; }
+[data-c="button"].framer-v-a7mxuz.hover .framer-46ung3 { --extracted-r6o4lv: rgb(65, 68, 73) !important; }

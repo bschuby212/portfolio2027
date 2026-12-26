@@ -1,0 +1,875 @@
+.mp {
+  position: fixed;
+  right: 1.25rem;
+  z-index: 80;
+  width: 9.2rem;
+  color: #212324;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  user-select: none;
+  transition:
+    width 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+    border-radius 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 0.38s ease,
+    transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Music pill sits 16px beside the nav; morphs wider/taller down and to the right. */
+.mp[data-embedded="true"] {
+  --pn-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  position: relative;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  z-index: 2;
+  flex-shrink: 0;
+  width: 6.6rem;
+  box-sizing: border-box;
+  height: 56px;
+  min-height: 56px;
+  max-height: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #212324;
+  background-color: rgba(250, 249, 246, 0.52);
+  background-image: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.48) 55%,
+    rgba(255, 255, 255, 0.64) 100%
+  );
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 -1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 0 0 0.5px rgba(0, 0, 0, 0.04),
+    0 3px 10px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(64px) saturate(150%);
+  -webkit-backdrop-filter: blur(64px) saturate(150%);
+  transform-origin: top left;
+  isolation: isolate;
+  transition:
+    width 0.42s var(--pn-ease),
+    min-height 0.42s var(--pn-ease),
+    border-radius 0.42s var(--pn-ease),
+    box-shadow 0.42s ease,
+    background 0.3s ease,
+    padding 0.42s var(--pn-ease);
+}
+
+.mp[data-embedded="true"][data-expanded="true"] {
+  /* Match nav bar height; tightened after removing expand chevron. */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(calc(15.5rem + 24px), calc(100vw - 2rem));
+  height: 56px;
+  min-height: 56px;
+  max-height: 56px;
+  border-radius: 1.15rem;
+  background-color: rgba(250, 249, 246, 0.82);
+  background-image: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.78) inset,
+    0 -1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 0 0 0.5px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.06);
+  padding: 0;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.mp[data-embedded="true"][data-playing="true"]:not([data-expanded="true"]) {
+  /* Extra width so 16px right pad isn’t clipped by overflow:hidden. */
+  width: calc(8.1rem + 16px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 -1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 0 0 0.5px rgba(0, 0, 0, 0.04),
+    0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mp[data-embedded="true"] {
+    background: #f3f2ee;
+    border-color: rgba(0, 0, 0, 0.08);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .mp[data-embedded="true"] {
+    background: #f2f1ed;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@keyframes mp-disc-live {
+  0% {
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+      0 0 0 0 rgba(15, 15, 15, 0.16);
+  }
+  70% {
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+      0 0 0 6px rgba(15, 15, 15, 0);
+  }
+  100% {
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+      0 0 0 0 rgba(15, 15, 15, 0);
+  }
+}
+
+.mp[data-expand="up"] {
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  top: auto;
+  transform-origin: bottom right;
+}
+
+.mp[data-expand="down"] {
+  top: calc(1.25rem + env(safe-area-inset-top, 0px));
+  bottom: auto;
+  transform-origin: top right;
+}
+
+/* Embedded beside-nav player: collapsed in-flow; expanded overlays from slot. */
+.mp[data-embedded="true"][data-expand="down"]:not([data-expanded="true"]),
+.mp[data-embedded="true"][data-expand="up"]:not([data-expanded="true"]) {
+  top: auto;
+  bottom: auto;
+  right: auto;
+  transform-origin: top left;
+}
+
+.mp[data-embedded="true"][data-expanded="true"][data-expand="down"],
+.mp[data-embedded="true"][data-expanded="true"][data-expand="up"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+  transform-origin: top left;
+}
+
+.mp[data-expanded="true"] {
+  width: min(21.25rem, calc(100vw - 2rem));
+  border-radius: 1rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.mp[data-playing="true"] {
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.02);
+}
+
+.mp-collapsed {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  height: 2.5rem;
+  padding: 0 0.5rem;
+  max-height: 2.5rem;
+  opacity: 1;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    max-height 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.22s ease,
+    padding 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Fill the 56px pill so clicks on glass padding still expand. */
+.mp[data-embedded="true"]:not([data-expanded="true"]) .mp-collapsed {
+  height: 100%;
+  max-height: none;
+  min-height: 56px;
+  padding: 0 0.55rem;
+  box-sizing: border-box;
+}
+
+.mp[data-embedded="true"][data-playing="true"]:not([data-expanded="true"]) .mp-collapsed {
+  padding-right: 16px;
+}
+
+.mp[data-expanded="true"] .mp-collapsed {
+  max-height: 0;
+  opacity: 0;
+  padding: 0 0.3rem;
+  pointer-events: none;
+}
+
+.mp-icon-btn,
+.mp-ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  transition:
+    background 0.18s ease,
+    transform 0.16s ease,
+    opacity 0.18s ease;
+}
+
+.mp-icon-btn:hover,
+.mp-ctrl:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.mp-icon-btn:active,
+.mp-ctrl:active {
+  transform: scale(0.92);
+}
+
+.mp-icon-btn:disabled,
+.mp-ctrl:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+  transform: none;
+  background: transparent;
+}
+
+.mp-icon-btn {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.mp-ctrl {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.mp-ctrl-play {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: #111;
+  color: #fff;
+}
+
+.mp-ctrl-play:hover {
+  background: #222;
+  color: #fff;
+}
+
+.mp-ctrl-play:disabled {
+  background: rgba(0, 0, 0, 0.08);
+  color: rgba(0, 0, 0, 0.35);
+}
+
+/*
+ * Simple circular album preview. No clip-path/mask stacks (those glitched
+ * some tracks under glass). Spin the same element that clips — spinning a
+ * child under backdrop-filter breaks overflow+border-radius (square-in-circle).
+ * Ring spins with the art; reliability over a static stroke.
+ */
+.mp-disc-shell {
+  position: relative;
+  display: block;
+  width: 1.45rem;
+  height: 1.45rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+  background: #f0efec;
+  transform-origin: center center;
+}
+
+.mp-disc {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f0efec;
+}
+
+.mp-disc::after {
+  content: "";
+  position: absolute;
+  inset: 50%;
+  width: 0.28rem;
+  height: 0.28rem;
+  margin: -0.14rem 0 0 -0.14rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  z-index: 1;
+}
+
+.mp-disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+.mp-disc-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a1a1a1;
+  border-radius: 50%;
+}
+
+/* Spin the clipping shell so the circle stays intact while playing. */
+.mp[data-playing="true"] .mp-disc-shell {
+  animation: mp-spin 3.2s linear infinite;
+}
+
+.mp-collapsed-play,
+.mp-collapsed-shuffle {
+  /* Match pause control: same hit size, ink color, crisp glyph. */
+  width: 1.65rem;
+  height: 1.65rem;
+  color: #212324;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  transition:
+    background 0.18s ease,
+    opacity 0.18s ease,
+    box-shadow 0.3s ease;
+}
+
+.mp-collapsed-play svg,
+.mp-collapsed-shuffle svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  transform: translateZ(0);
+}
+
+/* Soft ring only — avoid scaling the pause glyph (looks blurry). */
+.mp[data-playing="true"] .mp-collapsed-play {
+  animation: mp-play-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes mp-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mp-play-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(17, 17, 17, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+  }
+}
+
+.mp[data-embedded="true"]:not([data-expanded="true"]) .mp-expanded {
+  display: none;
+}
+
+.mp-expanded {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.28s ease;
+}
+
+.mp[data-expanded="true"] .mp-expanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition-delay: 0.04s;
+}
+
+.mp-expanded-inner {
+  overflow: hidden;
+  min-height: 0;
+  padding: 0 0.9rem;
+}
+
+.mp[data-expanded="true"] .mp-expanded-inner {
+  padding: 0.9rem;
+}
+
+.mp[data-expanded="true"] .mp-expanded-inner.mp-expanded-embed {
+  padding: 0.55rem 0.65rem 0.6rem;
+}
+
+/* Single-row embed: art · title/artist · equal shuffle/play · collapse */
+.mp[data-embedded="true"][data-expanded="true"] .mp-expanded {
+  display: block;
+  opacity: 1;
+  grid-template-rows: none;
+  height: 100%;
+}
+
+.mp[data-embedded="true"][data-expanded="true"] .mp-expanded-inner,
+.mp[data-embedded="true"][data-expanded="true"] .mp-expanded-inner.mp-expanded-embed {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.22rem;
+  height: 100%;
+  min-height: 56px;
+  max-height: 56px;
+  padding: 0 12px 0 12px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.mp[data-embedded="true"][data-expanded="true"] .mp-top {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.mp[data-embedded="true"][data-expanded="true"] .mp-art {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.4rem;
+  flex-shrink: 0;
+}
+
+.mp[data-embedded="true"][data-expanded="true"] .mp-art::after {
+  width: 0.3rem;
+  height: 0.3rem;
+  margin: -0.15rem 0 0 -0.15rem;
+}
+
+.mp[data-embedded="true"][data-expanded="true"] .mp-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 0;
+}
+
+.mp[data-embedded="true"][data-expanded="true"] .mp-title {
+  font-size: 13px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mp[data-embedded="true"][data-expanded="true"] .mp-artist {
+  margin-top: 0.06rem;
+  font-size: 11px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mp[data-embedded="true"][data-expanded="true"] .mp-progress,
+.mp[data-embedded="true"][data-expanded="true"] .mp-footer,
+.mp[data-embedded="true"][data-expanded="true"] .mp-ctrl-prev,
+.mp[data-embedded="true"][data-expanded="true"] .mp-ctrl-next,
+.mp[data-embedded="true"][data-expanded="true"] .mp-ctrl-repeat {
+  display: none !important;
+}
+
+.mp[data-embedded="true"][data-expanded="true"] .mp-transport {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  flex: 0 0 auto;
+}
+
+.mp[data-embedded="true"][data-expanded="true"] .mp-transport .mp-ctrl,
+.mp[data-embedded="true"][data-expanded="true"] .mp-transport .mp-ctrl-play {
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  max-width: 32px;
+  max-height: 32px;
+  padding: 0;
+  flex: 0 0 32px;
+}
+
+.mp[data-embedded="true"][data-expanded="true"] .mp-transport .mp-ctrl svg,
+.mp[data-embedded="true"][data-expanded="true"] .mp-transport .mp-ctrl-play svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mp[data-embedded="true"][data-expanded="true"] .mp-top {
+  cursor: pointer;
+}
+
+.mp-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.mp-art {
+  position: relative;
+  width: 3.5rem;
+  height: 3.5rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: #f3f3f1;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: border-radius 0.28s ease;
+}
+
+.mp[data-expanded="true"] .mp-art {
+  animation: mp-art-in 0.42s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.mp[data-expanded="true"][data-playing="true"] .mp-art {
+  border-radius: 50%;
+}
+
+.mp[data-expanded="true"][data-playing="true"] .mp-art img,
+.mp[data-expanded="true"][data-playing="true"] .mp-art-fallback {
+  animation: mp-spin 3.2s linear infinite;
+}
+
+.mp-art::after {
+  content: "";
+  position: absolute;
+  inset: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: -0.225rem 0 0 -0.225rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.mp[data-expanded="true"][data-playing="true"] .mp-art::after {
+  opacity: 1;
+}
+
+.mp-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mp-art-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a1a1a1;
+}
+
+.mp-meta {
+  min-width: 0;
+  flex: 1;
+  padding-top: 0.15rem;
+}
+
+.mp[data-expanded="true"] .mp-meta {
+  animation: mp-fade-up 0.4s cubic-bezier(0.32, 0.72, 0, 1) 0.06s both;
+}
+
+.mp-title,
+.mp-artist {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mp-title {
+  font-size: 0.875rem;
+  font-weight: 580;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.mp-artist {
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  color: #737373;
+  line-height: 1.3;
+}
+
+.mp-artist:empty {
+  display: none;
+}
+
+.mp-playlist {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.65rem;
+  color: #a3a3a3;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mp-collapse {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.1rem;
+  color: #737373;
+}
+
+.mp-transport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.85rem;
+  padding: 0 0.15rem;
+}
+
+.mp[data-expanded="true"] .mp-transport {
+  animation: mp-fade-up 0.4s cubic-bezier(0.32, 0.72, 0, 1) 0.12s both;
+}
+
+.mp-transport .mp-ctrl {
+  color: #212324;
+}
+
+.mp-transport .mp-ctrl-play {
+  color: #fff;
+}
+
+.mp-transport .mp-ctrl[data-active="true"] {
+  color: #111;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.mp-transport .mp-ctrl-shuffle:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.mp-transport .mp-ctrl-play[data-active="true"] {
+  color: #fff;
+  background: #111;
+}
+
+.mp-progress {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr 2.1rem;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+
+.mp[data-expanded="true"] .mp-progress {
+  animation: mp-fade-up 0.4s cubic-bezier(0.32, 0.72, 0, 1) 0.16s both;
+}
+
+.mp-time {
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  color: #a3a3a3;
+  letter-spacing: 0.01em;
+}
+
+.mp-time:last-child {
+  text-align: right;
+}
+
+.mp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+  outline: none;
+  cursor: pointer;
+  accent-color: #111;
+}
+
+.mp-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.mp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #111;
+  border: 0;
+  box-shadow: 0 0 0 2px #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.mp-range:not(:disabled)::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.mp-range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #111;
+  border: 0;
+  box-shadow: 0 0 0 2px #fff;
+  cursor: pointer;
+}
+
+.mp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+  min-height: 1.75rem;
+}
+
+.mp[data-expanded="true"] .mp-footer {
+  animation: mp-fade-up 0.4s cubic-bezier(0.32, 0.72, 0, 1) 0.2s both;
+}
+
+.mp-volume {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.mp-volume-slider {
+  width: 4.5rem;
+  overflow: hidden;
+  transition: width 0.22s ease, opacity 0.22s ease;
+}
+
+.mp-note {
+  font-size: 0.65rem;
+  color: #a3a3a3;
+  letter-spacing: 0.01em;
+}
+
+.mp-crossfade {
+  animation: mp-crossfade 0.32s ease;
+}
+
+@keyframes mp-art-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes mp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mp-crossfade {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .mp {
+    right: 1rem;
+  }
+
+  .mp[data-expand="up"] {
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mp[data-expand="down"] {
+    top: calc(1rem + env(safe-area-inset-top, 0px));
+  }
+
+  .mp-ctrl {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .mp-volume-slider {
+    width: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mp[data-volume-open="true"] .mp-volume-slider {
+    width: 4.5rem;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp,
+  .mp-collapsed,
+  .mp-expanded,
+  .mp-icon-btn,
+  .mp-ctrl,
+  .mp-disc-shell,
+  .mp-disc,
+  .mp-disc img,
+  .mp-disc-fallback,
+  .mp-collapsed-play,
+  .mp-art img,
+  .mp-art-fallback,
+  .mp-art,
+  .mp-meta,
+  .mp-transport,
+  .mp-progress,
+  .mp-footer,
+  .mp-crossfade,
+  .mp-volume-slider {
+    animation: none !important;
+    transition: none !important;
+  }
+}

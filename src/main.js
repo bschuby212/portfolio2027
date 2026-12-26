@@ -1,0 +1,32 @@
+/* Finds every [data-c="name"] on the page and hands it to its component. */
+import { appear } from './motion/appear.js';
+import './components/nav/pill-nav.css';
+import './components/nav/music-player.css';
+import './components/nav/nav-embed.css';
+
+appear();
+
+const COMPONENTS = {
+  nav: () => import('./components/nav/nav.js'),
+  button: () => import('./components/button.js'),
+  'next-link': () => import('./components/next-menu.js'),
+  'section-index': () => import('./components/section-index.js'),
+  marquee: () => import('./components/marquee.js'),
+  'logo-row': () => import('./components/logo-row.js'),
+  toolkit: () => import('./components/toolkit.js'),
+  projects: () => import('./components/projects.js'),
+  faq: () => import('./components/faq.js'),
+  compare: () => import('./components/compare.js'),
+  flip: () => import('./components/flip.js'),
+  covers: () => import('./components/covers.js'),
+  album: () => import('./components/album.js'),
+  book: () => import('./components/book.js'),
+  game: () => import('./components/game.js'),
+  'truth-card': () => import('./components/truth-card.js'),
+  'buddy-card': () => import('./components/buddy-card.js'),
+};
+
+for (const [name, load] of Object.entries(COMPONENTS)) {
+  const found = document.querySelectorAll(`[data-c="${name}"]`);
+  if (found.length) load().then(({ mount }) => found.forEach((el) => mount(el)));
+}
