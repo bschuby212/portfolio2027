@@ -1,0 +1,108 @@
+// Writes two pages for every project in src/content/projects.js: work/<id>.html (the summary) and
+// work/<id>/full.html (the full case study). Edit the content there, not the HTML.
+// The nav, contact and footer are copied from index.html so they can't drift apart.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { projects } from '../src/content/projects.js';
+
+const home = readFileSync('index.html', 'utf8');
+const part = (name) => {
+  const m = home.match(new RegExp(`<!-- ${name} -->([\\s\\S]*?)<!-- /${name} -->`));
+  if (!m) throw new Error(`index.html has no "${name}" block`);
+  return m[1].trim().replaceAll('href="#', 'href="/#').replace('href="/#main', 'href="#main');
+};
+
+
+const list = (l) => `<ul class="cs-list">${l.map(([h, t]) => `<li><h3>${h}</h3><p>${t}</p></li>`).join('')}</ul>`;
+const paras = (p = []) => p.map((t) => `<p>${t}</p>`).join('');
+/** width and height attributes for a webp in public/img, so the page doesn't jump as pictures load */
+const size = (src) => {
+  const b = readFileSync(`public/img/${src}.webp`), kind = b.toString('latin1', 12, 16);
+  const [w, h] = kind === 'VP8X' ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : kind === 'VP8 ' ? [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff] : [];
+  if (!w) throw new Error(`Can't read the size of ${src}.webp`);
+  return `width="${w}" height="${h}"`;
+};
+// is-full: pictures that already have the grey backdrop baked in fill their card
+const fig = ([src, alt, tag]) => `<figure${/hmm-|vendor-(dispute|create-invoice|ocr)$/.test(src) ? ' class="is-full"' : ''}>${tag ? `<figcaption>${tag}</figcaption>` : ''}<img src="/img/${src}.webp" alt="${alt}" ${size(src)} loading="lazy" decoding="async"></figure>`;
+const facts = (p) => `<dl class="cs-facts">${p.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+
+const row = (s) => `
+    <div class="sidework" data-sidework role="region" aria-label="${s.h}"><div class="sw-stage">
+      <div class="wrap"><h2>${s.h}</h2></div>
+      <div class="sw-row">${s.imgs.map(([src, alt]) => `
+        <figure class="case"><span class="case-still"><img class="case-back${src.includes('altrion-') ? ' is-fit' : ''}" src="/img/${src}.webp" alt="" decoding="async"></span><figcaption class="case-row"><span class="case-title">${alt}</span></figcaption></figure>`).join('')}
+      </div>
+    </div></div>`;
+const wall = (s) => `
+    <div class="under" data-under role="group" aria-label="${s.label}" style="--night:${s.color}"><div class="under-wall is-loose" style="--n:${s.wall.length}">${s.wall.map((r) => `
+      <div class="under-row">${r.map(([src, alt]) => `<img src="/img/${src}.webp" alt="${alt}" decoding="async">`).join('')}</div>`).join('')}
+    </div></div>`;
+const sheet = (s) => `
+    <section class="sheet"><div class="wrap">
+      <div class="cs-text"><h2>${s.h}</h2><div>${paras(s.p)}</div></div>${s.list ? list(s.list) : ''}${s.quote ? `
+      <figure class="cs-quote"><blockquote>${s.quote[0]}</blockquote><figcaption><b>${s.quote[1]}</b>${s.quote[2]}</figcaption></figure>` : ''}${s.imgs ? `
+      <div class="cs-figs n${s.imgs.length}">${s.imgs.map(fig).join('')}</div>` : ''}
+    </div></section>`;
+const section = (s) => (s.wall ? wall(s) : s.row ? row(s) : sheet(s));
+
+const summary = (p, next) => `
+    <section class="sheet cs-summary" id="top"><div class="wrap">
+      <div class="cs-shots">
+        <img src="/img/cover/${p.id}.webp" alt="${p.name}" width="1800" height="1350">
+        ${p.shots.map(([src, alt]) => `<img src="/img/tornado/${src}.webp" alt="${alt}" ${size(src)} loading="lazy" decoding="async">`).join('\n        ')}
+      </div>
+      <div class="cs-side">
+        <h1>${p.title}</h1>
+        <p>${p.intro}</p>
+        ${facts(p)}
+        <a class="btn" href="/work/${p.id}/full">View full case study</a>
+      </div>
+    </div></section>
+    <section class="sheet"><div class="wrap">
+      <div class="cs-text"><h2>${p.outcomes.title}</h2><div>${p.outcomes.p ? paras([p.outcomes.p]) : ''}</div></div>
+      ${list(p.outcomes.list)}
+      ${nextLink(next)}
+    </div></section>`;
+
+const full = (p, next) => `
+    <section class="sheet cs-head" id="top"><div class="wrap">
+      <a class="link" href="/work/${p.id}">Back to summary</a>
+      <h1>${p.title}</h1>
+      <div class="cs-intro"><p>${p.intro}</p>${facts(p)}</div>
+    </div></section>${p.sections.map(section).join('')}
+    <section class="sheet"><div class="wrap">${nextLink(next)}</div></section>`;
+
+const nextLink = (n) => `<a class="cs-next" href="/work/${n.id}"><span>Next project</span>${n.name}</a>`;
+
+const page = (title, p, body) => {
+  const srcs = [...body.matchAll(/<img[^>]* src="([^"]+)"/g)].map((m) => m[1]);
+  const twice = srcs.filter((s, i) => srcs.indexOf(s) !== i);
+  if (twice.length) throw new Error(`${title} uses an image twice: ${twice.join(', ')}`);
+  return `<!doctype html>
+<!-- Generated by scripts/build-work.mjs from src/content/projects.js. Don't edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title} | Blake Schubert</title>
+  <meta name="description" content="${p.summary}">
+  <link rel="icon" href="/img/about/avatar.png">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  ${part('nav')}
+  <main id="main">${body}
+    ${part('contact')}
+  </main>
+  ${part('footer')}
+</body>
+</html>
+`;
+};
+
+projects.forEach((p, i) => {
+  const next = projects[(i + 1) % projects.length];
+  mkdirSync(`work/${p.id}`, { recursive: true });
+  writeFileSync(`work/${p.id}.html`, page(p.name, p, summary(p, next)));
+  writeFileSync(`work/${p.id}/full.html`, page(`${p.name}, full case study`, p, full(p, next)));
+});
+console.log(`work: ${projects.length} summaries, ${projects.length} full case studies`);
