@@ -47,7 +47,7 @@
 ## Added after the baseline (home page only)
 - Selected Work: a stack of four projects (All Campus added). Logo, title, description and one button on the left; on the right a row of screens, cropped where the arrows below it end. Swipe, drag, mouse wheel, arrow keys and buttons all move it. `selected-work.*`, logos in `public/img/logos/`
 - Two 3-row design grids from the Fable Creative site, same designs as its approved walls. Animated ones are silent loops recorded from the live pages in that repo's `explore-showcase` branch. `showcase.*`, `public/video/showcase/`
-- Cut for now: Design Playground and its nav link. Saved on the branch `archive/design-playground`; it may come back with one more card and a button
+- Design Playground is its own page, `/playground`: an endless canvas of nine experiments, from the `playground` repo. The old home section is saved on the branch `archive/design-playground`. `playground.*`, `public/img/playground/`
 - Building My Toolkit: the scroll wheel shows above 1200px, the basic grid at 1200px and below. The live site switches at 1440px. `toolkit.css`
 - Layered sections: the hero stays pinned and the page slides over it; the reviews are a full screen that holds still while Selected Work slides over them; sections slide over and off the design grids. CSS only, `src/motion/layers.css`
 - Hero: full-width gray instead of a card, one full screen tall

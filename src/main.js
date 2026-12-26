@@ -22,6 +22,7 @@ const COMPONENTS = {
   testimonials: () => import('./components/testimonials.js'),
   'loop-video': () => import('./components/loop-video.js'),
   'selected-work': () => import('./components/selected-work.js'),
+  playground: () => import('./components/playground.js'),
   showcase: () => import('./components/showcase.js'),
   flip: () => import('./components/flip.js'),
   covers: () => import('./components/covers.js'),

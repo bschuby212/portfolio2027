@@ -1,0 +1,24 @@
+/* Design Playground: an endless canvas. The wall repeats every --pw by --ph; playground.js moves each tile. */
+[data-page="playground"] { overflow: hidden; }
+[data-page="playground"] .framer-1nkg8rs { position: fixed !important; inset: 0 0 auto; z-index: 10; width: 100%; pointer-events: none; }
+[data-page="playground"] .framer-1nkg8rs :is(a, button, .pn, .pn-music) { pointer-events: auto; }
+.pg { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; font-family: var(--font-body); color: var(--color-ink);
+  background: rgb(243, 243, 243) linear-gradient(to right, rgb(26 26 26 / .05) 1px, transparent 1px); background-image: linear-gradient(to right, rgb(26 26 26 / .05) 1px, transparent 1px), linear-gradient(to bottom, rgb(26 26 26 / .05) 1px, transparent 1px); background-size: 32px 32px; background-position: var(--gx, 0) var(--gy, 0); }
+.pg.is-dragging, .pg.is-dragging .pg-item { cursor: grabbing; }
+.pg-item { position: absolute; left: 0; top: 0; width: calc(var(--w) * var(--s, 1) * 1px); color: inherit; text-decoration: none; will-change: transform; -webkit-touch-callout: none; }
+.pg-item img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; border-radius: 20px; pointer-events: none; transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s; }
+.pg-item b { display: block; margin-top: 14px; font-size: 16px; font-weight: 500; line-height: 1.4; }
+.pg-item span { display: block; color: var(--color-body); font-size: 14px; line-height: 1.4; }
+.pg-item:focus-visible { outline: none; }
+.pg-item:focus-visible img { outline: 2px solid var(--color-ink); outline-offset: 4px; }
+@media (hover: hover) { .pg:not(.is-dragging) .pg-item:hover img { transform: scale(1.02); box-shadow: 0 16px 40px rgb(24 32 64 / .14); } }
+.pg-note { position: absolute; left: 24px; bottom: 24px; z-index: 2; max-width: 300px; padding: 18px 22px 20px; border-radius: 20px; background: rgb(255 255 255 / .94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 0 0 1px rgb(24 32 64 / .05), 0 8px 28px rgb(24 32 64 / .08); pointer-events: none; }
+.pg-note h1 { margin: 0; font: 400 28px/1.2 var(--font-display); }
+.pg-note p { margin: 6px 0 0; color: var(--color-body); font-size: 14px; line-height: 1.4; }
+.pg-note .pg-hint { color: var(--color-muted); }
+@media (max-width: 809.98px) {
+  .pg-item img { border-radius: 14px; }
+  .pg-item span { font-size: 13px; }
+  .pg-note { left: 16px; right: 16px; bottom: 16px; max-width: none; padding: 14px 18px 16px; }
+  .pg-note h1 { font-size: 24px; }
+}
