@@ -23,5 +23,6 @@
 /* some sections are narrower than the screen and clip themselves; let their paper reach both sides */
 [data-layer] { overflow: visible !important; }
 body { overflow-x: clip; }
-/* room for the nav above the title when the Playground link lands here */
-@media (min-width: 810px) and (max-width: 1439.98px) { [data-playground] { scroll-margin-top: 40px; } }
+/* the last section before the second design grid: the arcade on desktop, the toolkit on tablets */
+@media (min-width: 1200px) { .framer-1ju5ojl[data-layer] { box-sizing: content-box; padding-bottom: 120px !important; } }
+@media (min-width: 810px) and (max-width: 1199.98px) { .framer-oh6ti[data-layer] { --bottom: 28px; margin-bottom: -28px; } }

@@ -38,20 +38,6 @@ for (const [name, load] of Object.entries(COMPONENTS)) {
   if (found.length) load().then(({ mount }) => found.forEach((el) => mount(el)));
 }
 
-// Phone, tablet and desktop each have their own Playground section; the nav link goes to whichever one is showing.
-const playgrounds = [...document.querySelectorAll('[data-playground]')];
-if (playgrounds.length) {
-  const place = () => {
-    const id = 'new-home-playground', to = playgrounds.find((s) => s.offsetWidth);
-    if (!to || to.id === id) return false;
-    playgrounds.forEach((s) => { if (s.id === id) s.removeAttribute('id'); });
-    to.id = id;
-    return true;
-  };
-  if (place() && location.hash === '#new-home-playground') document.getElementById('new-home-playground').scrollIntoView();
-  addEventListener('resize', place);
-}
-
 // A section that holds still under the next one needs to know its own height, so it stops at its end and not its start.
 document.querySelectorAll('[data-layer~="hold"]').forEach((el) => {
   new ResizeObserver(() => el.style.setProperty('--own', `${el.offsetHeight}px`)).observe(el, { box: 'border-box' });
