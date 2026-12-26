@@ -19,7 +19,7 @@ const size = (src) => {
   const b = readFileSync(`public/img/${src}.webp`), kind = b.toString('latin1', 12, 16);
   const [w, h] = kind === 'VP8X' ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : kind === 'VP8 ' ? [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff] : [];
   if (!w) throw new Error(`Can't read the size of ${src}.webp`);
-  return `width="${w}" height="${h}"`;
+  return `width="${w}" height="${h}" style="--r:${(w / h).toFixed(4)};--w:${w}px"`;
 };
 // is-full: pictures that already have the grey backdrop baked in fill their card
 const fig = ([src, alt, tag]) => `<figure${/hmm-|vendor-(dispute|create-invoice|ocr)$/.test(src) ? ' class="is-full"' : ''}>${tag ? `<figcaption>${tag}</figcaption>` : ''}<img src="/img/${src}.webp" alt="${alt}" ${size(src)} loading="lazy" decoding="async"></figure>`;
