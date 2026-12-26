@@ -50,7 +50,7 @@
 - The nav's "Playground" link works at every size (on the old site it was dead on large screens)
 - Building My Toolkit: the scroll wheel shows above 1200px, the basic grid at 1200px and below. The live site switches at 1440px. `toolkit.css`
 - Layered sections: the hero stays pinned and the page slides over it; sections slide over and off the design grids. CSS only, `src/motion/layers.css`
-- Hero: full-width gray instead of a card
+- Hero: full-width gray instead of a card, one full screen tall
 - Removed: "Beyond Product Design" and its carousel. The project pages themselves are still there.
 
 The 1:1 version is commit `7079a3b`.

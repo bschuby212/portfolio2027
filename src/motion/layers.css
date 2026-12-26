@@ -2,8 +2,9 @@
    data-layer="sheet"  rounded top, slides up over the pinned hero or a design grid
    data-layer="base"   rounded bottom, lifts away to uncover the grid behind it
    data-layer=""       plain page, joins the section above with no edge */
-#ineedahero { position: sticky; top: 112px; z-index: 0; }
-#ineedahero::before { content: ""; position: absolute; inset: -112px calc(50% - 50vw) -28px; z-index: -1; background: rgb(243, 243, 243); }
+/* gray fills the first screen: nav above, 28px tucked under the next sheet */
+#ineedahero { --nav: 112px; position: sticky; top: var(--nav); z-index: 0; box-sizing: border-box; min-height: calc(100vh - var(--nav) + 28px) !important; min-height: calc(100svh - var(--nav) + 28px) !important; display: flex; flex-direction: column; justify-content: center; }
+#ineedahero::before { content: ""; position: absolute; inset: calc(var(--nav) * -1) calc(50% - 50vw) 0; z-index: -1; background: rgb(243, 243, 243); }
 #ineedahero .framer-qbjgck, #ineedahero .framer-haf1wo { background: none !important; }
 #ineedahero video { background: none !important; mix-blend-mode: darken; }
 
@@ -12,8 +13,7 @@
 [data-layer~="sheet"] { --top: 28px; margin-top: -28px; }
 [data-layer~="base"] { --bottom: 28px; margin-bottom: -28px; }
 @media (max-width: 809.98px) {
-  #ineedahero { top: 88px; }
-  #ineedahero::before { top: -88px; }
+  #ineedahero { --nav: 88px; }
 }
 /* some sections are narrower than the screen and clip themselves; let their paper reach both sides */
 [data-layer] { overflow: visible !important; }
