@@ -54,7 +54,8 @@ export function mount(section) {
     grid.style.minHeight = copy.style.minHeight = `${wheelHeight + 64}px`;
     step = Math.max(innerHeight * 0.55, innerHeight * 0.75 - wheelHeight * 0.2 - 57.666);
     runway.style.cssText = `width:100%;height:${step * (rows.length - 1)}px;flex:none`;
-    const top = Math.min(144, Math.max(0, (innerHeight - wheelHeight - 64) / 2 + 64));
+    const fits = Math.max(72, innerHeight - copy.offsetHeight - 16);  // keeps the last row on short screens
+    const top = Math.min(144, fits, Math.max(0, (innerHeight - wheelHeight - 64) / 2 + 64));
     pin.style.top = `${top}px`;
     start = section.getBoundingClientRect().top + scrollY + 80 - top;
     active = -1;

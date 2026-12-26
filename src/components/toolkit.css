@@ -1,0 +1,5 @@
+/* The scroll wheel shows above 1200px. At 1200 and below the page keeps the basic grid. */
+@media (min-width: 1201px) and (max-width: 1439.98px) {
+  .framer-j30kgy > .framer-1jgfemv { display: none !important; }
+  .framer-j30kgy > .framer-n7loto-container.hidden-b3k1tn { display: block !important; }
+}
