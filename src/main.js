@@ -8,6 +8,8 @@ appear();
 
 const COMPONENTS = {
   nav: () => import('./components/nav/nav.js'),
+  'mobile-menu': () => import('./components/mobile-menu.js'),
+  'copy-email': () => import('./components/copy-email.js'),
   button: () => import('./components/button.js'),
   'next-link': () => import('./components/next-menu.js'),
   'section-index': () => import('./components/section-index.js'),
@@ -17,12 +19,15 @@ const COMPONENTS = {
   projects: () => import('./components/projects.js'),
   faq: () => import('./components/faq.js'),
   compare: () => import('./components/compare.js'),
+  testimonials: () => import('./components/testimonials.js'),
+  'loop-video': () => import('./components/loop-video.js'),
   flip: () => import('./components/flip.js'),
   covers: () => import('./components/covers.js'),
   album: () => import('./components/album.js'),
   book: () => import('./components/book.js'),
   game: () => import('./components/game.js'),
   'truth-card': () => import('./components/truth-card.js'),
+  helix: () => import('./components/helix.js'),
   'buddy-card': () => import('./components/buddy-card.js'),
 };
 

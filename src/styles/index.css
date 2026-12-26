@@ -5,6 +5,7 @@
 @import './motion.css';
 @import '../components/button.css';
 @import '../components/header.css';
+@import '../components/mobile-menu.css';
 @import '../components/compare.css';
 @import '../components/faq.css';
 @import '../components/about.css';

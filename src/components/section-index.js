@@ -20,7 +20,7 @@ export function mount(root) {
 
   const setOpen = (v) => {
     open = v;
-    nav.style.setProperty('--open-height', `${20 + 32 + 16 + list.scrollHeight}px`);
+    nav.style.setProperty('--open-height', `${68 + items.at(-1).offsetTop + items.at(-1).offsetHeight - items[0].offsetTop}px`);
     nav.classList.toggle('is-open', v);
     caret.style.transform = v ? 'rotate(180deg)' : '';
     list.style.cssText += v ? ';opacity:1;transform:none;pointer-events:auto' : ';opacity:0;transform:translateY(-6px);pointer-events:none';
@@ -41,6 +41,7 @@ export function mount(root) {
     });
   };
 
+  list.style.width = '212px';                           // its open width, so labels never wrap while closed
   bar.tabIndex = 0;
   bar.style.cursor = 'pointer';
   bar.setAttribute('role', 'button');

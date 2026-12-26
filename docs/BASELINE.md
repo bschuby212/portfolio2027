@@ -1,0 +1,46 @@
+# Baseline of blakeschubert.com
+
+## Pages
+
+- **Home** `/`
+- **About** `/about`, **Why I'm looking** `/why-im-looking`
+- **Case studies** `/vbss-2026`, `/healthy-mind-map`, `/allcampus`, `/american-first-finance`, `/iridium-outcomes`, `/altrionconnect`, `/blossom`, `/saturday-design-system`
+- **Summaries** `/vendor-bridge-summary`, `/healthy-mind-map-summary`
+- **Playground** `/buddy`, `/robot-animation`, `/test` (unlisted)
+- **Full-window embeds** `/blossom-full`, `/saturday-design-system-full`, `/promentor`, `/digital-bookshelf`, `/retrotv`, `/invoicegenerator`, `/glpyh`, `/inspect`, `/uirate`, `/inspo`, `/commands`. These show a tool hosted elsewhere, as on the live site.
+
+## Components
+
+| Component | Used for |
+| --- | --- |
+| `nav/` | Glass nav and music player (desktop) |
+| `mobile-menu`, `copy-email` | "+" menu and email pill (phone and tablet) |
+| `button`, `next-menu`, `section-index` | Buttons, the Next menu, the black index pill |
+| `marquee`, `logo-row` | Moving image rows and client logos |
+| `toolkit` | Building My Toolkit, pinned while you scroll |
+| `projects`, `faq` | Beyond Product Design row, questions |
+| `flip`, `compare`, `testimonials`, `loop-video` | Case study pieces |
+| `covers`, `album`, `book`, `game`, `truth-card` | About page |
+| `buddy-card`, `depth-scan`, `helix` | Buddy card, its scanning light, the `/test` spiral |
+| `view-cursor` | The white "View" pill that follows the pointer |
+
+## Checked against the live site
+
+- **Layout:** all 15 content pages at 1920, 1440, 1280, 1024, 768 and 390 px, full page, overlaid on live. Page heights are the same everywhere. Differing pixels: 1.8% or less per page, mostly image compression along edges. Home was compared one screen at a time (2.6% or less).
+- **`/test`:** compared at four scroll positions at 1440, 1024, 768 and 390 px. 0.05% or less.
+- **Links:** every visible link matches live, every internal link opens, no broken images, no script errors, no sideways scroll at any of the six widths.
+- **Interactions:** nav, menus, index, toolkit, filters, drag, FAQ, sliders, flips, albums, books, games, truth cards, testimonials, videos and Buddy were each operated in a browser. Hover states were compared element by element.
+
+## Known differences
+
+- **Nav:** live embeds it from Netlify in a frame. Here it is real page code, built from the same source repo. The hosted version could not be opened during QA, so compare it by eye.
+- **Embeds** on Netlify, Figma Sites, Vercel and Spotify were also blocked during QA. Their addresses are the live ones.
+- **Albums:** live swaps in a second Spotify player while a record is out. Here the first player stays.
+- **Analytics:** Framer, Google and Hotjar scripts were removed.
+- **Reduced motion:** visitors who ask for less motion get still rows and paused videos.
+- **Images** were converted to WebP, 2400 px at most.
+
+## Kept from the live site
+
+- At 1440 px and wider, the nav's "Playground" link points to a section that only exists on smaller screens, so it goes nowhere.
+- `/digital-bookshelf` has a back button that sits off screen on live, so visitors never see it. It is left out here.

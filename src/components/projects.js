@@ -43,8 +43,9 @@ export function mount(root) {
     if (!moved) return;
     move(0);
     setTimeout(() => { row.style.scrollSnapType = 'x mandatory'; }, 400);
-    addEventListener('click', (e) => { if (row.contains(e.target)) e.preventDefault(); }, { capture: true, once: true });
-    setTimeout(() => {}, 0);
+    const block = (e) => { if (row.contains(e.target)) e.preventDefault(); };
+    addEventListener('click', block, true);
+    setTimeout(() => removeEventListener('click', block, true), 0);
   });
   row.addEventListener('dragstart', (e) => e.preventDefault());
 

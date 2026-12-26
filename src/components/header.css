@@ -5,7 +5,8 @@ a:hover > * > .framer-tmfVv .framer-g596sg, .framer-tmfVv:hover .framer-g596sg {
 [data-c="next-link"] { cursor: pointer; }
 [data-c="next-link"] .framer-18ae1k2 { transition: transform .3s; }
 [data-c="next-link"][aria-expanded="true"] .framer-18ae1k2 { transform: rotate(-180deg) !important; }
-[data-c="next-link"][aria-expanded="true"] .framer-1ekzu7n { --extracted-r6o4lv: rgb(33, 35, 36) !important; }
+[data-c="next-link"] .framer-1ekzu7n * { transition: color .25s; }
+[data-c="next-link"]:hover .framer-1ekzu7n, [data-c="next-link"][aria-expanded="true"] .framer-1ekzu7n { --extracted-r6o4lv: rgb(33, 35, 36) !important; }
 
 [data-c="section-index"] nav { transition: width .35s cubic-bezier(.2, .8, .2, 1), height .35s cubic-bezier(.2, .8, .2, 1), border-radius .35s cubic-bezier(.2, .8, .2, 1), padding .35s, gap .35s; }
 [data-c="section-index"] nav.is-open { width: 232px !important; height: var(--open-height) !important; border-radius: 20px !important; padding: 16px 10px !important; gap: 16px !important; }

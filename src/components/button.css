@@ -8,3 +8,6 @@
 }
 [data-c="button"].framer-v-a7mxuz.hover .framer-2ecby2 { --21h8s6: rgb(65, 68, 73) !important; }
 [data-c="button"].framer-v-a7mxuz.hover .framer-46ung3 { --extracted-r6o4lv: rgb(65, 68, 73) !important; }
+/* Hover: the filled button turns to an outline, and the outlined one draws a slightly smaller icon. */
+.framer-T4BmE.framer-v-a7mxuz.hover .framer-13c7h3x::after { content: ""; position: absolute; inset: 0; border: 1px solid rgb(65, 68, 73); border-radius: inherit; box-sizing: border-box; pointer-events: none; }
+.framer-T4BmE.framer-v-mnymds.hover .framer-6kukdb { width: 18px !important; height: 18px !important; }

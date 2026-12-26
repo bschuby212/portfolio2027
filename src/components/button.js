@@ -10,6 +10,13 @@ export function mount(button) {
       if (Math.abs(dx) > 0.5) el.animate({ transform: [`translateX(${dx}px)`, 'none'] }, { duration: 300, easing: 'cubic-bezier(.3,1.1,.5,1)' });
     });
   };
-  zone.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && set(true));
+  /** "Play Career Quest": the icon drops in from above. */
+  const drop = () => button.querySelector('svg').animate(
+    [{ transform: 'translateY(-37px)' }, { transform: 'translateY(6px)', offset: 0.6 }, { transform: 'translateY(-1.4px)', offset: 0.78 }, { transform: 'none' }], { duration: 480 });
+  zone.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'touch') return;
+    if (button.classList.contains('framer-v-wyyyz3')) drop();
+    else set(true);
+  });
   zone.addEventListener('pointerleave', () => set(false));
 }
