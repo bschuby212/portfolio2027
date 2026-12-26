@@ -49,7 +49,7 @@
 - Two 3-row design grids from the Fable Creative site, same designs as its approved walls. Animated ones are silent loops recorded from the live pages in that repo's `explore-showcase` branch. `showcase.*`, `public/video/showcase/`
 - The nav's "Playground" link works at every size (on the old site it was dead on large screens)
 - Building My Toolkit: the scroll wheel shows above 1200px, the basic grid at 1200px and below. The live site switches at 1440px. `toolkit.css`
-- Layered sections: the hero stays pinned and the page slides over it; sections slide over and off the design grids. CSS only, `src/motion/layers.css`
+- Layered sections: the hero stays pinned and the page slides over it; the reviews are a full screen that holds still while Selected Work slides over them; sections slide over and off the design grids. CSS only, `src/motion/layers.css`
 - Hero: full-width gray instead of a card, one full screen tall
 - Removed: "Beyond Product Design" and its carousel. The project pages themselves are still there.
 

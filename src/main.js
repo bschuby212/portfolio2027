@@ -51,3 +51,8 @@ if (playgrounds.length) {
   if (place() && location.hash === '#new-home-playground') document.getElementById('new-home-playground').scrollIntoView();
   addEventListener('resize', place);
 }
+
+// A section that holds still under the next one needs to know its own height, so it stops at its end and not its start.
+document.querySelectorAll('[data-layer~="hold"]').forEach((el) => {
+  new ResizeObserver(() => el.style.setProperty('--own', `${el.offsetHeight}px`)).observe(el, { box: 'border-box' });
+});

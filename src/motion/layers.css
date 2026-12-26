@@ -11,6 +11,11 @@
 [data-layer] { --top: 0px; --bottom: 0px; position: relative; z-index: 2; }
 [data-layer]::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: var(--color-page); border-radius: var(--top) var(--top) var(--bottom) var(--bottom); }
 [data-layer~="sheet"] { --top: 28px; margin-top: -28px; }
+/* "hold": a full screen of its own that stops once you reach its end, while the next sheet ("over") slides across it.
+   --own is its height, set in main.js. It sits below the design grids so it never shows through them. */
+[data-layer~="hold"] { position: sticky !important; top: min(0px, calc(100vh - var(--own, 100vh))); top: min(0px, calc(100svh - var(--own, 100svh))); z-index: 0; box-sizing: border-box; min-height: calc(100vh + 28px); min-height: calc(100svh + 28px); justify-content: center; }
+/* both are white, so a soft shadow is what separates them */
+[data-layer~="over"]::before { box-shadow: 0 -16px 48px rgb(24 32 64 / .09); clip-path: inset(-64px 0 0); }
 [data-layer~="base"] { --bottom: 28px; margin-bottom: -28px; }
 @media (max-width: 809.98px) {
   #ineedahero { --nav: 88px; }
