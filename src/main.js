@@ -21,6 +21,8 @@ const COMPONENTS = {
   compare: () => import('./components/compare.js'),
   testimonials: () => import('./components/testimonials.js'),
   'loop-video': () => import('./components/loop-video.js'),
+  'work-scroll': () => import('./components/work-scroll.js'),
+  showcase: () => import('./components/showcase.js'),
   flip: () => import('./components/flip.js'),
   covers: () => import('./components/covers.js'),
   album: () => import('./components/album.js'),
@@ -35,3 +37,5 @@ for (const [name, load] of Object.entries(COMPONENTS)) {
   const found = document.querySelectorAll(`[data-c="${name}"]`);
   if (found.length) load().then(({ mount }) => found.forEach((el) => mount(el)));
 }
+
+if (document.querySelector('[data-layer]')) import('./motion/layers.js').then(({ layers }) => layers());

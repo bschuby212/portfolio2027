@@ -44,3 +44,11 @@
 
 - At 1440 px and wider, the nav's "Playground" link points to a section that only exists on smaller screens, so it goes nowhere.
 - `/digital-bookshelf` has a back button that sits off screen on live, so visitors never see it. It is left out here.
+
+## Added after the baseline (home page only)
+- Selected Work: four projects (All Campus added) in one pinned sideways scroll, one button each. Swipe row on phones and with reduced motion. `work-scroll.*`
+- Two 3-row design grids from the Fable Creative site. `showcase.*`, `showcase-1.html`, `showcase-2.html`
+- Layered sections: each one slides over the last. `src/motion/layers.*`
+- Removed: "Beyond Product Design" and its carousel. The project pages themselves are still there.
+
+The 1:1 version is commit `7079a3b`.

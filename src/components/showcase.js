@@ -1,0 +1,44 @@
+import { reducedMotion } from '../motion/spring.js';
+
+const SPEED = 14;                                     // px a second
+const START = [0.06, 0.05, 0.62];                     // where each row begins, as a share of its length
+
+/** Three rows of designs drifting sideways, every other row the other way, behind the page. */
+export function mount(win) {
+  const wall = win.querySelector('.under-wall');
+  let rows = [], on = false, last = 0;
+  const put = () => rows.forEach((r) => {
+    r.x = ((r.x % r.w) + r.w) % r.w;
+    r.el.style.transform = `translate3d(${-r.x}px,0,0)`;
+  });
+  const lay = () => {
+    rows = [...wall.children].map((el, i) => {
+      el.querySelectorAll('[data-copy]').forEach((c) => c.remove());
+      const set = [...el.children], w = el.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap);
+      for (let n = Math.ceil(innerWidth / w); n > 0; n--) set.forEach((c) => {
+        const copy = c.cloneNode();
+        copy.dataset.copy = '';
+        copy.alt = '';
+        el.append(copy);
+      });
+      return { el, w, dir: i % 2 ? 1 : -1, x: rows[i] ? rows[i].x : START[i] * w };
+    });
+    put();
+  };
+  const tick = (now) => {
+    if (!on) return;
+    const dt = Math.min((now - last) / 1000, 0.1);
+    last = now;
+    rows.forEach((r) => { r.x -= r.dir * SPEED * dt; });
+    put();
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([e]) => {
+    const was = on;
+    on = e.isIntersecting;
+    wall.classList.toggle('is-on', on);
+    if (on && !was && !reducedMotion()) { last = performance.now(); requestAnimationFrame(tick); }
+  }, { rootMargin: '20% 0px' }).observe(win);
+  addEventListener('resize', lay);
+  lay();
+}

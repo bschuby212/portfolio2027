@@ -1,0 +1,9 @@
+/* Layered sections. Each [data-layer] is a sheet that slides over the one before it (layers.js).
+   data-layer="deep" adds blank page under the content, for the next sheet to cover. */
+[data-layer] { --tuck: 0px; position: relative; z-index: 1; margin-top: -28px; border-radius: 28px 28px 0 0; }
+[data-layer][data-first] { margin-top: 0; border-radius: 0; }
+[data-layer][data-first]::before { box-shadow: none; }
+[data-layer]::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: var(--color-page); border-radius: inherit; box-shadow: 0 -1px 0 rgb(24 32 64 / .06), 0 -16px 48px -12px rgb(24 32 64 / .1); }
+[data-layer="deep"] { --tuck: clamp(120px, 22vh, 220px); }
+[data-layer="deep"]::after { content: ""; flex: none; width: 100%; height: var(--tuck); }
+@media (prefers-reduced-motion: no-preference) { [data-layer="deep"] { will-change: transform; } }
