@@ -21,7 +21,7 @@ npm run build    # writes dist/
 | Tornado | `src/helix/`, from `fixedtornado`. Settings are in `config.ts` |
 | Stacking sections, sideways scroll, image walls, closing wave | `src/modules/`, from the Fable Creative site |
 
-The three case studies on home are the tornado. The `claude/horizontal-case-studies` branch has the same site with a sideways scroll instead.
+The three case studies on home scroll sideways on this branch. The main version, on `claude/sleepy-johnson-j10wsp`, uses the tornado.
 Each has one link, to the summary at `/work/<id>`. The summary links to `/work/<id>/full`.
 
 ## Music
