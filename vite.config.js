@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite';
 import { readdirSync } from 'node:fs';
 
-const work = readdirSync('work', { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => `work/${f}`);
+const inside = (dir) => readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => `${dir}/${f}`);
+const pages = ['index.html', 'about.html', 'why-im-looking.html', ...inside('work'), ...inside('live')];
 
 /** Runs the functions in /api during `npm run dev`. On Vercel they deploy by themselves. */
 const api = {
@@ -23,5 +24,5 @@ const api = {
 
 export default defineConfig({
   plugins: [api],
-  build: { rollupOptions: { input: ['index.html', ...work] }, chunkSizeWarningLimit: 700 },
+  build: { rollupOptions: { input: pages }, chunkSizeWarningLimit: 700 },
 });

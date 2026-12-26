@@ -1,5 +1,5 @@
 /* The tornado: sticky copy on the left, a scroll-driven helix of screenshots on the right.
-   The 3D scene (HelixScene, math, config) is unchanged from the fixedtornado repo; this file replaces
+   The 3D scene (HelixScene, math, config) comes from the fixedtornado repo, resized so images never overlap or get cut off; this file replaces
    its React shell. Native scrolling only: no snapping, no hijacking. */
 import { projects } from '../content/projects.js';
 import { defaultConfig, mobileOverrides, MOBILE_QUERY, type HelixConfig } from './config';
@@ -10,7 +10,7 @@ const src = (s: string) => `/img/tornado/${s}.webp`;
 const copy = (p: (typeof projects)[number]) => `
   <h3>${p.name}</h3>
   <p>${p.summary}</p>
-  <a class="link" href="/work/${p.id}">View case study</a>`;
+  <a class="link" href="/work/${p.id}" data-cover="/img/cover/${p.id}.webp">View case study</a>`;
 
 function hasWebGL() {
   try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
@@ -36,6 +36,7 @@ export async function mountTornado(root: HTMLElement) {
   root.innerHTML = `
     <div class="tn-sticky">
       <div class="tn-stage"></div>
+      <a class="tn-hit" tabindex="-1" aria-hidden="true"></a>
       <div class="tn-info wrap">
         <div class="tn-stack">${projects.map((p) => `
           <article class="tn-copy">${copy(p)}
@@ -88,9 +89,33 @@ export async function mountTornado(root: HTMLElement) {
 
   // three.js is only fetched for people who get the 3D version
   const { HelixScene } = await import('./HelixScene');
-  const scene = new HelixScene(stage, shots, cfg);
+  const scene = new HelixScene(stage, shots, cfg, () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (mobile.matches) return [6, 2, w - 6, h - 4];
+    // right of the copy, below the nav
+    const copy = root.querySelector('.tn-stack')!.getBoundingClientRect().right - stage.getBoundingClientRect().left;
+    return [copy + 28, 76, w - 12, h - 12];
+  });
   scene.onReady = () => stage.classList.add('is-ready');
-  scene.onFrame = update;
+  // The focused image is clickable: a clear link follows it around. When it is clicked, a real image takes the
+  // canvas card's place so it can grow into the next page (src/modules/transition.js).
+  const hit = root.querySelector<HTMLAnchorElement>('.tn-hit')!;
+  let shown = -1;
+  const place = () => {
+    const f = scene.featured();
+    hit.hidden = !f;
+    if (!f) return;
+    const [l, t, r, b] = f.box;
+    Object.assign(hit.style, { left: `${stage.offsetLeft + l}px`, top: `${stage.offsetTop + t}px`, width: `${r - l}px`, height: `${b - t}px` });
+    if (f.i === shown) return;
+    shown = f.i;
+    const p = projects[first.filter((n) => n <= f.i).length - 1];
+    hit.href = `/work/${p.id}`;
+    hit.dataset.cover = `/img/cover/${p.id}.webp`;
+  };
+  hit.addEventListener('freeze', () => { hit.style.backgroundImage = `url(${shots[shown].src})`; });
+  hit.addEventListener('thaw', () => { hit.style.backgroundImage = ''; });
+  scene.onFrame = (s) => { update(s); place(); };
   scene.setTarget(read(), true);
 
   const onScroll = () => scene.setTarget(read());

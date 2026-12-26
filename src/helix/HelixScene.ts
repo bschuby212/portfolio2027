@@ -6,6 +6,9 @@ export interface SceneShot {
   src: string;
 }
 
+/** left, top, right, bottom in CSS pixels */
+export type Box = [number, number, number, number];
+
 interface Card {
   group: THREE.Group;
   front: THREE.Mesh;
@@ -139,7 +142,7 @@ export class HelixScene {
   onFrame?: (s: number) => void;
   onReady?: () => void;
 
-  constructor(private container: HTMLElement, private shots: SceneShot[], private cfg: HelixConfig) {
+  constructor(private container: HTMLElement, private shots: SceneShot[], private cfg: HelixConfig, private safe: () => Box) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.bg = new THREE.Color(cfg.background);
@@ -151,7 +154,7 @@ export class HelixScene {
     canvas.style.height = '100%';
     container.appendChild(canvas);
 
-    this.camera = new THREE.PerspectiveCamera(cfg.fov, 1, 0.1, 100);
+    this.camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
     this.buildCards();
     this.resize();
     this.loadAll();
@@ -176,6 +179,20 @@ export class HelixScene {
     if (active) this.dirty = true;
   }
 
+  /** The focused card and its box on screen, in CSS pixels. */
+  featured(): { i: number; box: Box } | null {
+    const i = Math.round(this.current), card = this.cards[i];
+    if (!card?.ready || !card.group.visible) return null;
+    card.group.updateMatrixWorld();
+    const v = new THREE.Vector3(), box: Box = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      v.set((a * card.width) / 2, (b * card.height) / 2, 0).applyMatrix4(card.group.matrixWorld).project(this.camera);
+      const x = ((v.x + 1) / 2) * this.width, y = ((1 - v.y) / 2) * this.height;
+      box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y); box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y);
+    }
+    return { i, box };
+  }
+
   resize() {
     const w = Math.max(1, this.container.clientWidth);
     const h = Math.max(1, this.container.clientHeight);
@@ -186,25 +203,43 @@ export class HelixScene {
 
     const c = this.cfg;
     const cam = this.camera;
-    cam.fov = c.fov;
-    cam.aspect = w / h;
-    const tanHalf = Math.tan(THREE.MathUtils.degToRad(c.fov / 2));
-    let dist: number;
-    if (c.cameraDistance === 'auto') {
-      const fw = c.cardWidth * c.featuredScale;
-      const fh = c.cardWidth * 0.625 * c.featuredScale; // reference 16:10 screenshot
-      const byW = fw / (c.featuredFit * 2 * tanHalf * cam.aspect);
-      const byH = fh / (c.featuredFitHeight * 2 * tanHalf);
-      dist = Math.max(byW, byH);
-    } else dist = c.cameraDistance;
-    cam.position.set(0, c.cameraHeight, dist + c.featuredLift);
+    cam.position.set(0, c.cameraHeight, c.cameraDistance);
     cam.lookAt(0, 0, 0);
-    // Lens shift: move the helix axis / focal point without rotating the camera.
-    const ox = (0.5 - c.featuredX) * w;
-    const oy = (0.5 - c.featuredY) * h;
-    cam.setViewOffset(w, h, ox, oy, w, h);
+    cam.updateMatrixWorld();
+
+    // Zoom and shift the view so everything the tornado ever shows fits inside the safe area.
+    const [l, t, r, b] = this.safe();
+    const [x0, y0, x1, y1] = this.extent();
+    const px = Math.max(1, Math.min((r - l) / (x1 - x0), (b - t) / (y1 - y0)));
+    cam.aspect = w / h;
+    cam.fov = THREE.MathUtils.radToDeg(2 * Math.atan(h / 2 / px));
+    cam.setViewOffset(w, h, w / 2 + ((x0 + x1) / 2) * px - (l + r) / 2, h / 2 + ((y0 + y1) / 2) * px - (t + b) / 2, w, h);
     cam.updateProjectionMatrix();
     this.dirty = true;
+  }
+
+  /** Bounds of every visible card over one step of the scroll, on a plane one unit from the camera (y down). */
+  private extent(): Box {
+    const c = this.cfg, p = this.pose, o = new THREE.Object3D(), v = new THREE.Vector3();
+    const out: Box = [Infinity, Infinity, -Infinity, -Infinity];
+    for (let s = 0; s < 1; s += 0.05) {
+      for (let i = -3; i <= 4; i++) {
+        const d = i - s;
+        if (Math.abs(d) > c.visibleRange) continue;
+        poseFor(d, c, p);
+        if (p.fade > 0.93) continue;
+        o.position.set(p.x, p.y, p.z);
+        o.rotation.y = p.rotY;
+        o.scale.setScalar(p.scale);
+        o.updateMatrixWorld();
+        for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+          v.set((a * c.cardWidth) / 2, (b * c.cardMaxHeight) / 2, 0).applyMatrix4(o.matrixWorld).applyMatrix4(this.camera.matrixWorldInverse);
+          const x = v.x / -v.z, y = -v.y / -v.z;
+          out[0] = Math.min(out[0], x); out[1] = Math.min(out[1], y); out[2] = Math.max(out[2], x); out[3] = Math.max(out[3], y);
+        }
+      }
+    }
+    return out;
   }
 
   private buildCards() {
@@ -311,7 +346,8 @@ export class HelixScene {
       if (!card.ready || Math.abs(d) > c.visibleRange) { card.group.visible = false; continue; }
       poseFor(d, c, p);
       const g = card.group;
-      g.visible = true;
+      g.visible = p.fade <= 0.93;
+      if (!g.visible) continue;
       g.position.set(p.x, p.y, p.z);
       g.rotation.y = p.rotY;
       g.scale.setScalar(p.scale);

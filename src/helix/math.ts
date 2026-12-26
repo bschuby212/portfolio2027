@@ -39,12 +39,14 @@ export function poseFor(d: number, c: HelixConfig, out: CardPose): CardPose {
 
   // Cards face outward from the axis; near the focus they turn to face the camera.
   out.rotY = theta * (1 - focus);
-  out.scale = 1 + (c.featuredScale - 1) * focus;
+  // Cards shrink away from the focus, which leaves room for all of them without overlap.
+  const near = Math.exp(-(d * d) / (2 * c.scaleSigma * c.scaleSigma));
+  out.scale = c.farScale + (c.featuredScale - c.farScale) * near;
   out.focus = focus;
 
   // Atmospheric depth: cards toward the back of the helix wash out toward the page.
   const back = (1 - Math.cos(theta)) / 2; // 0 front, 1 directly behind
-  const edge = smoothstep(c.visibleRange - 1.6, c.visibleRange, Math.abs(d));
+  const edge = smoothstep(c.visibleRange - c.fadeBand, c.visibleRange, Math.abs(d));
   out.fade = Math.min(1, back * back * c.depthFade + edge);
   return out;
 }
