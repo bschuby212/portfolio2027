@@ -48,7 +48,7 @@ const summary = (p, next) => `
     <section class="sheet cs-summary" id="top"><div class="wrap">
       <div class="cs-shots">
         <img src="/img/cover/${p.id}.webp" alt="${p.name}" width="1800" height="1350">
-        ${p.shots.map(([src, alt]) => `<img src="/img/tornado/${src}.webp" alt="${alt}" ${size(src)} loading="lazy" decoding="async">`).join('\n        ')}
+        ${p.shots.map(([src, alt]) => `<img src="/img/tornado/${src}.webp" alt="${alt}" ${size(`tornado/${src}`)} loading="lazy" decoding="async">`).join('\n        ')}
       </div>
       <div class="cs-side">
         <h1>${p.title}</h1>
