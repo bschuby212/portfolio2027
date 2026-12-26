@@ -42,14 +42,15 @@
 
 ## Kept from the live site
 
-- At 1440 px and wider, the nav's "Playground" link points to a section that only exists on smaller screens, so it goes nowhere.
 - `/digital-bookshelf` has a back button that sits off screen on live, so visitors never see it. It is left out here.
 
 ## Added after the baseline (home page only)
-- Selected Work: a stack of four projects (All Campus added). Logo, title, description and one button on the left; on the right a row of screens that runs off the page edge, with arrows below. Swipe, drag, arrow keys and buttons all move it. `selected-work.*`, logos in `public/img/logos/`
-- Two 3-row design grids from the Fable Creative site. `showcase.*`, `showcase-1.html`, `showcase-2.html`
+- Selected Work: a stack of four projects (All Campus added). Logo, title, description and one button on the left; on the right a row of screens, cropped where the arrows below it end. Swipe, drag, mouse wheel, arrow keys and buttons all move it. `selected-work.*`, logos in `public/img/logos/`
+- Two 3-row design grids from the Fable Creative site, same designs as its approved walls. Animated ones are silent loops recorded from the live pages in that repo's `explore-showcase` branch. `showcase.*`, `public/video/showcase/`
+- The nav's "Playground" link works at every size (on the old site it was dead on large screens)
 - Building My Toolkit: the scroll wheel shows above 1200px, the basic grid at 1200px and below. The live site switches at 1440px. `toolkit.css`
-- Layered sections: each one slides over the last. `src/motion/layers.*`
+- Layered sections: the hero stays pinned and the page slides over it; sections slide over and off the design grids. CSS only, `src/motion/layers.css`
+- Hero: full-width gray instead of a card
 - Removed: "Beyond Product Design" and its carousel. The project pages themselves are still there.
 
 The 1:1 version is commit `7079a3b`.

@@ -38,4 +38,16 @@ for (const [name, load] of Object.entries(COMPONENTS)) {
   if (found.length) load().then(({ mount }) => found.forEach((el) => mount(el)));
 }
 
-if (document.querySelector('[data-layer]')) import('./motion/layers.js').then(({ layers }) => layers());
+// Phone, tablet and desktop each have their own Playground section; the nav link goes to whichever one is showing.
+const playgrounds = [...document.querySelectorAll('[data-playground]')];
+if (playgrounds.length) {
+  const place = () => {
+    const id = 'new-home-playground', to = playgrounds.find((s) => s.offsetWidth);
+    if (!to || to.id === id) return false;
+    playgrounds.forEach((s) => { if (s.id === id) s.removeAttribute('id'); });
+    to.id = id;
+    return true;
+  };
+  if (place() && location.hash === '#new-home-playground') document.getElementById('new-home-playground').scrollIntoView();
+  addEventListener('resize', place);
+}

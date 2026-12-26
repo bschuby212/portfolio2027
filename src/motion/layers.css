@@ -1,9 +1,22 @@
-/* Layered sections. Each [data-layer] is a sheet that slides over the one before it (layers.js).
-   data-layer="deep" adds blank page under the content, for the next sheet to cover. */
-[data-layer] { --tuck: 0px; position: relative; z-index: 1; margin-top: -28px; border-radius: 28px 28px 0 0; }
-[data-layer][data-first] { margin-top: 0; border-radius: 0; }
-[data-layer][data-first]::before { box-shadow: none; }
-[data-layer]::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: var(--color-page); border-radius: inherit; box-shadow: 0 -1px 0 rgb(24 32 64 / .06), 0 -16px 48px -12px rgb(24 32 64 / .1); }
-[data-layer="deep"] { --tuck: clamp(120px, 22vh, 220px); }
-[data-layer="deep"]::after { content: ""; flex: none; width: 100%; height: var(--tuck); }
-@media (prefers-reduced-motion: no-preference) { [data-layer="deep"] { will-change: transform; } }
+/* Layered sections, all in CSS. The thing underneath holds still while the page slides over it.
+   data-layer="sheet"  rounded top, slides up over the pinned hero or a design grid
+   data-layer="base"   rounded bottom, lifts away to uncover the grid behind it
+   data-layer=""       plain page, joins the section above with no edge */
+#ineedahero { position: sticky; top: 112px; z-index: 0; }
+#ineedahero::before { content: ""; position: absolute; inset: -112px calc(50% - 50vw) -28px; z-index: -1; background: rgb(243, 243, 243); }
+#ineedahero .framer-qbjgck, #ineedahero .framer-haf1wo { background: none !important; }
+#ineedahero video { background: none !important; mix-blend-mode: darken; }
+
+[data-layer] { --top: 0px; --bottom: 0px; position: relative; z-index: 2; }
+[data-layer]::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: var(--color-page); border-radius: var(--top) var(--top) var(--bottom) var(--bottom); }
+[data-layer~="sheet"] { --top: 28px; margin-top: -28px; }
+[data-layer~="base"] { --bottom: 28px; margin-bottom: -28px; }
+@media (max-width: 809.98px) {
+  #ineedahero { top: 88px; }
+  #ineedahero::before { top: -88px; }
+}
+/* some sections are narrower than the screen and clip themselves; let their paper reach both sides */
+[data-layer] { overflow: visible !important; }
+body { overflow-x: clip; }
+/* room for the nav above the title when the Playground link lands here */
+@media (min-width: 810px) and (max-width: 1439.98px) { [data-playground] { scroll-margin-top: 40px; } }
