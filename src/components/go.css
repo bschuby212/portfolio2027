@@ -1,19 +1,19 @@
 /* The case study button. Resting: dark pill with a dot in the project's colour. Hover: the dot floods the pill, the label rolls, the arrow flies through.
    Set --go to the project's colour. Used on home (View Project) and on the summaries (Full Case Study). */
-.go { --go: rgb(65, 68, 73); --ease: cubic-bezier(.22, 1, .36, 1); position: relative; isolation: isolate; box-sizing: border-box; display: inline-flex; align-items: center; gap: 14px; flex: none; width: max-content; height: 44px; padding: 0 6px 0 20px; border-radius: 44px; overflow: hidden; background: rgb(33, 35, 36); color: #fff; font: 500 14px/20px var(--font-body); text-decoration: none; white-space: nowrap; transition: transform .3s var(--ease); -webkit-tap-highlight-color: transparent; }
+.go { --go: rgb(65, 68, 73); --ease: cubic-bezier(.22, 1, .36, 1); position: relative; isolation: isolate; box-sizing: border-box; display: inline-flex; align-items: center; gap: 14px; flex: none; width: max-content; height: 40px; padding: 0 6px 0 18px; border-radius: 40px; overflow: hidden; background: rgb(33, 35, 36); color: #fff; font: 500 14px/20px var(--font-body); text-decoration: none; white-space: nowrap; transition: transform .3s var(--ease); -webkit-tap-highlight-color: transparent; }
 .go-label { position: relative; height: 20px; overflow: hidden; }
 .go-label span { display: block; transition: transform .5s var(--ease); }
 .go-label span::after { content: attr(data-label) / ""; position: absolute; left: 0; top: 100%; }
-.go-dot { position: relative; width: 32px; height: 32px; }
+.go-dot { position: relative; width: 28px; height: 28px; }
 .go-dot::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--go); transition: transform .65s cubic-bezier(.5, 0, .15, 1); }
 .go-arrow { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
-.go-arrow svg { position: absolute; inset: 7px; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s var(--ease); }
+.go-arrow svg { position: absolute; inset: 6px; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s var(--ease); }
 .go-arrow svg:first-child { transform: translateX(-30px); }
 .go:active { transform: scale(.97); }
 .go:focus-visible { outline: 2px solid var(--go); outline-offset: 3px; }
 @media (hover: hover) {
   .go:hover .go-label span { transform: translateY(-100%); }
-  .go:hover .go-dot::before { transform: scale(10.8); }
+  .go:hover .go-dot::before { transform: scale(12.4); }
   .go:hover .go-arrow svg:first-child { transform: none; }
   .go:hover .go-arrow svg:last-child { transform: translateX(30px); }
 }
