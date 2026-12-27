@@ -1,6 +1,6 @@
-/* Slow moving light behind the Altrion Connect corners, from the Fable Creative site. One small WebGL painter shared by every
-   [data-flow] tile: "folds" is silk in deep pine, "mesh" a flowing blue gradient, "lines" fine contours with light running along them.
-   Runs only while a tile is on screen; one still frame for reduced motion; the tile keeps its CSS colour without WebGL. */
+/* Slow moving light behind the Altrion Connect corners, from the Fable Creative site. One small WebGL painter shared by every [data-flow] box:
+   "folds" is silk in deep pine, "mesh" is a flowing blue mesh gradient, "lines" is a field of fine contours with light running along them.
+   Only runs while a box is on screen; one still frame for reduced motion; without WebGL, or if it fails, the box shows a still picture of the same light (public/img/showcase/flow-*.webp, set in the CSS). */
 (() => {
   const boxes = [...document.querySelectorAll("[data-flow]")]; if (!boxes.length) return;
   const HEAD = `precision highp float; uniform vec2 r; uniform float t;
@@ -32,17 +32,19 @@
   const paint = document.createElement("canvas"), gl = paint.getContext("webgl", { antialias: false, alpha: false, preserveDrawingBuffer: true }); if (!gl) return;
   const make = (k, s) => { const x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); return x; }, prog = {};
   const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const get = (k) => { if (prog[k]) return prog[k]; const [fn, body] = ART[k], g = gl.createProgram(); gl.attachShader(g, make(gl.VERTEX_SHADER, "attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }")); gl.attachShader(g, make(gl.FRAGMENT_SHADER, HEAD.replace("void main", fn + "\n void main") + body + TAIL)); gl.bindAttribLocation(g, 0, "a"); gl.linkProgram(g); if (!gl.getProgramParameter(g, gl.LINK_STATUS)) console.error(k, gl.getProgramInfoLog(g)); return prog[k] = { g, r: gl.getUniformLocation(g, "r"), t: gl.getUniformLocation(g, "t") }; };
+  let dead = false; paint.addEventListener("webglcontextlost", () => { dead = true; document.querySelectorAll("[data-flow] canvas").forEach((c) => c.remove()); });   // the still picture is behind it
+  const get = (k) => { if (prog[k]) return prog[k]; const [fn, body] = ART[k], g = gl.createProgram(); gl.attachShader(g, make(gl.VERTEX_SHADER, "attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }")); gl.attachShader(g, make(gl.FRAGMENT_SHADER, HEAD.replace("void main", fn + "\n void main") + body + TAIL)); gl.bindAttribLocation(g, 0, "a"); gl.linkProgram(g); if (!gl.getProgramParameter(g, gl.LINK_STATUS)) return prog[k] = { bad: true }; return prog[k] = { g, r: gl.getUniformLocation(g, "r"), t: gl.getUniformLocation(g, "t") }; };
   const still = matchMedia("(prefers-reduced-motion: reduce)"), seen = new Set(); let raf = 0, last = 0;
   const live = () => [...seen].filter((b) => { const w = b.closest(".under"); return !w || w.querySelector(".is-on"); });   // a design wall is fixed behind the page, so ask it whether it is showing
   const cv = (b) => b.querySelector("canvas") || b.insertBefore(document.createElement("canvas"), b.firstChild);
   function draw(kind, list, s) {
+    if (dead || get(kind).bad) return;
     const w = Math.max(...list.map((b) => b.clientWidth)), scale = Math.min(devicePixelRatio || 1, 1.5), W = Math.round(Math.min(1800, w * scale)), H = Math.round(W * list[0].clientHeight / list[0].clientWidth); if (!W || !H) return;
     if (paint.width !== W || paint.height !== H) { paint.width = W; paint.height = H; }
     const p = get(kind); gl.viewport(0, 0, W, H); gl.useProgram(p.g); gl.uniform2f(p.r, W, H); gl.uniform1f(p.t, s); gl.drawArrays(gl.TRIANGLES, 0, 3);
     list.forEach((b) => { const c = cv(b); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } c.getContext("2d").drawImage(paint, 0, 0); });
   }
-  function frame(ms) { raf = 0; if (ms - last > 30) { last = ms; const by = {}; live().forEach((b) => (by[b.dataset.flow] ||= []).push(b)); for (const k in by) draw(k, by[k], 30 + ms / 1000); } if (live().length && !still.matches && !document.hidden) raf = requestAnimationFrame(frame); }   // about 30 pictures a second is plenty
+  function frame(ms) { raf = 0; if (ms - last > 30) { last = ms; const by = {}; live().forEach((b) => (by[b.dataset.flow] ||= []).push(b)); for (const k in by) draw(k, by[k], 30 + ms / 1000); } if (live().length && !dead && !still.matches && !document.hidden) raf = requestAnimationFrame(frame); }   // about 30 pictures a second is plenty
   const eye = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { if (!seen.has(e.target)) { seen.add(e.target); draw(e.target.dataset.flow, [e.target], 30 + performance.now() / 1000 * !still.matches); } } else seen.delete(e.target); }); raf ||= requestAnimationFrame(frame); }, { rootMargin: "10%" });
   const watch = () => { eye.disconnect(); seen.clear(); document.querySelectorAll("[data-flow]").forEach((b) => eye.observe(b)); };
   document.addEventListener("visibilitychange", () => { raf ||= requestAnimationFrame(frame); }); addEventListener("resize", watch); document.addEventListener("flow:watch", watch); watch();
