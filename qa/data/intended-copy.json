@@ -289,6 +289,16 @@
    "from": "More Connected Workflow:Established",
    "to": "More Connected Workflow: Established",
    "why": "Missing space"
+  },
+  {
+   "from": "A van & journey based system",
+   "to": "A van- and journey-based system",
+   "why": "Hyphens"
+  },
+  {
+   "from": "Long Term Engagement",
+   "to": "Long-Term Engagement",
+   "why": "Hyphen"
   }
  ],
  "removed": {

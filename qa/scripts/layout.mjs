@@ -13,7 +13,7 @@ const measure = () => {
   const name = (el) => { const t = (el.innerText || el.alt || '').trim().replace(/\s+/g, ' ').slice(0, 50); return `${el.tagName.toLowerCase()}${el.className && el.className.baseVal === undefined ? `.${String(el.className).split(' ')[0]}` : ''}${t ? ` "${t}"` : ''}`; };
   const shown = (el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && el.getClientRects().length;
   // Things that move, scroll or spin on purpose
-  const MOVING = '.pn-slot, .pn-sr, .skip-link, .sr-only, .pg-root, [data-c="lets-talk"], [data-c="marquee"], .marquee, [data-c="logo-row"], .work-shots, [data-c="covers"] ul, [data-c="showcase"], .helix, [data-c="helix"], .pg-wall, [data-c="book"], [data-c="game"], [data-c="album"], [data-c="toolkit"], [data-flip-card], [data-c="section-index"], .buddy-card, [data-c="buddy-card"], .pn-music, [aria-hidden="true"], .go-label';
+  const MOVING = '.pn-slot, .pn-sr, .skip-link, .sr-only, .pg-root, [data-c="lets-talk"], [data-c="marquee"], .marquee, [data-c="logo-row"], .work-shots, [data-c="covers"] ul, [data-c="showcase"], .helix, [data-c="helix"], .pg-wall, [data-c="book"], [data-c="game"], [data-c="album"], [data-c="toolkit"], [data-flip-card], [data-c="section-index"], .pn-music, [aria-hidden="true"], .go-label';
   const texts = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = walker.nextNode());) {

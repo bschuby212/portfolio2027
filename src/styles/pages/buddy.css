@@ -94,3 +94,8 @@
 .framer-9h8dh .framer-lw35q8{-webkit-user-select:none;user-select:none;white-space:pre;z-index:1;flex:none;width:auto;height:auto;position:absolute;top:50%;right:-20px}
 .framer-9h8dh .framer-1osx7sa{-webkit-user-select:none;user-select:none;white-space:pre;z-index:1;flex:none;width:auto;height:auto;position:absolute;top:50%;left:-20px}
 .framer-9h8dh[data-border=true]:after,.framer-9h8dh [data-border=true]:after{content:"";border-width:var(--border-top-width,0) var(--border-right-width,0) var(--border-bottom-width,0) var(--border-left-width,0);border-color:var(--border-color,none);border-style:var(--border-style,none);box-sizing:border-box;border-radius:inherit;corner-shape:inherit;pointer-events:none;width:100%;height:100%;position:absolute;top:0;left:0}
+
+/* Corrections to the exported layout: on phones the whole card fits its frame */
+@media (max-width: 809.98px) { .framer-BdYhb .framer-g384ez { width: calc(100vw - 40px); padding: 88px 0; } }
+@media (max-width: 430px) { .framer-BdYhb .framer-dzu0cs-container { zoom: .9; } }
+@media (max-width: 374.98px) { .framer-BdYhb .framer-dzu0cs-container { zoom: .76; } }

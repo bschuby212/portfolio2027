@@ -133,4 +133,4 @@
 div[data-border=true][data-border=true]:not(.framer-11gwfdw):has(img, video, iframe)::after { border-width: 0; }
 
 /* Corrections to the exported layout */
-@media (max-width: 359.98px) { .framer-f3d5ss { gap: 4px !important; } .framer-f3d5ss > .framer-1thop7g { flex: none; width: auto; } .framer-f3d5ss .framer-12hl9ub { width: auto; white-space: nowrap; } }
+@media (max-width: 359.98px) { .framer-f3d5ss { gap: 16px !important; } .framer-f3d5ss > :not(.framer-1thop7g) { flex: none; width: auto; } .framer-f3d5ss > :not(.framer-1thop7g) * { width: auto; white-space: nowrap; } .framer-f3d5ss > .framer-1thop7g { flex: none; width: auto; } .framer-f3d5ss .framer-12hl9ub { width: auto; white-space: nowrap; } }
