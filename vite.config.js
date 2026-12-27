@@ -16,6 +16,27 @@ const partials = {
   transformIndexHtml: { order: 'pre', handler: include },
 };
 
+/** The real address: canonical link, share card URLs, sitemap.xml and robots.txt. */
+const SITE = 'https://blakeschubert.com';
+const UNLISTED = ['404', 'test'];
+const seo = {
+  name: 'seo',
+  transformIndexHtml: { order: 'pre', handler(html, { filename }) {
+    const name = filename.split('/').pop().replace('.html', '');
+    if (name === '404') return html;
+    const url = `${SITE}/${name === 'index' ? '' : name}`;
+    return html
+      .replace('property="og:image" content="/', `property="og:image" content="${SITE}/`)
+      .replace('</head>', `  <link rel="canonical" href="${url}">\n  <meta property="og:url" content="${url}">\n</head>`);
+  } },
+  generateBundle() {
+    const urls = pages.map((f) => f.replace('.html', '')).filter((n) => !UNLISTED.includes(n))
+      .map((n) => `<url><loc>${SITE}/${n === 'index' ? '' : n}</loc></url>`);
+    this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n` });
+    this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n` });
+  },
+};
+
 /** /about serves about.html, the same addresses as blakeschubert.com. On Vercel, vercel.json does this. */
 const cleanUrls = (dir) => (server) => {
   server.middlewares.use((req, _res, next) => {
@@ -49,7 +70,7 @@ export default defineConfig({
   publicDir: `${root}/public`,
   resolve: { alias: { '/src': `${root}/src` } },
   server: { fs: { allow: [root] } },
-  plugins: [partials, routes, api],
+  plugins: [partials, seo, routes, api],
   build: {
     outDir: `${root}/dist`,
     emptyOutDir: true,
