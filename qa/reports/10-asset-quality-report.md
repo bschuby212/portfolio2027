@@ -1,6 +1,6 @@
 # Pictures
 
-340 files in use. Each was checked at phone, desktop and large-screen size: does it load, are the proportions right, is it sharp enough?
+341 files in use. Each was checked at phone, desktop and large-screen size: does it load, are the proportions right, is it sharp enough?
 
 | Category | Checks | Pass 1 | Pass 2 | Pass 3 |
 | --- | --- | --- | --- | --- |

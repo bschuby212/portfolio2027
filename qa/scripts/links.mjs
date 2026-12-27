@@ -30,7 +30,7 @@ for (const l of links.values()) {
   if (l.rels.size) add({ ...base, id: `REL-${id}`, category: 'Security', requirement: 'Links that open a new tab carry rel="noopener" or "noreferrer"', status: [...l.rels].every((r) => /noopener|noreferrer/.test(r)) });
   if (/^(mailto|tel):/.test(l.raw)) { add({ ...base, id: `LINK-${id}`, requirement: 'The address is right', status: l.raw.includes('blakeschubertux@gmail.com') }); continue; }
   const u = new URL(l.href), s = await ask(u.href.split('#')[0]);
-  add({ ...base, id: `LINK-${id}`, requirement: 'The page exists', status: s === 200 ? true : s === 'refused here' ? 'BLOCKED' : [403, 429, 999].includes(s) ? 'NOT_VERIFIED' : false, finding: s === 200 ? 'Answers 200' : s === 'refused here' ? 'This environment’s network does not allow the host' : `Answers ${s}` });
+  add({ ...base, id: `LINK-${id}`, requirement: 'The page exists', status: s === 200 ? true : s === 'refused here' ? 'BLOCKED' : [403, 405, 429, 999].includes(s) ? 'NOT_VERIFIED' : false, finding: s === 200 ? 'Answers 200' : s === 'refused here' ? 'This environment’s network does not allow the host' : `Answers ${s}` });
   if (u.origin === BASE && u.hash) {
     const want = decodeURIComponent(u.hash.slice(1)), to = u.pathname.slice(1) || 'index';
     const missing = [...l.widths].filter((w) => !anchors.get(`${to}@${w}`)?.has(want));

@@ -68,3 +68,5 @@ New pictures of the final build, all looked at again.
 - A first candidate build went through this pass. Its records are kept in `qa/data/pass3-candidate`.
 - Two checks reported errors on it that were not real: a scroll counter read before it had settled, and pictures named by their group. The checks were corrected, not the expected results.
 - Looking at the pictures turned up one real fault: a cropped picture on tablet. It was fixed, and all of pass 3 was run again on the new build.
+- **After pass 3** five animated cards were added to Home’s design grids at Blake’s request, and slowed to two thirds of their speed. All suites were run again on that build (fb761a0), Firefox, WebKit and Lighthouse for Home only: 8,544 checks, no result got worse, Home still scores 100 on phone and desktop. Records: `qa/data/after-cards`.
+- In that run Spotify and LinkedIn were reachable. All 8 Spotify players answer. LinkedIn refuses automated visitors (405, recorded as 15 failures), so the profile link needs one click by a person. 21 embed checks stay blocked.

@@ -82,7 +82,9 @@
   "pass3": [
    "A first candidate build went through this pass. Its records are kept in `qa/data/pass3-candidate`.",
    "Two checks reported errors on it that were not real: a scroll counter read before it had settled, and pictures named by their group. The checks were corrected, not the expected results.",
-   "Looking at the pictures turned up one real fault: a cropped picture on tablet. It was fixed, and all of pass 3 was run again on the new build."
+   "Looking at the pictures turned up one real fault: a cropped picture on tablet. It was fixed, and all of pass 3 was run again on the new build.",
+   "**After pass 3** five animated cards were added to Home’s design grids at Blake’s request, and slowed to two thirds of their speed. All suites were run again on that build (fb761a0), Firefox, WebKit and Lighthouse for Home only: 8,544 checks, no result got worse, Home still scores 100 on phone and desktop. Records: `qa/data/after-cards`.",
+   "In that run Spotify and LinkedIn were reachable. All 8 Spotify players answer. LinkedIn refuses automated visitors (405, recorded as 15 failures), so the profile link needs one click by a person. 21 embed checks stay blocked."
   ]
  },
  "performance": [
@@ -239,8 +241,8 @@
  "verdict": "Ready to publish, once Blake approves it. No critical or serious defect is open. Embedded sites and real devices could not be tested here.",
  "shotsReviewed": "About 480 full-page and state pictures, on contact sheets. First-screen pictures were compared automatically between passes",
  "notVerified": [
-  "What loads inside the embedded sites (Netlify, Figma Sites, Vercel, Spotify): blocked by the network of the test machine. Their addresses are the ones Framer uses.",
-  "The LinkedIn and Spotify links, for the same reason.",
+  "What loads inside the embedded sites (Netlify, Figma Sites, Vercel): blocked by the network of the test machine. Their addresses are the ones Framer uses.",
+  "The LinkedIn link: LinkedIn refuses automated visitors. Spotify links and players were confirmed after pass 3.",
   "Real phones, Safari on a Mac, Edge, and a screen reader.",
   "Live music with Spotify keys: needs keys that are not in this repository.",
   "Behaviour on the live domain: nothing was deployed.",
@@ -285,7 +287,7 @@
   [
    "All internal links and required external links work.",
    "Partly",
-   "All internal links work. 44 external checks are blocked here"
+   "All internal links work. 21 embeds are blocked here and LinkedIn refuses robots"
   ],
   [
    "All identified spelling and grammar errors are corrected.",
@@ -435,6 +437,6 @@
   "Your approval: nothing has been deployed.",
   "Set `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` on Vercel if the player should play your music.",
   "Open the site on your own phone and click through the embedded prototypes.",
-  "The steps for moving the domain are in `docs/GO-LIVE.md`. They have not been started."
+  "Publish this version on Vercel first, then change the domain: `docs/GO-LIVE.md`. Neither has been done."
  ]
 }

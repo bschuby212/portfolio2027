@@ -1,6 +1,8 @@
 # Moving blakeschubert.com here
 
-Prep is done: the domain is attached to the Vercel project, but DNS still points at Framer.
+Prep is done: the domain is attached to the Vercel project, but DNS still points at Framer (checked 27 December 2026; the values below are the ones Vercel asks for).
+
+**First publish the reviewed version on Vercel.** Until then the production version there is the one from before the quality review, and the domain would show that one.
 
 ## Switch (in Wix, Domains, DNS records)
 

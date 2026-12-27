@@ -150,4 +150,4 @@ Everything that was in scope. Machine-readable copies: `qa/data/route-inventory.
 
 ## Pictures
 
-340 picture files are in use. Sizes, places and descriptions of each: `qa/data/asset-inventory.json` and [10-asset-quality-report.md](10-asset-quality-report.md).
+341 picture files are in use. Sizes, places and descriptions of each: `qa/data/asset-inventory.json` and [10-asset-quality-report.md](10-asset-quality-report.md).

@@ -31,7 +31,7 @@
 | --- | --- |
 | Pages | 28 (17 pages, 11 full-screen embeds) |
 | Components | 30 |
-| Pictures | 340 |
+| Pictures | 341 |
 | Different links | 47 |
 | Screen widths | 29 |
 | Browser engines | Chromium, Firefox, WebKit |
@@ -59,8 +59,8 @@
 
 ## Not verified
 
-- What loads inside the embedded sites (Netlify, Figma Sites, Vercel, Spotify): blocked by the network of the test machine. Their addresses are the ones Framer uses.
-- The LinkedIn and Spotify links, for the same reason.
+- What loads inside the embedded sites (Netlify, Figma Sites, Vercel): blocked by the network of the test machine. Their addresses are the ones Framer uses.
+- The LinkedIn link: LinkedIn refuses automated visitors. Spotify links and players were confirmed after pass 3.
 - Real phones, Safari on a Mac, Edge, and a screen reader.
 - Live music with Spotify keys: needs keys that are not in this repository.
 - Behaviour on the live domain: nothing was deployed.
@@ -79,7 +79,7 @@
 | All required responsive configurations have been tested. | Yes | Simulated devices |
 | Mobile navigation and touch interactions work correctly. | Yes | Simulated touch |
 | All intended interactions and animations work. | Yes | Except inside blocked embeds |
-| All internal links and required external links work. | Partly | All internal links work. 44 external checks are blocked here |
+| All internal links and required external links work. | Partly | All internal links work. 21 embeds are blocked here and LinkedIn refuses robots |
 | All identified spelling and grammar errors are corrected. | Yes | Questions about facts are left to Blake |
 | No unresolved critical or high-severity defects remain. | Yes |  |
 | No unexplained console errors or broken assets remain. | Yes | Errors from blocked hosts are explained |
@@ -122,4 +122,4 @@ Average 8.3 out of 10. Judged as a hiring design lead would, not as the person w
 - Your approval: nothing has been deployed.
 - Set `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` on Vercel if the player should play your music.
 - Open the site on your own phone and click through the embedded prototypes.
-- The steps for moving the domain are in `docs/GO-LIVE.md`. They have not been started.
+- Publish this version on Vercel first, then change the domain: `docs/GO-LIVE.md`. Neither has been done.
