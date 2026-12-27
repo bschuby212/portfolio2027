@@ -22,15 +22,17 @@ const read = () => {
 };
 /** Where this build differs from Framer on purpose. The difference stays in the record next to the reason. */
 const ON_PURPOSE = {
-  'BUDDY-(1440|1000|390)-CONTENT': 'The dot between “PET” and “CUDDLER” was a Japanese character that needs a system font; it is now a normal middle dot',
+  'BUDDY-(1440|1000|390)-(CONTENT|EXTRA)': 'The dot between “PET” and “CUDDLER” was a Japanese character that needs a system font; it is now a normal middle dot',
+  'VENDOR-BRIDGE-SUMMARY-1000-EXTRA': 'Tablet had no way to the full case study; it now has the same button as desktop',
   'BUDDY-390-HEIGHT': 'The trading card was cut off on both sides on phones; it now fits, so the page is shorter',
   'BLOSSOM-1000-TYPE': 'Workflow labels were 11px on tablet, below the smallest size in the type scale; now 12px',
-  'HEALTHY-MIND-MAP-1000-(HEIGHT|ORDER|CONTENT|SIZE)': 'On Framer’s tablet page “The Starting Point” was cut off by the section below it, “Your Collection & Progress” was missing, and there was a blank gap where a second copy of the clip failed to show; both sections are readable and the clip is there once',
-  'HEALTHY-MIND-MAP-SUMMARY-1000-(CONTENT|ORDER)': 'Framer’s tablet page still had an older introduction without a link to the full case study; tablet now has the same introduction and button as desktop',
+  'HEALTHY-MIND-MAP-1000-(HEIGHT|ORDER|CONTENT|SIZE|EXTRA)': 'On Framer’s tablet page “The Starting Point” was cut off by the section below it, “Your Collection & Progress” was missing, and there was a blank gap where a second copy of the clip failed to show; both sections are readable and the clip is there once',
+  'HEALTHY-MIND-MAP-SUMMARY-1000-(CONTENT|ORDER|EXTRA)': 'Framer’s tablet page still had an older introduction without a link to the full case study; tablet now has the same introduction and button as desktop',
   'HEALTHY-MIND-MAP-390-ORDER': 'On Framer’s phone page “Beyond Gamification” came before gamification was introduced; it now sits where desktop has it',
   '(HEALTHY-MIND-MAP|VENDOR-BRIDGE)-SUMMARY-(1440|390)-TYPE': 'The case study button uses the button style of the new home page',
-  '(ALTRIONCONNECT|AMERICAN-FIRST-FINANCE|IRIDIUM-OUTCOMES)-1000-(CONTENT|ORDER)': 'Framer’s tablet page showed the All Campus introduction by mistake; it now shows the right project',
+  '(ALTRIONCONNECT|AMERICAN-FIRST-FINANCE|IRIDIUM-OUTCOMES)-1000-(CONTENT|ORDER|EXTRA)': 'Framer’s tablet page showed the All Campus introduction by mistake; it now shows the right project',
 };
+
 const why = (id) => Object.entries(ON_PURPOSE).find(([k]) => new RegExp(`^PORT-${k}$`).test(id))?.[1];
 const browser = await chromium.launch();
 const norm = (t) => t.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/[\u00a0\s]+/g, ' ').replace(/^• ?/, '').trim();
@@ -67,7 +69,7 @@ pairs.push([a, b]);
   add({ ...base, id: `${id}-TYPE`, component: 'Text', requirement: 'Same font, size, weight, line height and alignment', status: !style.length, finding: say(style, 'Same type styles') });
   add({ ...base, id: `${id}-SIZE`, component: 'Pictures', requirement: 'Drawn at the same size (within 3%)', status: !size.length, finding: say(size, 'Same sizes') });
   add({ ...base, id: `${id}-HEIGHT`, component: 'Page', requirement: 'Page length within 2%', status: Math.abs(live.height - mine.height) / live.height <= 0.02, finding: `Framer ${live.height}px, here ${mine.height}px` });
-  if (left.length) add({ ...base, id: `${id}-EXTRA`, component: 'Text and pictures', requirement: 'For information: what is here but was not on Framer', status: 'PASS', finding: say(left.map(([, b]) => `${b.kind} “${b.key.slice(0, 40)}”`), '') });
+  if (left.length) add({ ...base, id: `${id}-EXTRA`, component: 'Text and pictures', requirement: 'Nothing here that Framer does not have', status: false, finding: say(left.map(([, b]) => `${b.kind} “${b.key.slice(0, 40)}”`), '') });
 });
 await browser.close();
 out.save().filter((r) => r.status !== 'PASS').sort((a, b) => a.id.localeCompare(b.id)).forEach((r) => console.log(r.id, r.status === 'FAIL' ? '' : r.status, '–', r.finding));

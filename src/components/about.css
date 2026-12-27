@@ -18,9 +18,7 @@
 [data-framer-name^="Box "] > [name] { transition: width var(--turn); }
 [data-c="game"] * { transition: transform var(--turn), left var(--turn), right var(--turn), top var(--turn), bottom var(--turn); }
 [data-c="game"] [data-framer-name="Text"], [data-c="game"] [data-framer-name="Text"] * { transition: none; }
-[data-c="game"] [data-framer-name="Text"][hidden] { display: none; }
 /* The title and year sit under the case, so the shelf must not cut them off. */
 .framer-Qap7d .framer-1tyazoq .framer-3bnshh { overflow: visible; }
 
-[data-c="truth-card"] [data-reveal][hidden] { display: none; }
 [data-c="truth-card"] { cursor: pointer; }

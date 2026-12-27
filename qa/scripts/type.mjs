@@ -14,6 +14,8 @@ await pool([...CONTENT, '404'].flatMap((r) => [1440, 1000, 390].map((w) => [r, w
   for (const [i, nodeId] of nodeIds.entries()) { const { fonts } = await c.send('CSS.getPlatformFontsForNode', { nodeId }); for (const f of fonts) if (!f.isCustomFont && !ON_PURPOSE.test(about[i][1])) bad.add(`“${about[i][0]}” in ${f.familyName}`); }
   const base = { category: 'Visual design', route: path(route), viewport: `${width}×900`, browser: 'Chromium' };
   out.add({ ...base, id: `TYPE-FONT-${slug(route)}-${width}`, component: 'Text', requirement: 'All text is drawn in the site’s own fonts, open menus included', status: !bad.size, finding: `${nodeIds.length} pieces of text. ${[...bad].slice(0, 5).join(', ')}` });
+  const showing = await page.evaluate(() => [...document.querySelectorAll('[hidden]')].filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.dataset.framerName || e.className));
+  out.add({ ...base, id: `TYPE-HIDDEN-${slug(route)}-${width}`, component: 'Hidden parts', requirement: 'Nothing that is marked hidden is displayed', status: !showing.length, finding: showing.join(', ') });
   const cut = await page.evaluate(() => [...document.querySelectorAll('.pn-slot-char')].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).fontSize)));
   if (cut.length) out.add({ ...base, id: `TYPE-TAILS-${slug(route)}-${width}`, component: 'Top nav', requirement: 'The letter boxes are tall enough for y, g and p', status: Math.min(...cut) >= 1.2, finding: `Letter box ${Math.min(...cut).toFixed(2)} times the font size` });
   await page.close();

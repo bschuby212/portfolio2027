@@ -2,6 +2,8 @@
 html,body,#main{box-sizing:border-box;margin:0;padding:0}
 :root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 *{box-sizing:border-box;-webkit-font-smoothing:inherit}
+/* hidden means hidden, also where an exported class sets display */
+[hidden]{display:none!important}
 h1,h2,h3,h4,h5,h6,p,figure{margin:0}
 body,input,textarea,select,button{font-family:Geist,"Geist Placeholder",sans-serif;font-size:12px}
 body{--token-84002464-baa0-40a1-a1a1-82899aec539a:#9ba1a5;--token-419394a1-565d-4952-8ba3-b4f1eb92339c:#050505;--token-20608b9f-0145-4a1e-b971-ee948ebbb015:#fff;--framer-will-change-override:none}
