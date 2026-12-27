@@ -1,12 +1,26 @@
-/* About page objects: albums, books, games, two truths and a lie. */
-[data-c="album"] .framer-1dw42cn, [data-c="album"] .framer-ornci1 { transition: left .5s cubic-bezier(.3, 1.2, .5, 1); cursor: pointer; }
-[data-c="album"] .framer-abzop1 { transition: transform .5s; }
-[data-c="album"] .framer-y3gpu-container { transition: opacity .3s, right .3s; }
+/* About page objects: albums, books, games, two truths and a lie. Springs are the original's own, as linear() curves. */
+[data-c="album"] { --slide: 621ms linear(0,0.0276,0.0967,0.1903,0.2958,0.4038,0.508,0.6041,0.6898,0.764,0.8265,0.8779,0.9191,0.9512,0.9755,0.9933,1.0057,1.0138,1.0186,1.0208,1.0213,1.0205,1.0189,1.0169,1.0146,1.0123,1.0101,1.0081,1.0063,1.0048,1.0035,1.0024,1); }
+[data-c="album"] .framer-1dw42cn, [data-c="album"] .framer-ornci1 { transition: left var(--slide); cursor: pointer; }
+[data-c="album"] .framer-abzop1 { transition: transform var(--slide); }
+[data-c="album"] .framer-y3gpu-container { transition: opacity .3s; }
 [data-c="album"].hover .framer-y3gpu-container, [data-c="album"].framer-v-is0x3f .framer-y3gpu-container { opacity: 1 !important; }
 [data-c="album"].framer-v-is0x3f .framer-abzop1 { transform: none !important; }
+[data-c="album"].framer-v-is0x3f .framer-y3gpu-container svg { transform: scaleX(-1); }
 
-[data-c="game"], [data-c="game"] * { transition: width .5s cubic-bezier(.2, .9, .3, 1), transform .5s cubic-bezier(.2, .9, .3, 1), left .5s, right .5s, top .5s, bottom .5s, opacity .3s; }
+@property --fade-l { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --fade-r { syntax: '<number>'; inherits: false; initial-value: .5; }
+[data-c="covers"] { --snap: 278ms linear(0,0.0166,0.0586,0.1164,0.1833,0.2541,0.3254,0.3948,0.4607,0.5223,0.579,0.6305,0.6771,0.7187,0.7557,0.7884,0.8172,0.8424,0.8645,0.8836,0.9003,0.9147,0.9271,0.9378,0.947,0.9549,0.9616,0.9674,0.9724,0.9766,0.9802,0.9832,1); }
+[data-c="covers"] > ul { transition: --fade-l var(--snap), --fade-r var(--snap); }
+[data-c="covers"] fieldset > button { transition: opacity var(--snap), scale .05s; }
+[data-c="covers"] fieldset > button:active { scale: .9; }
+
+[data-framer-name="Box 1"], [data-framer-name="Box 1"] ~ [data-framer-name^="Box "] { --turn: .55s linear(0,0.0279,0.0967,0.1884,0.2903,0.3934,0.4919,0.5824,0.6629,0.7328,0.792,0.8414,0.8817,0.914,0.9395,0.9592,0.9741,0.9851,0.9931,0.9986,1.0022,1.0045,1.0057,1.0062,1.0062,1.0059,1.0054,1.0048,1.0041,1.0035,1.0029,1.0024,1); }
+[data-framer-name^="Box "] > [name] { transition: width var(--turn); }
+[data-c="game"] * { transition: transform var(--turn), left var(--turn), right var(--turn), top var(--turn), bottom var(--turn); }
+[data-c="game"] [data-framer-name="Text"], [data-c="game"] [data-framer-name="Text"] * { transition: none; }
 [data-c="game"] [data-framer-name="Text"][hidden] { display: none; }
+/* The title and year sit under the case, so the shelf must not cut them off. */
+.framer-Qap7d .framer-1tyazoq .framer-3bnshh { overflow: visible; }
 
 [data-c="truth-card"] [data-reveal][hidden] { display: none; }
 [data-c="truth-card"] { cursor: pointer; }

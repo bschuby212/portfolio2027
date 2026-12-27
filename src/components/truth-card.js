@@ -1,29 +1,54 @@
-/** Two truths and a lie: white blinds close, then slide open on the answer. */
-const DELAYS = [100, 150, 50, 350, 0, 250];
+import { hover } from '../motion/hover.js';
+import { spring, reducedMotion } from '../motion/spring.js';
 
+// [delay, duration] of each blind, on the way in and on the way out
+const IN = [[150, 600], [200, 500], [100, 700], [300, 400], [50, 600], [250, 600]];
+const OUT = [...IN.slice(0, 5), [50, 600]];
+const FADE = { duration: 400, easing: spring(0.2, 0.4), fill: 'forwards' };
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+/** Two truths and a lie: the card whites out, then blinds open on the answer. Leaving plays it backwards. */
 export function mount(card) {
   const { on, off } = card.dataset;
   const answer = card.querySelector('[data-reveal]');
   const cover = card.querySelector('[data-framer-name="Cover"]');
   const bars = [...cover.children];
-  const set = (show) => {
-    if (card.classList.contains(on) === show) return;
-    const full = bars.map((b) => b.getBoundingClientRect());
+  let inside = false, busy = false, shown = false;
+
+  const fade = (to) => cover.animate({ opacity: to }, FADE);
+  const blinds = (heights, times) => bars.forEach((bar, i) => {
+    const [delay, duration] = times[i];
+    bar.animate({ height: heights }, { delay, duration, easing: spring(0, duration / 1000), fill: 'both' });
+  });
+  const flip = (show) => {
     card.classList.toggle(on, show);
     card.classList.toggle(off, !show);
     answer.hidden = !show;
     answer.style.opacity = 1;
-    cover.style.opacity = show ? 1 : 0;
-    cover.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-    if (!show) { cover.animate({ opacity: [1, 0] }, { duration: 350, easing: 'ease-in' }); return; }
-    bars.forEach((bar, i) => {
-      const now = bar.getBoundingClientRect(), was = full[i];
-      const dx = was.x + was.width / 2 - (now.x + now.width / 2), dy = was.y + was.height / 2 - (now.y + now.height / 2);
-      bar.animate({ transform: [`translate(${dx}px, ${dy}px) scale(${was.width / now.width}, ${was.height / now.height})`, 'none'] },
-        { duration: 750, delay: DELAYS[i % DELAYS.length], easing: 'cubic-bezier(.5,0,.2,1)', fill: 'backwards' });
-    });
   };
-  const zone = card.parentElement;
-  zone.addEventListener('pointerenter', () => set(true));
-  zone.addEventListener('pointerleave', () => set(false));
+  const open = async () => {
+    fade(1);
+    await wait(260);
+    flip(true);
+    blinds(['100%', '1%'], IN);
+    await wait(500);
+  };
+  const close = async () => {
+    await wait(200);
+    blinds(['1%', '100%'], OUT);
+    await wait(700);
+    flip(false);
+    fade(0);
+    await wait(150);
+  };
+  const run = async () => {
+    if (busy) return;
+    busy = true;
+    while (inside !== shown) {
+      shown = inside;
+      if (reducedMotion()) flip(shown); else await (shown ? open() : close());
+    }
+    busy = false;
+  };
+  hover(card.parentElement, (over) => { inside = over; run(); });
 }

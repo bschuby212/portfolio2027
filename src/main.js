@@ -30,6 +30,7 @@ const COMPONENTS = {
   book: () => import('./components/book.js'),
   game: () => import('./components/game.js'),
   'truth-card': () => import('./components/truth-card.js'),
+  scatter: () => import('./components/scatter.js'),
   helix: () => import('./components/helix.js'),
   'buddy-card': () => import('./components/buddy-card.js'),
 };
