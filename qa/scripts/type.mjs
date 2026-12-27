@@ -1,0 +1,22 @@
+/* Which font is really on screen? Asks the browser what it drew each piece of text with, including open menus,
+   and checks that the rolling letters in the nav are not cut off at the bottom. */
+import { chromium, BASE, CONTENT, path, pool } from './lib.mjs';
+import { recorder, slug } from './record.mjs';
+const out = recorder('type', 'Chromium: fonts used for drawing, per element');
+const ON_PURPOSE = /^"?(Georgia|Arial)\b/;   // the quote marks on Home, the lettering on the licence plates
+const browser = await chromium.launch();
+await pool([...CONTENT, '404'].flatMap((r) => [1440, 1000, 390].map((w) => [r, w])), 4, async ([route, width]) => {
+  const page = await browser.newPage({ viewport: { width, height: 900 } }); await page.goto(BASE + path(route)); await page.waitForTimeout(500);
+  for (const s of ['[data-c="section-index"]:visible nav > *', '[data-c="mobile-menu"]:visible']) if (await page.locator(s).count()) await page.locator(s).first().click();
+  await page.waitForTimeout(350); const c = await page.context().newCDPSession(page); await c.send('DOM.enable'); await c.send('CSS.enable');
+  const about = await page.evaluate(() => { let n = 0; const o = []; for (const e of document.querySelectorAll('body *')) if (e.getClientRects().length && [...e.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim())) { e.dataset.ff = n++; o.push([e.innerText.trim().slice(0, 24), getComputedStyle(e).fontFamily]); } return o; });
+  const { root } = await c.send('DOM.getDocument', { depth: 0 }), { nodeIds } = await c.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: '[data-ff]' }); const bad = new Set();
+  for (const [i, nodeId] of nodeIds.entries()) { const { fonts } = await c.send('CSS.getPlatformFontsForNode', { nodeId }); for (const f of fonts) if (!f.isCustomFont && !ON_PURPOSE.test(about[i][1])) bad.add(`“${about[i][0]}” in ${f.familyName}`); }
+  const base = { category: 'Visual design', route: path(route), viewport: `${width}×900`, browser: 'Chromium' };
+  out.add({ ...base, id: `TYPE-FONT-${slug(route)}-${width}`, component: 'Text', requirement: 'All text is drawn in the site’s own fonts, open menus included', status: !bad.size, finding: `${nodeIds.length} pieces of text. ${[...bad].slice(0, 5).join(', ')}` });
+  const cut = await page.evaluate(() => [...document.querySelectorAll('.pn-slot-char')].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).fontSize)));
+  if (cut.length) out.add({ ...base, id: `TYPE-TAILS-${slug(route)}-${width}`, component: 'Top nav', requirement: 'The letter boxes are tall enough for y, g and p', status: Math.min(...cut) >= 1.2, finding: `Letter box ${Math.min(...cut).toFixed(2)} times the font size` });
+  await page.close();
+});
+await browser.close();
+out.save().filter((r) => r.status === 'FAIL').forEach((r) => console.log(r.id, '–', r.finding));

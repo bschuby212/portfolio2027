@@ -17,7 +17,7 @@ const half = (list) => { const a = list.filter((_, i) => i % 2 === 0), b = list.
 const groups = [
   () => [run('layout')],
   () => [run('seo'), run('links'), run('engineering')],
-  () => [run('a11y'), run('content')],
+  () => [run('a11y'), run('content'), run('type')],
   () => [run('assets'), run('resilience')],
   () => [run('interactions', [], { PART: '1/2' }), run('interactions', [], { PART: '2/2' })],
   ...(skip.includes('engines') ? [] : [() => half(CONTENT).flatMap((r, i) => [run('engines', ['firefox', r], { PART: `${i * 2 + 1}` }), run('engines', ['webkit', r], { PART: `${i * 2 + 2}` })])]),
