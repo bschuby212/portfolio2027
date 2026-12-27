@@ -38,6 +38,8 @@ await pool(routes, 4, async (route) => {
       add('MAIN', 'Main content is marked as main', m.main === 1, `${m.main} main elements`);
       add('ALT', 'Large pictures are described', !m.alts.length, m.alts.length ? `${m.alts.length} without a description: ${m.alts.slice(0, 6).join(', ')}` : '');
     }
+    const frames = await page.evaluate(() => [...document.querySelectorAll('iframe')].filter((f) => !f.title.trim() && !f.closest('[aria-hidden="true"]')).map((f) => f.src));
+    add('FRAMES', 'Every embedded page has a name', !frames.length, frames.join(', '));
     add('LANG', 'Page language is set', m.lang === 'en', m.lang);
 
     if (width !== 1000 && !EMBEDS.includes(route)) {
