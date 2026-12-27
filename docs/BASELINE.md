@@ -38,7 +38,7 @@
 - **Albums:** live swaps in a second Spotify player while a record is out. Here the first player stays.
 - **Analytics:** Framer, Google and Hotjar scripts were removed.
 - **Reduced motion:** visitors who ask for less motion get still rows and paused videos.
-- **Images** were converted to WebP, 2400 px at most.
+- **Images** are WebP made from the full-size originals: 1024, 1600, 2400 (no suffix) and 3840 px wide where the original is that big, and `srcset` picks one.
 
 ## Kept from the live site
 
