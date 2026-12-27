@@ -20,7 +20,7 @@ const RULES = [
 const norm = (t) => t.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[\u00a0\s]+/g, ' ').replace(/\u200b/g, '').trim();
 const browser = await chromium.launch(), got = {};
 await pool([...CONTENT, ...EMBEDS, '404'].flatMap((x) => [1440, 1000, 390].map((w) => [x, w])), 6, async ([route, width]) => {
-  const page = await browser.newPage({ viewport: { width, height: 900 } }); await page.goto(BASE + path(route), { waitUntil: 'load' }); await page.waitForTimeout(500); await settle(page, { step: 1.5, wait: 20 });
+  const page = await browser.newPage({ viewport: { width, height: 900 } }); await page.goto(BASE + path(route), { waitUntil: 'load' }); await page.waitForTimeout(500); await settle(page, { step: 1.5, wait: 20 }); await page.waitForTimeout(600);
   got[`${route}@${width}`] = await page.evaluate(() => {
     const shown = (el) => el.checkVisibility({ visibilityProperty: true }) && el.getClientRects().length;
     const text = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), block = (n) => { let e = n.parentElement; while (e && ['inline', 'inline-block', 'contents'].includes(getComputedStyle(e).display)) e = e.parentElement; return e; };

@@ -270,3 +270,5 @@
 }
 /* Tablet: the old onboarding clip was there twice, once large and once small. The large one stays, with the caption under it. */
 @media (min-width: 810px) and (max-width: 1199.98px) { .framer-br4qsn .framer-jyulk5-container { display: none; } .framer-h9698k .framer-br4qsn { height: auto; } }
+/* Tablet: "Your Collection & Progress" is shown here too, so its picture keeps its own shape instead of cropping the outer phones */
+@media (min-width: 810px) and (max-width: 1199.98px) { .framer-XSr4F .framer-1ah5sg4 { min-height: 0; padding: 0; aspect-ratio: 3 / 2; } }

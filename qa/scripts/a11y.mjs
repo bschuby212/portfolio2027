@@ -28,7 +28,7 @@ await pool(routes, 4, async (route) => {
       const shown = (e) => e.checkVisibility({ visibilityProperty: true }) && e.getClientRects().length;
       const heads = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(shown).map((h) => [+h.tagName[1], h.innerText.trim().replace(/\s+/g, ' ').slice(0, 60)]);
       return { heads, main: document.querySelectorAll('main').length, nav: [...document.querySelectorAll('nav')].filter(shown).length, lang: document.documentElement.lang,
-        alts: [...document.images].filter((i) => shown(i) && !i.closest('[aria-hidden="true"]') && i.offsetWidth > 150 && !i.alt.trim() && !i.closest('a, button')?.innerText.trim() /* named by its own text */).map((i) => i.currentSrc.split('/').pop()) };
+        alts: [...document.images].filter((i) => shown(i) && !i.closest('[aria-hidden="true"]') && i.offsetWidth > 150 && !i.alt.trim() && !i.closest('a, button')?.innerText.trim() /* named by its own text */ && !i.closest('[role="group"][aria-label]') /* named by its group */).map((i) => i.currentSrc.split('/').pop()) };
     });
     if (!EMBEDS.includes(route)) {
       const h1 = m.heads.filter(([l]) => l === 1);
