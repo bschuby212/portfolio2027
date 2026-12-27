@@ -1,7 +1,7 @@
 /* Pictures of components in use: open menus, hover, focus, answers, sliders.  BASE=… node states.mjs <out folder> [scale] */
 import { mkdirSync } from 'node:fs';
 import { chromium, devices, BASE, pool } from './lib.mjs';
-const [out, scale = '1'] = process.argv.slice(2); mkdirSync(out, { recursive: true });
+const [out, scale = '1'] = process.argv.slice(2); if (!process.env.BASE) throw new Error('Set BASE, so it is clear which build these pictures show'); mkdirSync(out, { recursive: true });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const show = async (l) => { await l.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await wait(500); };
 const NEXT = '[data-c="next-link"]:visible', INDEX = '[data-c="section-index"]:visible nav > *', FACE = '[data-c="testimonials"]:visible [aria-label*="Waseem"]';

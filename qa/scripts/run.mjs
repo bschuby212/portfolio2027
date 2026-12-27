@@ -20,6 +20,7 @@ const groups = [
   () => [run('a11y'), run('content'), run('type')],
   () => [run('assets'), run('resilience')],
   () => [run('interactions', [], { PART: '1/2' }), run('interactions', [], { PART: '2/2' })],
+  () => half(['healthy-mind-map', 'healthy-mind-map-summary', 'vbss-2026', 'vendor-bridge-summary', 'altrionconnect', 'allcampus', 'american-first-finance', 'iridium-outcomes', 'blossom', 'buddy', 'robot-animation', 'saturday-design-system']).map((r, i) => run('port', [r], { PART: `${i + 1}` })),
   ...(skip.includes('engines') ? [] : [() => half(CONTENT).flatMap((r, i) => [run('engines', ['firefox', r], { PART: `${i * 2 + 1}` }), run('engines', ['webkit', r], { PART: `${i * 2 + 2}` })])]),
   ...(skip.includes('perf') ? [] : [() => half(CONTENT.filter((r) => r !== 'test')).map((r) => run('perf', [r, '3']))]),
 ];

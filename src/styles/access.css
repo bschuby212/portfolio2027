@@ -13,3 +13,6 @@ html body :focus-visible:not(#content) { outline: 2px solid rgb(33, 35, 36); out
 
 /* Case-study summaries: the intro comes first in the page, and sits right of the pictures on wide screens. */
 @media (min-width: 1200px) { [data-intro] { order: 1; } }
+
+/* Phones and tablets: a heading never leaves a single word alone on its last line */
+@media (max-width: 1199.98px) { h1, h2, h3, h1.framer-text, h2.framer-text, h3.framer-text { text-wrap: balance; } }

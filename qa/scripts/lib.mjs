@@ -27,7 +27,9 @@ export async function pool(items, size, work) {
 export async function settle(page, { step = 0.8, wait = 60 } = {}) {
   await page.evaluate(async ({ step, wait }) => {
     const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * step) { scrollTo({ top: y, behavior: 'instant' }); await pause(wait); }
+    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * step) { scrollTo({ top: y, behavior: 'instant' }); await pause(wait);
+      const late = [...document.images].filter((i) => { if (i.complete) return false; const r = i.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; });
+      if (late.length) await Promise.race([Promise.all(late.map((i) => new Promise((r) => { i.onload = i.onerror = r; }))), pause(2500)]); }
     scrollTo({ top: 0, behavior: 'instant' });
     await Promise.race([Promise.all([...document.images].filter((i) => !i.complete && i.getClientRects().length && i.loading !== 'lazy').map((i) => new Promise((r) => { i.onload = i.onerror = r; }))), pause(4000)]);
     await document.fonts.ready;

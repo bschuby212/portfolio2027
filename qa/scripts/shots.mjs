@@ -4,6 +4,7 @@ import { chromium, CONTENT, BASE, path, pool, settle } from './lib.mjs';
 const [out, w = '390,768,1280,1440,1920', r] = process.argv.slice(2);
 const HEIGHT = { 320: 568, 390: 844, 768: 1024, 1280: 800, 1440: 900, 1920: 1080 };
 const routes = r ? r.split(',') : [...CONTENT, '404'];
+if (!process.env.BASE) throw new Error('Set BASE, so it is clear which build these pictures show');
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 const jobs = routes.flatMap((route) => w.split(',').map((width) => [route, +width]));

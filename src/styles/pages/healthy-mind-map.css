@@ -268,3 +268,5 @@
   .framer-XSr4F .framer-j1ngil { max-width: 100%; }
   .framer-XSr4F .framer-ykhlmt { flex-wrap: wrap; row-gap: 24px; }
 }
+/* Tablet: the old onboarding clip was there twice, once large and once small. The large one stays, with the caption under it. */
+@media (min-width: 810px) and (max-width: 1199.98px) { .framer-br4qsn .framer-jyulk5-container { display: none; } .framer-h9698k .framer-br4qsn { height: auto; } }
