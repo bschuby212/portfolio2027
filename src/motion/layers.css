@@ -6,6 +6,11 @@
 #ineedahero { --nav: 112px; position: sticky; top: var(--nav); z-index: 0; box-sizing: border-box; min-height: calc(100vh - var(--nav) + 28px) !important; min-height: calc(100svh - var(--nav) + 28px) !important; display: flex; flex-direction: column; justify-content: center; }
 #ineedahero::before { content: ""; position: absolute; inset: calc(var(--nav) * -1) calc(50% - 50vw) 0; z-index: -1; background: rgb(243, 243, 243); }
 #ineedahero .framer-qbjgck, #ineedahero .framer-haf1wo { background: none !important; }
+/* room under the animation; short windows give up a little space above the headline for it */
+@media (min-width: 810px) {
+  #ineedahero .framer-qbjgck { padding-top: clamp(48px, calc(80px - (800px - 100svh) * .35), 80px) !important; }
+  #ineedahero .framer-haf1wo { margin-bottom: clamp(24px, calc((100svh - 640px) * .5), 56px); }
+}
 #ineedahero video { background: none !important; mix-blend-mode: darken; }
 
 [data-layer] { --top: 0px; --bottom: 0px; position: relative; z-index: 2; }
