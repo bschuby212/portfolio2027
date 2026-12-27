@@ -1,0 +1,1 @@
+Weekend trips app: source of `public/video/showcase/trip.mp4` (design grid 1, middle row). Open `mock.html`; `at(seconds)` draws any moment of the 7.2 second loop. Landscapes are cut from Poly Haven panoramas (CC0). Fonts: Bricolage Grotesque and DM Sans (OFL).
