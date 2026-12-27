@@ -1,5 +1,5 @@
 /* Selected Work: a stack of projects. Copy on the left, a row of screens on the right, cropped where the arrows end. */
-.work { --edge: max(5vw, calc((100vw - 1296px) / 2)); --h: clamp(340px, 29vw, 460px); order: 3; flex: none; box-sizing: border-box; width: 100%; padding: 120px 0; display: flex; flex-direction: column; gap: 88px; font-family: var(--font-body); color: rgb(33, 35, 36); }
+.work { --edge: max(5vw, calc((100vw - 1296px) / 2)); --h: clamp(340px, 29vw, 460px); order: 3; flex: none; box-sizing: border-box; width: 100%; padding: 120px 0 240px; display: flex; flex-direction: column; gap: 88px; font-family: var(--font-body); color: rgb(33, 35, 36); }
 .work * { box-sizing: border-box; }
 .work-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 var(--edge); padding-bottom: 16px; border-bottom: 1px solid #eee; }
 .work-head span { flex: none; color: rgb(65, 68, 73); font-size: 16px; line-height: 1.4; }
@@ -32,7 +32,7 @@
 @media (min-width: 1440px) { .work { order: 0; } }
 @media (max-width: 1199.98px) { .work-item { grid-template-columns: minmax(0, 296px) minmax(0, 1fr); } .work p { font-size: 15px; letter-spacing: 0; } }
 @media (max-width: 809.98px) {
-  .work { --edge: 20px; --h: 216px; padding: 56px 0 72px; gap: 64px; }
+  .work { --edge: 20px; --h: 216px; padding: 56px 0 144px; gap: 64px; }
   .work h2 { font-size: 40px; }
   .work-item { grid-template-columns: minmax(0, 1fr); }
   .work h3 { max-width: 300px; }

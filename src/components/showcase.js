@@ -20,6 +20,12 @@ export function mount(win) {
     r.x = ((r.x % r.w) + r.w) % r.w;
     r.el.style.transform = `translate3d(${-r.x}px,0,0)`;
   });
+  // The wall comes up out of the dark as the page lifts off it: from nearly black to full over the first two thirds of a screen.
+  const light = () => {
+    const t = Math.min(1, Math.max(0, (0.94 - win.getBoundingClientRect().top / innerHeight) / 0.66)), e = t * t * (3 - 2 * t);
+    wall.style.opacity = e.toFixed(3);
+    wall.style.transform = e < 1 ? `scale(${(1.06 - 0.06 * e).toFixed(4)})` : '';
+  };
   const lay = () => {
     rows = [...wall.children].map((el, i) => {
       el.querySelectorAll('[data-copy]').forEach((c) => { eye.unobserve(c); seen.delete(c); c.remove(); });
@@ -42,6 +48,7 @@ export function mount(win) {
     last = now;
     rows.forEach((r) => { r.x -= r.dir * SPEED * dt; });
     put();
+    light();
     requestAnimationFrame(tick);
   };
   new IntersectionObserver(([e]) => {
