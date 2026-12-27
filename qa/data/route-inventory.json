@@ -1,0 +1,532 @@
+[
+ {
+  "route": "/about",
+  "kind": "Page",
+  "title": "About Blake Schubert | Product Designer",
+  "description": "Meet Blake Schubert, a product designer based in Cleveland, Ohio: experience at Vizient, TQL and First Solar, certifications, and what’s on repeat.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [
+   "mobile-menu",
+   "copy-email",
+   "scatter",
+   "covers",
+   "album",
+   "book",
+   "game",
+   "truth-card"
+  ],
+  "shared": [
+   "head",
+   "skip-link",
+   "nav",
+   "lets-talk"
+  ],
+  "embeds": [
+   "https://open.spotify.com/embed/track/3Y4rUyw7XBCK6hGHCOt6rp?theme=0",
+   "https://open.spotify.com/embed/track/4SqWKzw0CbA05TGszDgMlc?theme=0",
+   "https://open.spotify.com/embed/track/1DWZUa5Mzf2BwzpHtgbHPY?theme=0",
+   "https://open.spotify.com/embed/track/32h65LacMUd5hTol2JgQOU?theme=0",
+   "https://open.spotify.com/embed/track/75IQVo8hqI1iwVZyvkN2VT?theme=0",
+   "https://open.spotify.com/embed/track/2enPRFda84VE2wtI8c86Uf?theme=0",
+   "https://open.spotify.com/embed/track/5VdaMUzoQetwxQwtWAd022?theme=0",
+   "https://open.spotify.com/embed/track/7sIx70dGj3VBiHWr0KZXfD?theme=0"
+  ]
+ },
+ {
+  "route": "/allcampus",
+  "kind": "Page",
+  "title": "All Campus Website Redesign | Blake Schubert",
+  "description": "How I replaced a dated All Campus website with a modern, credible experience for higher education, and extended the design into a targeted email system.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [
+   "compare"
+  ],
+  "shared": [
+   "head",
+   "skip-link",
+   "close-button",
+   "music-embed",
+   "next-link",
+   "lets-talk"
+  ],
+  "embeds": []
+ },
+ {
+  "route": "/altrionconnect",
+  "kind": "Page",
+  "title": "Altrion Connect Case Study | Blake Schubert",
+  "description": "Modernizing an enterprise platform that hundreds of healthcare facilities use to manage data acquisitions, monitor data health and resolve exceptions.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [
+   "compare"
+  ],
+  "shared": [
+   "head",
+   "skip-link",
+   "close-button",
+   "music-embed",
+   "next-link",
+   "lets-talk"
+  ],
+  "embeds": []
+ },
+ {
+  "route": "/american-first-finance",
+  "kind": "Page",
+  "title": "American First Finance Rebrand | Blake Schubert",
+  "description": "Brand guidelines, responsive web design and marketing work from the American First Finance rebrand, built for a more consistent look across the company.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head",
+   "skip-link",
+   "close-button",
+   "music-embed",
+   "next-link",
+   "lets-talk"
+  ],
+  "embeds": []
+ },
+ {
+  "route": "/blossom-full",
+  "kind": "Full-screen embed",
+  "title": "Blossom, Full Screen | Blake Schubert",
+  "description": "The Blossom healthcare landing page concept, running full screen.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head"
+  ],
+  "embeds": [
+   "https://illustrious-selkie-2f799e.netlify.app/"
+  ]
+ },
+ {
+  "route": "/blossom",
+  "kind": "Page",
+  "title": "Blossom Landing Page Concept | Blake Schubert",
+  "description": "A healthcare landing page and product concept made to explore a workflow from AI wireframes to Figma, Cursor and Figma MCP.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head",
+   "skip-link",
+   "close-button",
+   "music-embed",
+   "next-link",
+   "lets-talk"
+  ],
+  "embeds": [
+   "https://illustrious-selkie-2f799e.netlify.app/"
+  ]
+ },
+ {
+  "route": "/buddy",
+  "kind": "Page",
+  "title": "Buddy the Brave Trading Card | Blake Schubert",
+  "description": "A 3D interactive trading card inspired by my cat Buddy, with a depth effect that follows your cursor.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [
+   "buddy-card"
+  ],
+  "shared": [
+   "head",
+   "skip-link",
+   "close-button",
+   "music-embed",
+   "next-link",
+   "lets-talk"
+  ],
+  "embeds": []
+ },
+ {
+  "route": "/commands",
+  "kind": "Full-screen embed",
+  "title": "Command Library | Blake Schubert",
+  "description": "A quick-reference library of coding commands for when you get stuck while building projects.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head"
+  ],
+  "embeds": [
+   "https://spiffy-paletas-595ba4.netlify.app/"
+  ]
+ },
+ {
+  "route": "/digital-bookshelf",
+  "kind": "Full-screen embed",
+  "title": "Digital Bookshelf | Blake Schubert",
+  "description": "A digital bookshelf experiment built with AI and code, running full screen.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head"
+  ],
+  "embeds": [
+   "https://prototype-cursor-course-1.vercel.app/prototypes/my-bookshelf"
+  ]
+ },
+ {
+  "route": "/glyph",
+  "kind": "Full-screen embed",
+  "title": "Glyph Design Toolkit | Blake Schubert",
+  "description": "A design toolkit for creating, exploring and testing different interface styles, components and design systems.",
+  "onFramer": false,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head"
+  ],
+  "embeds": [
+   "https://glpyh.netlify.app/"
+  ]
+ },
+ {
+  "route": "/healthy-mind-map-summary",
+  "kind": "Page",
+  "title": "Healthy Mind Map Overview | Blake Schubert",
+  "description": "A short look at the Healthy Mind Map redesign: a personalized, gamified road trip that turns everyday mental health progress into a rewarding journey.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head",
+   "skip-link",
+   "close-button",
+   "music-embed",
+   "next-link",
+   "lets-talk"
+  ],
+  "embeds": [
+   "https://graph-wasp-35202733.figma.site",
+   "https://python-rouge-63517670.figma.site",
+   "https://spider-bask-28268123.figma.site",
+   "https://posts-tree-38964115.figma.site"
+  ]
+ },
+ {
+  "route": "/healthy-mind-map",
+  "kind": "Page",
+  "title": "Healthy Mind Map Case Study | Blake Schubert",
+  "description": "The full case study: a new visual foundation, onboarding, and a road-trip gamification system for the Healthy Mind Map mental wellness app.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [
+   "section-index",
+   "loop-video",
+   "marquee"
+  ],
+  "shared": [
+   "head",
+   "skip-link",
+   "close-button",
+   "music-embed",
+   "next-link",
+   "lets-talk"
+  ],
+  "embeds": [
+   "https://graph-wasp-35202733.figma.site",
+   "https://dandy-plugin-37929394.figma.site/",
+   "https://spider-bask-28268123.figma.site",
+   "https://posts-tree-38964115.figma.site"
+  ]
+ },
+ {
+  "route": "/",
+  "kind": "Page",
+  "title": "Blake Schubert | Product Designer",
+  "description": "Product designer with 6+ years of experience modernizing legacy enterprise software and taking new products from 0 to 1 across healthcare and logistics.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [
+   "mobile-menu",
+   "copy-email",
+   "hero-video",
+   "logo-row",
+   "button"
+  ],
+  "shared": [
+   "head",
+   "skip-link",
+   "nav",
+   "selected-work",
+   "showcase-1",
+   "toolkit",
+   "faq",
+   "showcase-2",
+   "lets-talk"
+  ],
+  "embeds": []
+ },
+ {
+  "route": "/inspect",
+  "kind": "Full-screen embed",
+  "title": "Glyph, Earlier Address | Blake Schubert",
+  "description": "Glyph, a design toolkit for creating and testing interface styles, at its earlier address.",
+  "onFramer": true,
+  "inSitemap": false,
+  "components": [],
+  "shared": [
+   "head"
+  ],
+  "embeds": [
+   "https://glpyh.netlify.app/"
+  ]
+ },
+ {
+  "route": "/inspo",
+  "kind": "Full-screen embed",
+  "title": "Inspiration Library | Blake Schubert",
+  "description": "A personal design archive for saving and organizing standout UI inspiration.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head"
+  ],
+  "embeds": [
+   "https://unrivaled-dasik-b4b620.netlify.app/"
+  ]
+ },
+ {
+  "route": "/invoicegenerator",
+  "kind": "Full-screen embed",
+  "title": "Invoice Generator | Blake Schubert",
+  "description": "An invoice tool for creating and tracking client invoices, expenses and payment information.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head"
+  ],
+  "embeds": [
+   "https://strong-entremet-ee1d40.netlify.app/"
+  ]
+ },
+ {
+  "route": "/iridium-outcomes",
+  "kind": "Page",
+  "title": "Iridium Outcomes Brand Identity | Blake Schubert",
+  "description": "A visual identity created from scratch for a new healthcare consulting firm: logo, color, typography, imagery and brand guidelines.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head",
+   "skip-link",
+   "close-button",
+   "music-embed",
+   "next-link",
+   "lets-talk"
+  ],
+  "embeds": []
+ },
+ {
+  "route": "/playground",
+  "kind": "Page",
+  "title": "Design Playground | Blake Schubert",
+  "description": "Design experiments using AI, code and emerging tools. Drag around the canvas to explore Glyph, Blossom, Retro TV and more.",
+  "onFramer": false,
+  "inSitemap": true,
+  "components": [
+   "mobile-menu",
+   "copy-email",
+   "playground"
+  ],
+  "shared": [
+   "head",
+   "skip-link",
+   "nav"
+  ],
+  "embeds": []
+ },
+ {
+  "route": "/promentor",
+  "kind": "Full-screen embed",
+  "title": "ProMentor Prototype | Blake Schubert",
+  "description": "The ProMentor prototype, a product concept you can click through in the browser.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head"
+  ],
+  "embeds": [
+   "https://beautiful-tapioca-2340ce.netlify.app/"
+  ]
+ },
+ {
+  "route": "/retrotv",
+  "kind": "Full-screen embed",
+  "title": "Retro TV | Blake Schubert",
+  "description": "A retro television you can play with in the browser, built with AI and code.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head"
+  ],
+  "embeds": [
+   "https://delightful-salmiakki-86413e.netlify.app/"
+  ]
+ },
+ {
+  "route": "/robot-animation",
+  "kind": "Page",
+  "title": "Animated Character Library | Blake Schubert",
+  "description": "A collection of robot avatars created and animated with Mascot.dev and ChatGPT to explore AI-assisted character design.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [
+   "loop-video"
+  ],
+  "shared": [
+   "head",
+   "skip-link",
+   "close-button",
+   "music-embed",
+   "next-link",
+   "lets-talk"
+  ],
+  "embeds": []
+ },
+ {
+  "route": "/saturday-design-system-full",
+  "kind": "Full-screen embed",
+  "title": "Saturday Design System, Live | Blake Schubert",
+  "description": "The live Saturday Design System site: foundations, components and guidelines, running full screen.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head"
+  ],
+  "embeds": [
+   "https://zesty-crepe-2e2ce6.netlify.app"
+  ]
+ },
+ {
+  "route": "/saturday-design-system",
+  "kind": "Page",
+  "title": "Saturday Design System | Blake Schubert",
+  "description": "How I built the Saturday Design System with Figma, MCP tools and Cursor, from tokens and components to working code.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head",
+   "skip-link",
+   "close-button",
+   "music-embed",
+   "next-link",
+   "lets-talk"
+  ],
+  "embeds": [
+   "https://zesty-crepe-2e2ce6.netlify.app",
+   "https://zesty-crepe-2e2ce6.netlify.app/"
+  ]
+ },
+ {
+  "route": "/test",
+  "kind": "Page",
+  "title": "Selected Work Scroll Study | Blake Schubert",
+  "description": "An unlisted study of a scroll-driven way to show selected work.",
+  "onFramer": true,
+  "inSitemap": false,
+  "components": [
+   "helix"
+  ],
+  "shared": [
+   "head",
+   "skip-link"
+  ],
+  "embeds": []
+ },
+ {
+  "route": "/uirate",
+  "kind": "Full-screen embed",
+  "title": "UI Design Feedback Tool | Blake Schubert",
+  "description": "A visual design tool that evaluates interfaces, identifies usability issues and suggests improvements.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head"
+  ],
+  "embeds": [
+   "https://ui-radar.netlify.app/"
+  ]
+ },
+ {
+  "route": "/vbss-2026",
+  "kind": "Page",
+  "title": "VendorBridge Case Study | Blake Schubert",
+  "description": "The full case study: rebuilding an enterprise contract and invoicing tool around three user roles with voice of customer feedback after a failed release.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [
+   "section-index",
+   "flip",
+   "marquee",
+   "testimonials"
+  ],
+  "shared": [
+   "head",
+   "skip-link",
+   "close-button",
+   "music-embed",
+   "next-link",
+   "lets-talk"
+  ],
+  "embeds": []
+ },
+ {
+  "route": "/vendor-bridge-summary",
+  "kind": "Page",
+  "title": "VendorBridge Overview | Blake Schubert",
+  "description": "A short look at how rebuilding key workflows and simplifying invoicing turned around VendorBridge, an enterprise contract and invoicing platform.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [
+   "testimonials"
+  ],
+  "shared": [
+   "head",
+   "skip-link",
+   "close-button",
+   "music-embed",
+   "next-link",
+   "lets-talk"
+  ],
+  "embeds": []
+ },
+ {
+  "route": "/why-im-looking",
+  "kind": "Page",
+  "title": "Why I’m Looking: Career Quest | Blake Schubert",
+  "description": "Career Quest is a small arcade game I built to tell the story of what I’m looking for in my next product design role.",
+  "onFramer": true,
+  "inSitemap": true,
+  "components": [],
+  "shared": [
+   "head",
+   "skip-link",
+   "close-button",
+   "music-embed",
+   "next-link"
+  ],
+  "embeds": [
+   "https://gorgeous-concha-51ddca.netlify.app/"
+  ]
+ }
+]

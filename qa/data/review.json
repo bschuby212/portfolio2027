@@ -1,0 +1,440 @@
+{
+ "kept": [
+  "**Home:** the gray full-screen hero, reviews and logos, four Selected Work projects, both design grids, the toolkit wheel, the arcade section, FAQ and Let’s Talk, in that order.",
+  "**Playground** is its own endless-canvas page.",
+  "**“Beyond Product Design”** stays off Home. Its project pages still exist.",
+  "**One button per project,** in the animated style, also on the two summary pages.",
+  "**Native music player** on Home, About and Playground instead of the embedded one."
+ ],
+ "portLimits": [
+  "Embedded prototypes: the network of the test machine blocks Netlify, Figma Sites, Vercel previews and Spotify. Their addresses match Framer’s; what loads inside them was not seen.",
+  "Drifting rows are at a different point each time, so they were compared by content and by eye, not pixel by pixel.",
+  "The live site was compared at 1440, 1000 and 390 wide. Other widths were checked on the new site only."
+ ],
+ "visual": {
+  "pass1": {
+   "intro": "Full-page and first-screen pictures of every page at seven widths, next to pictures of the live Framer site.",
+   "rows": [
+    [
+     "All 18 pages",
+     "320, 390, 768, 1000, 1280, 1440, 1920",
+     "Defects found: blank column and wrong introductions on tablet, overlapping section on Healthy Mind Map, cut Buddy card, squashed book covers, cut letters in the nav"
+    ],
+    [
+     "Project pages against Framer",
+     "390, 1000, 1440",
+     "Same content and order; differences went into the defect tracker"
+    ]
+   ]
+  },
+  "pass2": {
+   "intro": "The same pictures after the fixes, plus 24 pictures of menus, hover, focus and open states, and 314 scroll stops side by side with the live site.",
+   "rows": [
+    [
+     "All 18 pages",
+     "320, 390, 768, 1000, 1280, 1440, 1920",
+     "Good. Found here and fixed: stacked before / after flips on VendorBridge, two cut headings, a cut list"
+    ],
+    [
+     "Project pages, scroll stops",
+     "390, 1000, 1440",
+     "206 of 314 stops practically identical. The other 108 were each looked at: drifting rows, corrected copy and the new button"
+    ],
+    [
+     "Menus, hover, focus, answers, sliders",
+     "390, 1440",
+     "24 of 24 good"
+    ]
+   ]
+  },
+  "pass3": {
+   "intro": "New pictures of the final build, all looked at again.",
+   "rows": [
+    [
+     "All 18 pages",
+     "320, 390, 768, 1000, 1280, 1440, 1920",
+     "Good. 234 of 252 pictures are practically the same as in pass 2; the others are the pages that were fixed, drifting rows and the Buddy animation"
+    ],
+    [
+     "Menus, hover, focus, answers, sliders",
+     "390, 1440",
+     "24 of 24 good"
+    ],
+    [
+     "Healthy Mind Map, tablet",
+     "810, 1000, 1199",
+     "The crop found on the first candidate is gone"
+    ]
+   ]
+  }
+ },
+ "passNotes": {
+  "pass1": [
+   "Two checks were too kind on this build. The before / after flip check read a setting instead of what is on screen and passed a broken flip; the accessibility check skipped embedded frames. Both were made stricter later.",
+   "The stricter and new checks (side by side with Framer, cut headings, hidden parts, frame names) were run on this original build afterwards. Their records carry a later time and are marked “added later”.",
+   "The full-page pictures show drifting rows and scroll effects at one moment only."
+  ],
+  "pass2": [
+   "The frame-name check was added after this pass, so it has results for passes 1 and 3 only.",
+   "Three regressions were caused by this review itself: two cut headings and a cut list on phones and tablets. They are in the defect tracker, fixed and retested, and there is now a check for each kind.",
+   "Healthy Mind Map timed out in WebKit in the first run. The clip was encoded again and the retest passed 5 of 5."
+  ],
+  "pass3": [
+   "A first candidate build went through this pass. Its records are kept in `qa/data/pass3-candidate`.",
+   "Two checks reported errors on it that were not real: a scroll counter read before it had settled, and pictures named by their group. The checks were corrected, not the expected results.",
+   "Looking at the pictures turned up one real fault: a cropped picture on tablet. It was fixed, and all of pass 3 was run again on the new build."
+  ]
+ },
+ "performance": [
+  "Phone scores come from a simulated slow 4G phone. They move by a few points between runs, which is why medians are used.",
+  "Best-practice scores below 100 come from embedded sites and Spotify covers that the test machine may not reach. They cause console errors here only.",
+  "Largest gains: Home’s hero video from 4.9MB to 2.0MB, and smaller copies of the About covers.",
+  "Three pages paint their main picture later than 2.5s on the simulated phone: About 2.55s, Playground 2.7s, All Campus 3.2s. The only step left is lower picture quality, which was not taken.",
+  "Buddy blocks the simulated slow phone for about 0.4s while the 3D card starts (0.2s on the original build; single runs range from 0.16 to 0.44s). Kept, because the card is the page.",
+  "These are lab numbers. There is no real-visitor data because no analytics were added."
+ ],
+ "a11yHow": [
+  "axe on every page at phone, tablet and desktop size.",
+  "Keyboard only: skip link, menus, FAQ, shelves, sliders, carousels, Playground.",
+  "Reduced motion, 200% zoom, widened text spacing, target size and frame names.",
+  "Not tested with an actual screen reader (VoiceOver, NVDA) or by people with disabilities."
+ ],
+ "a11yOpen": [
+  "Moving rows and looping clips have no pause button (WCAG 2.2.2). The system setting “reduce motion” stops them.",
+  "Embedded prototypes were blocked, so their own accessibility is unknown."
+ ],
+ "browsers": [
+  "Chromium, Firefox and WebKit engines, on Linux. WebKit is the engine of Safari, not Safari itself.",
+  "Phones and tablets were simulated: size, touch and pixel density.",
+  "Not tested: real iPhones and Android phones, Safari on a Mac, Edge. Worth five minutes on your own phone before launch."
+ ],
+ "exports": [
+  [
+   "/healthy-mind-map",
+   "Six phone pictures 304×355 (from “From Concept to Detailed Design” and nearby)",
+   "at least 760×890"
+  ],
+  [
+   "/about",
+   "Your portrait, 533×697",
+   "at least 1000×1310"
+  ],
+  [
+   "/allcampus",
+   "Two pictures, 435×432 and 1441×1080",
+   "at least 960×955 and 1610 wide"
+  ],
+  [
+   "/altrionconnect",
+   "Two pictures, 1440×1080",
+   "at least 1610 wide"
+  ],
+  [
+   "/blossom",
+   "Logo picture, 720×720",
+   "at least 1000×1000"
+  ],
+  [
+   "/buddy",
+   "Tool icon, 36×33",
+   "at least 72×72, or SVG"
+  ],
+  [
+   "/playground",
+   "Glyph, Bookshelf, Robot",
+   "at least 960 wide"
+  ],
+  [
+   "/vbss-2026",
+   "Three pictures, 1427 to 1707 wide",
+   "at least 2020 wide"
+  ]
+ ],
+ "assets": [
+  "Nothing was enlarged artificially.",
+  "53 unused pictures from earlier home page versions are still in the repository. They are never downloaded by visitors.",
+  "Covers on /about now come in smaller sizes; the originals are still there."
+ ],
+ "questions": [
+  "**Years of experience:** the resume says 5, the site says 6+.",
+  "**Healthy Mind Map start:** the summary says 8/25, the full study 11/25.",
+  "**Vizient:** the site says Product Designer from 2022, the resume UX Designer from January 2023.",
+  "**VendorBridge:** “a year of dev-led design” at the top, “two years of development” further down.",
+  "**Healthy Mind Map:** the heading “Healthy Mind Map?” reads like an unfinished question.",
+  "**Healthy Mind Map, “From Concept to Detailed Design”:** the captions describe changes that are hard to see, because the pictures are nearly the same.",
+  "**Iridium Outcomes:** the Messaging slide appears twice.",
+  "**American First Finance, Iridium and the other former “Beyond Product Design” pages:** no page links to them.",
+  "**Toolkit:** on desktop one item is Inspect, which opens GitHub; on tablet and phone it is Glyph.",
+  "**About, Two Truths One Lie:** the card says “Figma & Figma Sites”, the answer “Figma and Framer”. The site no longer runs on Framer.",
+  "**About, games:** some years look wrong, such as Grand Theft Auto 2000 on a GTA IV cover, Dragon Ball Z Burst Limit 2000 and Kung Fu Panda 2015.",
+  "**About, albums:** “the walthers” is probably The Walters.",
+  "**Music player:** plays sample tracks until Spotify keys are set on Vercel.",
+  "**Project pages** still use the older embedded music player."
+ ],
+ "studies": [
+  {
+   "name": "Healthy Mind Map (full study and summary)",
+   "port": "Ported completely. Three faults of the Framer version are fixed: a covered section, a section missing on tablet, and the order on phones.",
+   "strong": "Distinct idea, strong visuals, clear reasons behind design choices.",
+   "weak": "No results or user feedback. Several pictures are soft. Long.",
+   "next": "One line on what testing or the client said, and sharper exports."
+  },
+  {
+   "name": "VendorBridge (full study and summary)",
+   "port": "Ported completely, including the before / after flips.",
+   "strong": "The best story: failed release, constraints, plan, before and after, a named review.",
+   "weak": "The outcome stays general although Home promises “a multimillion-dollar contract”. The time frame contradicts itself.",
+   "next": "Say in one sentence what happened with the contract."
+  },
+  {
+   "name": "Altrion Connect",
+   "port": "Ported completely. The tablet introduction now shows the right project.",
+   "strong": "Complex data shown calmly; the comparison slider says it quickly.",
+   "weak": "A gallery, not a case study: no problem, process or result.",
+   "next": "Three short notes: problem, decision, effect."
+  },
+  {
+   "name": "All Campus",
+   "port": "Ported completely.",
+   "strong": "Polished, with a clear before and after.",
+   "weak": "No numbers although the title says “Drive Growth”.",
+   "next": "One growth figure, or a softer title."
+  },
+  {
+   "name": "American First Finance",
+   "port": "Ported completely. The tablet introduction now shows the right project.",
+   "strong": "Broad brand work, well presented.",
+   "weak": "No page links to it, and your part in the team effort is not spelled out.",
+   "next": "Link it somewhere or retire it."
+  },
+  {
+   "name": "Iridium Outcomes",
+   "port": "Ported completely. The tablet introduction now shows the right project.",
+   "strong": "Coherent identity with a full guide.",
+   "weak": "One slide twice, small text in the slides, no page links to it.",
+   "next": "Remove the duplicate slide."
+  },
+  {
+   "name": "Blossom",
+   "port": "Ported completely. The prototype is blocked on the test machine.",
+   "strong": "Shows how you work with AI tools, honestly framed as an exercise.",
+   "weak": "Takeaways are generic.",
+   "next": "One concrete thing that went wrong and what you learned."
+  },
+  {
+   "name": "Saturday Design System",
+   "port": "Ported completely. The live system is blocked on the test machine.",
+   "strong": "Clear purpose, short.",
+   "weak": "More about the tools than the design decisions.",
+   "next": "Show one component from Figma to code."
+  },
+  {
+   "name": "Buddy, Robot Animation",
+   "port": "Ported completely. The Buddy card now fits on phones.",
+   "strong": "Memorable and personal.",
+   "weak": "Very short.",
+   "next": "Nothing needed; they work as playground pieces."
+  }
+ ],
+ "verdict": "Ready to publish, once Blake approves it. No critical or serious defect is open. Embedded sites and real devices could not be tested here.",
+ "shotsReviewed": "About 480 full-page and state pictures, on contact sheets. First-screen pictures were compared automatically between passes",
+ "notVerified": [
+  "What loads inside the embedded sites (Netlify, Figma Sites, Vercel, Spotify): blocked by the network of the test machine. Their addresses are the ones Framer uses.",
+  "The LinkedIn and Spotify links, for the same reason.",
+  "Real phones, Safari on a Mac, Edge, and a screen reader.",
+  "Live music with Spotify keys: needs keys that are not in this repository.",
+  "Behaviour on the live domain: nothing was deployed.",
+  "Whether claims, dates and numbers are true: only Blake can say."
+ ],
+ "done": [
+  [
+   "Every route has been audited individually.",
+   "Yes",
+   ""
+  ],
+  [
+   "Every applicable QA requirement has three separately documented results.",
+   "Yes",
+   "8,681 of 9,071. The rest exist on one version only: renamed pages and links, new picture sizes, and one check added after pass 2"
+  ],
+  [
+   "Every original content item has been accounted for.",
+   "Yes",
+   "Text, pictures and order compared with Framer on all 12 project pages"
+  ],
+  [
+   "Every image has been evaluated for visual quality.",
+   "Yes",
+   "28 results on 19 pictures need new exports; listed"
+  ],
+  [
+   "All required responsive configurations have been tested.",
+   "Yes",
+   "Simulated devices"
+  ],
+  [
+   "Mobile navigation and touch interactions work correctly.",
+   "Yes",
+   "Simulated touch"
+  ],
+  [
+   "All intended interactions and animations work.",
+   "Yes",
+   "Except inside blocked embeds"
+  ],
+  [
+   "All internal links and required external links work.",
+   "Partly",
+   "All internal links work. 44 external checks are blocked here"
+  ],
+  [
+   "All identified spelling and grammar errors are corrected.",
+   "Yes",
+   "Questions about facts are left to Blake"
+  ],
+  [
+   "No unresolved critical or high-severity defects remain.",
+   "Yes",
+   ""
+  ],
+  [
+   "No unexplained console errors or broken assets remain.",
+   "Yes",
+   "Errors from blocked hosts are explained"
+  ],
+  [
+   "Performance targets are met or justified exceptions are documented.",
+   "Yes",
+   "Three phone pages paint later than 2.5s; Buddy blocks longer than 200ms. Every score is 90 or more"
+  ],
+  [
+   "Accessibility checks have been completed with limitations documented.",
+   "Yes",
+   "No screen reader test"
+  ],
+  [
+   "Cross-browser testing has been completed to the extent possible.",
+   "Yes",
+   "Three engines; no real devices"
+  ],
+  [
+   "The production build succeeds.",
+   "Yes",
+   ""
+  ],
+  [
+   "Final screenshots have been captured and individually reviewed.",
+   "Yes",
+   ""
+  ],
+  [
+   "All introduced regressions have been corrected and retested.",
+   "Yes",
+   "Four, all caused by this review"
+  ],
+  [
+   "The master QA report and supporting evidence are complete.",
+   "Yes",
+   ""
+  ]
+ ],
+ "scoreIntro": "Judged as a hiring design lead would, not as the person who tested it.",
+ "scores": [
+  [
+   "First impression",
+   9,
+   "Calm hero, a clear sentence and a personal illustration",
+   "–"
+  ],
+  [
+   "Overall visual polish",
+   8.5,
+   "Consistent and careful; some soft pictures",
+   "New exports from the list"
+  ],
+  [
+   "Professional credibility",
+   8,
+   "Named reviews and real clients, but dates and years contradict the resume",
+   "Settle the facts listed in the content report"
+  ],
+  [
+   "Typography",
+   8.5,
+   "Good pairing and hierarchy; small gray text in places",
+   "Raise the smallest captions by a step"
+  ],
+  [
+   "Layout composition",
+   8.5,
+   "Strong rhythm on Home; summary pages leave the right column empty after the first screen",
+   "Use that column for short notes"
+  ],
+  [
+   "Responsive design",
+   8.5,
+   "Works from 320 to 1920; tablet is the plainest layout",
+   "Two-column cards on tablets"
+  ],
+  [
+   "Image quality",
+   7.5,
+   "Most are sharp; 19 are smaller than a sharp screen needs",
+   "New exports from the list"
+  ],
+  [
+   "Interaction quality",
+   8.5,
+   "Toolkit wheel, flips, canvas and shelves feel considered; two different music players",
+   "Use the new player on project pages"
+  ],
+  [
+   "Motion quality",
+   8.5,
+   "Smooth and restrained; no way to pause rows",
+   "A small pause button"
+  ],
+  [
+   "Case study storytelling",
+   7,
+   "VendorBridge and Healthy Mind Map tell a story; the other two are galleries, and results are missing",
+   "One result per project"
+  ],
+  [
+   "Consistency",
+   8,
+   "One system throughout; project pages differ from the new Home in nav and player",
+   "Bring the project pages closer to Home"
+  ],
+  [
+   "Attention to detail",
+   8.5,
+   "Copy and small states are clean; a few facts are open",
+   "Answer the questions in the content report"
+  ],
+  [
+   "Ease of navigation",
+   8,
+   "Next menu and index work well; several pages have no link to them and embeds have no way back",
+   "Link or retire those pages"
+  ],
+  [
+   "Perceived performance",
+   9,
+   "Fast first paint, no jumps",
+   "–"
+  ],
+  [
+   "Memorability",
+   9,
+   "Arcade, Buddy, shelves and van stickers stay in mind",
+   "–"
+  ]
+ ],
+ "goLive": [
+  "Your approval: nothing has been deployed.",
+  "Set `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` on Vercel if the player should play your music.",
+  "Open the site on your own phone and click through the embedded prototypes.",
+  "The steps for moving the domain are in `docs/GO-LIVE.md`. They have not been started."
+ ]
+}

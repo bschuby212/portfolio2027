@@ -27,7 +27,7 @@ for (const r of CONTENT) for (const form of ['mobile', 'desktop']) for (const [k
   let any = false; for (const p of PASSES) { const m = med(p, r, form); if (!m) continue; any = true; c[p] = ok(m[k], form) ? 'PASS' : 'FAIL'; const x = perf[p].find((y) => y.route === r && y.form === form); c.evidence[p] = { finding: `${show(k, m[k])} (${m.runs} runs)`, at: x.at, build: x.build, record: `qa/data/${p}/perf-runs-*.json` }; }
   if (any) { c.now = c.pass3 || 'NOT_RUN'; all.push(c); }
 }
-save('qa-checklist.json', all);
+writeFileSync(`${Q}/data/qa-checklist.json`, `[\n${all.map((c) => JSON.stringify(c)).join(',\n')}\n]`);
 
 const CATS = ['Migration fidelity', 'Responsive design', 'Mobile usability', 'Visual design', 'Content and copy', 'Images and assets', 'Navigation', 'Interactive components', 'Animation', 'Performance', 'Accessibility', 'Browser compatibility', 'SEO', 'Engineering', 'Resilience', 'Security'];
 const LABEL = { PASS: 'passed', FAIL: 'failed', BLOCKED: 'blocked', NOT_VERIFIED: 'not verified', NOT_APPLICABLE: 'not applicable' };
@@ -48,7 +48,7 @@ const S = (h, b) => `\n## ${h}\n\n${b}\n`;
 const page = (r) => readFileSync(`${ROOT}/pages/${r}.html`, 'utf8'), tag = (s, re) => s.match(re)?.[1]?.replace(/&amp;/g, '&').replace(/&#39;/g, '’') || '';
 
 // ── inventories
-const vercel = JSON.parse(readFileSync(`${ROOT}/vercel.json`)), sitemap = readFileSync(`${ROOT}/public/sitemap.xml`, 'utf8');
+const vercel = JSON.parse(readFileSync(`${ROOT}/vercel.json`)), sitemap = readFileSync(`${ROOT}/dist/sitemap.xml`, 'utf8');
 const routes = ROUTES.map((r) => { const h = page(r); return { route: path(r), kind: EMBEDS.includes(r) ? 'Full-screen embed' : 'Page', title: tag(h, /<title>([^<]*)/), description: tag(h, /name="description" content="([^"]*)/), onFramer: framer.includes(path(r)), inSitemap: sitemap.includes(`.com${path(r)}<`), components: [...new Set([...h.matchAll(/data-c="([a-z-]+)"/g)].map((m) => m[1]))], shared: [...new Set([...h.matchAll(/<!-- include:([\w-]+)/g)].map((m) => m[1]))], embeds: [...h.matchAll(/<iframe[^>]*src="([^"]+)/g)].map((m) => m[1]).filter((v, i, a) => a.indexOf(v) === i) }; });
 save('route-inventory.json', routes);
 const redirects = framer.map((f) => { const to = vercel.redirects?.find((x) => x.source === f); return { from: `https://blakeschubert.com${f}`, to: to ? to.destination : f, type: to ? 'permanent redirect' : 'same address', exists: ROUTES.includes((to ? to.destination : f).slice(1) || 'index') }; });

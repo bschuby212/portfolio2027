@@ -969,7 +969,7 @@
   "fix": "Other pictures wait, unused fonts are no longer loaded first. Lowering picture quality would close the rest of the gap; not done",
   "check": "^LH-(ABOUT|ALLCAMPUS|PLAYGROUND)-MOBILE-LCP$",
   "picture": "",
-  "status": "PENDING"
+  "status": "Unresolved: About went from 3.15s to 2.55s; All Campus (3.2s) and Playground (2.7s) did not improve. Only lower picture quality would change that"
  },
  {
   "id": "DEF-055",
@@ -997,7 +997,7 @@
   "component": "Pictures",
   "viewport": "All",
   "browser": "All",
-  "title": "16 pictures are smaller than a sharp screen needs",
+  "title": "19 pictures are smaller than a sharp screen needs",
   "expected": "At least 2 pixels per point on desktop",
   "actual": "0.8 to 1.8. The files on Framer are the same size",
   "repro": "Open /healthy-mind-map on a Retina screen and look at “From Concept to Detailed Design”",
@@ -1060,5 +1060,23 @@
   "check": "",
   "picture": "",
   "status": "Unresolved: Blake’s decision"
+ },
+ {
+  "id": "DEF-060",
+  "severity": "P3",
+  "foundIn": "Pass 3",
+  "route": "/healthy-mind-map",
+  "component": "Your Collection & Progress",
+  "viewport": "810–1199",
+  "browser": "All",
+  "title": "Outer phones in the picture cut off",
+  "expected": "The whole picture shows",
+  "actual": "The first and last phone were cut at the sides",
+  "repro": "Open at 1000px wide and scroll to “Your Collection & Progress”",
+  "rootCause": "This QA had brought the section back on tablet, but its box kept a fixed height",
+  "fix": "The box follows the shape of the picture",
+  "check": "",
+  "picture": "healthy-mind-map-1000",
+  "status": "Resolved"
  }
 ]

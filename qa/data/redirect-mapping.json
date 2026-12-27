@@ -1,0 +1,171 @@
+{
+ "note": "Every address on the live Framer site and where it goes here. New pages are listed apart.",
+ "redirects": [
+  {
+   "from": "https://blakeschubert.com/",
+   "to": "/",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/about",
+   "to": "/about",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/digital-bookshelf",
+   "to": "/digital-bookshelf",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/allcampus",
+   "to": "/allcampus",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/altrionconnect",
+   "to": "/altrionconnect",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/american-first-finance",
+   "to": "/american-first-finance",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/iridium-outcomes",
+   "to": "/iridium-outcomes",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/why-im-looking",
+   "to": "/why-im-looking",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/promentor",
+   "to": "/promentor",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/vendor-bridge-summary",
+   "to": "/vendor-bridge-summary",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/healthy-mind-map-summary",
+   "to": "/healthy-mind-map-summary",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/blossom-full",
+   "to": "/blossom-full",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/blossom",
+   "to": "/blossom",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/robot-animation",
+   "to": "/robot-animation",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/buddy",
+   "to": "/buddy",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/saturday-design-system",
+   "to": "/saturday-design-system",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/saturday-design-system-full",
+   "to": "/saturday-design-system-full",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/healthy-mind-map",
+   "to": "/healthy-mind-map",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/vbss-2026",
+   "to": "/vbss-2026",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/retrotv",
+   "to": "/retrotv",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/invoicegenerator",
+   "to": "/invoicegenerator",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/glpyh",
+   "to": "/glyph",
+   "type": "permanent redirect",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/inspect",
+   "to": "/inspect",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/uirate",
+   "to": "/uirate",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/inspo",
+   "to": "/inspo",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/commands",
+   "to": "/commands",
+   "type": "same address",
+   "exists": true
+  },
+  {
+   "from": "https://blakeschubert.com/test",
+   "to": "/test",
+   "type": "same address",
+   "exists": true
+  }
+ ],
+ "newHere": [
+  "/glyph",
+  "/playground"
+ ]
+}

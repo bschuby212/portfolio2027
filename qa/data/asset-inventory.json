@@ -42,46 +42,6 @@
   ]
  },
  {
-  "file": "/img/0rHjR4IdySNoSpd8WoTerjj2H8-1024.webp",
-  "pixels": "1024×768",
-  "kb": 45,
-  "format": "webp",
-  "shape": 1.333,
-  "uses": [
-   {
-    "route": "vbss-2026",
-    "view": "large",
-    "drawn": "800×600",
-    "screen": "1x",
-    "area": "new contract",
-    "loading": "lazy",
-    "variants": 2,
-    "alt": "The redesigned contract screen",
-    "decorative": false
-   }
-  ]
- },
- {
-  "file": "/img/0rHjR4IdySNoSpd8WoTerjj2H8.webp",
-  "pixels": "1440×1080",
-  "kb": 69,
-  "format": "webp",
-  "shape": 1.333,
-  "uses": [
-   {
-    "route": "vbss-2026",
-    "view": "desktop",
-    "drawn": "800×600",
-    "screen": "2x",
-    "area": "new contract",
-    "loading": "lazy",
-    "variants": 2,
-    "alt": "The redesigned contract screen",
-    "decorative": false
-   }
-  ]
- },
- {
   "file": "/img/0tB8X3JumBJtXgEmiQZcykn1Muo.webp",
   "pixels": "984×800",
   "kb": 4,
@@ -484,9 +444,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "281×160",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "166×94",
+    "screen": "3x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -495,9 +455,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "166×94",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "281×160",
+    "screen": "1x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -780,9 +740,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "377×441",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "107×125",
+    "screen": "3x",
     "area": "main",
     "loading": "lazy",
     "variants": 0,
@@ -791,9 +751,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "107×125",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "377×441",
+    "screen": "1x",
     "area": "main",
     "loading": "lazy",
     "variants": 0,
@@ -1030,9 +990,9 @@
   ]
  },
  {
-  "file": "/img/4tVk3PEmvBg91NowDwVWAP5hnAw.webp",
-  "pixels": "1199×1499",
-  "kb": 138,
+  "file": "/img/4tVk3PEmvBg91NowDwVWAP5hnAw-600.webp",
+  "pixels": "600×750",
+  "kb": 49,
   "format": "webp",
   "shape": 0.8,
   "uses": [
@@ -1042,8 +1002,8 @@
     "drawn": "200×250",
     "screen": "2x",
     "area": "book",
-    "loading": "auto",
-    "variants": 0,
+    "loading": "lazy",
+    "variants": 2,
     "alt": "Principles of UX Cover",
     "decorative": false
    },
@@ -1053,8 +1013,8 @@
     "drawn": "200×250",
     "screen": "1x",
     "area": "book",
-    "loading": "auto",
-    "variants": 0,
+    "loading": "lazy",
+    "variants": 2,
     "alt": "Principles of UX Cover",
     "decorative": false
    }
@@ -1143,9 +1103,9 @@
   ]
  },
  {
-  "file": "/img/5AJcXqXV4qj1kjKM5LZE4BNf0c4.webp",
-  "pixels": "945×1337",
-  "kb": 416,
+  "file": "/img/5AJcXqXV4qj1kjKM5LZE4BNf0c4-570.webp",
+  "pixels": "570×806",
+  "kb": 74,
   "format": "webp",
   "shape": 0.707,
   "uses": [
@@ -1156,7 +1116,7 @@
     "screen": "2x",
     "area": "Cover",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
     "decorative": false
    },
@@ -1167,7 +1127,7 @@
     "screen": "1x",
     "area": "Cover",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
     "decorative": false
    }
@@ -1436,9 +1396,9 @@
   "uses": [
    {
     "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×213",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "899×599",
+    "screen": "1x",
     "area": "Group 634318",
     "loading": "lazy",
     "variants": 2,
@@ -1447,9 +1407,9 @@
    },
    {
     "route": "allcampus",
-    "view": "large",
-    "drawn": "899×599",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "319×213",
+    "screen": "3x",
     "area": "Group 634318",
     "loading": "lazy",
     "variants": 2,
@@ -1531,22 +1491,22 @@
    },
    {
     "route": "robot-animation",
-    "view": "large",
+    "view": "phone",
     "drawn": "24×24",
-    "screen": "1x",
+    "screen": "3x",
     "area": "copy",
-    "loading": "lazy",
+    "loading": "auto",
     "variants": 0,
     "alt": "Fox character made with Mascot.dev",
     "decorative": false
    },
    {
     "route": "robot-animation",
-    "view": "phone",
+    "view": "large",
     "drawn": "24×24",
-    "screen": "3x",
+    "screen": "1x",
     "area": "copy",
-    "loading": "auto",
+    "loading": "lazy",
     "variants": 0,
     "alt": "Fox character made with Mascot.dev",
     "decorative": false
@@ -1796,9 +1756,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
+    "view": "phone",
     "drawn": "224×122",
-    "screen": "1x",
+    "screen": "3x",
     "area": "License plate cover Design",
     "loading": "lazy",
     "variants": 0,
@@ -1807,9 +1767,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
+    "view": "large",
     "drawn": "224×122",
-    "screen": "3x",
+    "screen": "1x",
     "area": "License plate cover Design",
     "loading": "lazy",
     "variants": 0,
@@ -2077,9 +2037,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "1200×800",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "390×260",
+    "screen": "3x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -2088,9 +2048,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "390×260",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "1200×800",
+    "screen": "1x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -2234,9 +2194,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
+    "view": "phone",
     "drawn": "178×199",
-    "screen": "1x",
+    "screen": "3x",
     "area": "ChatGPT Image Jul 3, 2026, 03_44_57 PM 3",
     "loading": "lazy",
     "variants": 0,
@@ -2245,9 +2205,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
+    "view": "large",
     "drawn": "178×199",
-    "screen": "3x",
+    "screen": "1x",
     "area": "ChatGPT Image Jul 3, 2026, 03_44_57 PM 3",
     "loading": "lazy",
     "variants": 0,
@@ -2519,9 +2479,9 @@
    },
    {
     "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×239",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "441×331",
+    "screen": "1x",
     "area": "131 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -2530,9 +2490,9 @@
    },
    {
     "route": "allcampus",
-    "view": "large",
-    "drawn": "441×331",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "319×239",
+    "screen": "3x",
     "area": "131 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -2592,9 +2552,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "281×154",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "166×91",
+    "screen": "3x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -2603,9 +2563,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "166×91",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "281×154",
+    "screen": "1x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -2822,7 +2782,7 @@
     "drawn": "200×250",
     "screen": "2x",
     "area": "book",
-    "loading": "auto",
+    "loading": "lazy",
     "variants": 0,
     "alt": "Kinfolk Entrepreneur Cover",
     "decorative": false
@@ -2833,7 +2793,7 @@
     "drawn": "200×250",
     "screen": "1x",
     "area": "book",
-    "loading": "auto",
+    "loading": "lazy",
     "variants": 0,
     "alt": "Kinfolk Entrepreneur Cover",
     "decorative": false
@@ -3367,9 +3327,9 @@
   ]
  },
  {
-  "file": "/img/dDUQlpegBYOdTsMvEL7ufRSAa8.webp",
-  "pixels": "707×1000",
-  "kb": 84,
+  "file": "/img/dDUQlpegBYOdTsMvEL7ufRSAa8-600.webp",
+  "pixels": "600×849",
+  "kb": 49,
   "format": "webp",
   "shape": 0.707,
   "uses": [
@@ -3379,8 +3339,8 @@
     "drawn": "200×250",
     "screen": "2x",
     "area": "book",
-    "loading": "auto",
-    "variants": 0,
+    "loading": "lazy",
+    "variants": 2,
     "alt": "Grid Systems Cover",
     "decorative": false
    },
@@ -3390,8 +3350,8 @@
     "drawn": "200×250",
     "screen": "1x",
     "area": "book",
-    "loading": "auto",
-    "variants": 0,
+    "loading": "lazy",
+    "variants": 2,
     "alt": "Grid Systems Cover",
     "decorative": false
    }
@@ -3437,9 +3397,9 @@
   "uses": [
    {
     "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×239",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "899×674",
+    "screen": "1x",
     "area": "Group 634318",
     "loading": "lazy",
     "variants": 4,
@@ -3448,9 +3408,9 @@
    },
    {
     "route": "allcampus",
-    "view": "large",
-    "drawn": "899×674",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "319×239",
+    "screen": "3x",
     "area": "Group 634318",
     "loading": "lazy",
     "variants": 4,
@@ -3700,18 +3660,7 @@
     "drawn": "802×516",
     "screen": "2x",
     "area": "compare",
-    "loading": "auto",
-    "variants": 2,
-    "alt": "Redesigned All Campus home page",
-    "decorative": false
-   },
-   {
-    "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×205",
-    "screen": "3x",
-    "area": "compare",
-    "loading": "auto",
+    "loading": "lazy",
     "variants": 2,
     "alt": "Redesigned All Campus home page",
     "decorative": false
@@ -3722,7 +3671,18 @@
     "drawn": "899×578",
     "screen": "1x",
     "area": "compare",
-    "loading": "auto",
+    "loading": "lazy",
+    "variants": 2,
+    "alt": "Redesigned All Campus home page",
+    "decorative": false
+   },
+   {
+    "route": "allcampus",
+    "view": "phone",
+    "drawn": "319×205",
+    "screen": "3x",
+    "area": "compare",
+    "loading": "lazy",
     "variants": 2,
     "alt": "Redesigned All Campus home page",
     "decorative": false
@@ -3730,11 +3690,11 @@
   ]
  },
  {
-  "file": "/img/DoSszmjxZvLcW6io2NiYQ8U8GmE.webp",
-  "pixels": "1474×1860",
-  "kb": 139,
+  "file": "/img/DoSszmjxZvLcW6io2NiYQ8U8GmE-600.webp",
+  "pixels": "600×757",
+  "kb": 31,
   "format": "webp",
-  "shape": 0.792,
+  "shape": 0.793,
   "uses": [
    {
     "route": "about",
@@ -3742,8 +3702,8 @@
     "drawn": "200×250",
     "screen": "2x",
     "area": "book",
-    "loading": "auto",
-    "variants": 0,
+    "loading": "lazy",
+    "variants": 2,
     "alt": "App Icon Book Cover",
     "decorative": false
    },
@@ -3753,8 +3713,8 @@
     "drawn": "200×250",
     "screen": "1x",
     "area": "book",
-    "loading": "auto",
-    "variants": 0,
+    "loading": "lazy",
+    "variants": 2,
     "alt": "App Icon Book Cover",
     "decorative": false
    }
@@ -4204,9 +4164,9 @@
    },
    {
     "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×239",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "442×332",
+    "screen": "1x",
     "area": "Fixed acc 4",
     "loading": "lazy",
     "variants": 4,
@@ -4215,9 +4175,9 @@
    },
    {
     "route": "allcampus",
-    "view": "large",
-    "drawn": "442×332",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "319×239",
+    "screen": "3x",
     "area": "Fixed acc 4",
     "loading": "lazy",
     "variants": 4,
@@ -4321,7 +4281,7 @@
     "drawn": "200×250",
     "screen": "2x",
     "area": "book",
-    "loading": "auto",
+    "loading": "lazy",
     "variants": 0,
     "alt": "Jony Ive Cover",
     "decorative": false
@@ -4332,7 +4292,7 @@
     "drawn": "200×250",
     "screen": "1x",
     "area": "book",
-    "loading": "auto",
+    "loading": "lazy",
     "variants": 0,
     "alt": "Jony Ive Cover",
     "decorative": false
@@ -4455,9 +4415,9 @@
   ]
  },
  {
-  "file": "/img/FeUrQrXv1u1QmC4guGz2Sscb9U.webp",
-  "pixels": "703×1000",
-  "kb": 176,
+  "file": "/img/FeUrQrXv1u1QmC4guGz2Sscb9U-570.webp",
+  "pixels": "570×811",
+  "kb": 81,
   "format": "webp",
   "shape": 0.703,
   "uses": [
@@ -4468,7 +4428,7 @@
     "screen": "2x",
     "area": "Cover",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
     "decorative": false
    },
@@ -4479,7 +4439,7 @@
     "screen": "1x",
     "area": "Cover",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
     "decorative": false
    }
@@ -4783,7 +4743,7 @@
     "drawn": "319×205",
     "screen": "3x",
     "area": "compare",
-    "loading": "auto",
+    "loading": "lazy",
     "variants": 3,
     "alt": "The All Campus website before the redesign",
     "decorative": false
@@ -4803,7 +4763,7 @@
     "drawn": "802×516",
     "screen": "2x",
     "area": "compare",
-    "loading": "auto",
+    "loading": "lazy",
     "variants": 3,
     "alt": "The All Campus website before the redesign",
     "decorative": false
@@ -4814,7 +4774,7 @@
     "drawn": "899×578",
     "screen": "1x",
     "area": "compare",
-    "loading": "auto",
+    "loading": "lazy",
     "variants": 3,
     "alt": "The All Campus website before the redesign",
     "decorative": false
@@ -4830,9 +4790,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "1200×675",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "390×219",
+    "screen": "3x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -4841,9 +4801,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "390×219",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "1200×675",
+    "screen": "1x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -5351,9 +5311,9 @@
   ]
  },
  {
-  "file": "/img/I2ofOSfZ5O2tJk7g2xIf0GnMzd8.webp",
-  "pixels": "990×1500",
-  "kb": 357,
+  "file": "/img/I2ofOSfZ5O2tJk7g2xIf0GnMzd8-600.webp",
+  "pixels": "600×909",
+  "kb": 127,
   "format": "webp",
   "shape": 0.66,
   "uses": [
@@ -5363,8 +5323,8 @@
     "drawn": "200×250",
     "screen": "2x",
     "area": "book",
-    "loading": "auto",
-    "variants": 0,
+    "loading": "lazy",
+    "variants": 2,
     "alt": "The Creative Act Cover",
     "decorative": false
    },
@@ -5374,8 +5334,8 @@
     "drawn": "200×250",
     "screen": "1x",
     "area": "book",
-    "loading": "auto",
-    "variants": 0,
+    "loading": "lazy",
+    "variants": 2,
     "alt": "The Creative Act Cover",
     "decorative": false
    }
@@ -5743,9 +5703,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "377×441",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "107×125",
+    "screen": "3x",
     "area": "main",
     "loading": "lazy",
     "variants": 0,
@@ -5754,9 +5714,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "107×125",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "377×441",
+    "screen": "1x",
     "area": "main",
     "loading": "lazy",
     "variants": 0,
@@ -6121,9 +6081,9 @@
   "uses": [
    {
     "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×239",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "899×674",
+    "screen": "1x",
     "area": "864shots so",
     "loading": "auto",
     "variants": 3,
@@ -6132,9 +6092,9 @@
    },
    {
     "route": "allcampus",
-    "view": "large",
-    "drawn": "899×674",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "319×239",
+    "screen": "3x",
     "area": "864shots so",
     "loading": "auto",
     "variants": 3,
@@ -6404,9 +6364,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "377×441",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "107×125",
+    "screen": "3x",
     "area": "main",
     "loading": "lazy",
     "variants": 0,
@@ -6415,9 +6375,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "107×125",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "377×441",
+    "screen": "1x",
     "area": "main",
     "loading": "lazy",
     "variants": 0,
@@ -6519,9 +6479,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "281×159",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "166×94",
+    "screen": "3x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -6530,9 +6490,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "166×94",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "281×159",
+    "screen": "1x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -6561,9 +6521,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "377×441",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "107×125",
+    "screen": "3x",
     "area": "main",
     "loading": "lazy",
     "variants": 0,
@@ -6572,9 +6532,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "107×125",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "377×441",
+    "screen": "1x",
     "area": "main",
     "loading": "lazy",
     "variants": 0,
@@ -6603,28 +6563,6 @@
   "uses": [
    {
     "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×239",
-    "screen": "3x",
-    "area": "Group 634318",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "Search results page with the story “ScionHealth improves retention by 43%”",
-    "decorative": false
-   },
-   {
-    "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×239",
-    "screen": "3x",
-    "area": "Group 634318",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "Search results page with the story “ScionHealth improves retention by 43%”",
-    "decorative": false
-   },
-   {
-    "route": "allcampus",
     "view": "large",
     "drawn": "899×674",
     "screen": "1x",
@@ -6639,6 +6577,28 @@
     "view": "large",
     "drawn": "899×674",
     "screen": "1x",
+    "area": "Group 634318",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "Search results page with the story “ScionHealth improves retention by 43%”",
+    "decorative": false
+   },
+   {
+    "route": "allcampus",
+    "view": "phone",
+    "drawn": "319×239",
+    "screen": "3x",
+    "area": "Group 634318",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "Search results page with the story “ScionHealth improves retention by 43%”",
+    "decorative": false
+   },
+   {
+    "route": "allcampus",
+    "view": "phone",
+    "drawn": "319×239",
+    "screen": "3x",
     "area": "Group 634318",
     "loading": "lazy",
     "variants": 4,
@@ -6947,26 +6907,6 @@
   ]
  },
  {
-  "file": "/img/kYN9y0CCexH59u8pWpvgAJnkHoo-1600.webp",
-  "pixels": "1600×1200",
-  "kb": 106,
-  "format": "webp",
-  "shape": 1.333,
-  "uses": [
-   {
-    "route": "index",
-    "view": "phone",
-    "drawn": "351×263",
-    "screen": "3x",
-    "area": "Container",
-    "loading": "lazy",
-    "variants": 3,
-    "alt": "Inspiration Library",
-    "decorative": false
-   }
-  ]
- },
- {
   "file": "/img/kYN9y0CCexH59u8pWpvgAJnkHoo.webp",
   "pixels": "1920×1440",
   "kb": 160,
@@ -6983,6 +6923,17 @@
     "variants": 0,
     "alt": "Inspiration Library project",
     "decorative": true
+   },
+   {
+    "route": "index",
+    "view": "phone",
+    "drawn": "351×263",
+    "screen": "3x",
+    "area": "Container",
+    "loading": "lazy",
+    "variants": 3,
+    "alt": "Inspiration Library",
+    "decorative": false
    },
    {
     "route": "index",
@@ -7284,9 +7235,9 @@
   "uses": [
    {
     "route": "healthy-mind-map-summary",
-    "view": "large",
-    "drawn": "453×453",
-    "screen": "1x",
+    "view": "desktop",
+    "drawn": "405×405",
+    "screen": "2x",
     "area": "854 2x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -7295,9 +7246,9 @@
    },
    {
     "route": "healthy-mind-map-summary",
-    "view": "desktop",
-    "drawn": "405×405",
-    "screen": "2x",
+    "view": "large",
+    "drawn": "453×453",
+    "screen": "1x",
     "area": "854 2x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -7326,39 +7277,6 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "480×480",
-    "screen": "1x",
-    "area": "854 2x_shots_so",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "“Pick your starting point” screen",
-    "decorative": false
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "480×480",
-    "screen": "1x",
-    "area": "854 2x_shots_so",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "480×480",
-    "screen": "1x",
-    "area": "854 2x_shots_so",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
     "view": "phone",
     "drawn": "240×240",
     "screen": "3x",
@@ -7384,6 +7302,39 @@
     "view": "phone",
     "drawn": "240×240",
     "screen": "3x",
+    "area": "854 2x_shots_so",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "480×480",
+    "screen": "1x",
+    "area": "854 2x_shots_so",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "“Pick your starting point” screen",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "480×480",
+    "screen": "1x",
+    "area": "854 2x_shots_so",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "480×480",
+    "screen": "1x",
     "area": "854 2x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -7825,39 +7776,6 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "384×480",
-    "screen": "1x",
-    "area": "653 2x_shots_so",
-    "loading": "lazy",
-    "variants": 3,
-    "alt": "Roadside Diner sticker",
-    "decorative": false
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "384×480",
-    "screen": "1x",
-    "area": "653 2x_shots_so",
-    "loading": "lazy",
-    "variants": 3,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "384×480",
-    "screen": "1x",
-    "area": "653 2x_shots_so",
-    "loading": "lazy",
-    "variants": 3,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
     "view": "phone",
     "drawn": "192×240",
     "screen": "3x",
@@ -7883,6 +7801,39 @@
     "view": "phone",
     "drawn": "192×240",
     "screen": "3x",
+    "area": "653 2x_shots_so",
+    "loading": "lazy",
+    "variants": 3,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
+    "area": "653 2x_shots_so",
+    "loading": "lazy",
+    "variants": 3,
+    "alt": "Roadside Diner sticker",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
+    "area": "653 2x_shots_so",
+    "loading": "lazy",
+    "variants": 3,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
     "area": "653 2x_shots_so",
     "loading": "lazy",
     "variants": 3,
@@ -7933,39 +7884,6 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "480×480",
-    "screen": "1x",
-    "area": "920 2x_shots_so",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "“So we made it easier to see” screen",
-    "decorative": false
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "480×480",
-    "screen": "1x",
-    "area": "920 2x_shots_so",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "480×480",
-    "screen": "1x",
-    "area": "920 2x_shots_so",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
     "view": "phone",
     "drawn": "240×240",
     "screen": "3x",
@@ -7991,6 +7909,39 @@
     "view": "phone",
     "drawn": "240×240",
     "screen": "3x",
+    "area": "920 2x_shots_so",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "480×480",
+    "screen": "1x",
+    "area": "920 2x_shots_so",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "“So we made it easier to see” screen",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "480×480",
+    "screen": "1x",
+    "area": "920 2x_shots_so",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "480×480",
+    "screen": "1x",
     "area": "920 2x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -8041,9 +7992,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "281×155",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "166×92",
+    "screen": "3x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -8052,9 +8003,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "166×92",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "281×155",
+    "screen": "1x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -8094,22 +8045,22 @@
    },
    {
     "route": "robot-animation",
-    "view": "large",
+    "view": "phone",
     "drawn": "28×28",
-    "screen": "1x",
+    "screen": "3x",
     "area": "copy",
-    "loading": "lazy",
+    "loading": "auto",
     "variants": 0,
     "alt": "",
     "decorative": false
    },
    {
     "route": "robot-animation",
-    "view": "phone",
+    "view": "large",
     "drawn": "28×28",
-    "screen": "3x",
+    "screen": "1x",
     "area": "copy",
-    "loading": "auto",
+    "loading": "lazy",
     "variants": 0,
     "alt": "",
     "decorative": false
@@ -8158,9 +8109,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "281×157",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "166×93",
+    "screen": "3x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -8169,9 +8120,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "166×93",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "281×157",
+    "screen": "1x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -8200,9 +8151,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "377×441",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "107×125",
+    "screen": "3x",
     "area": "main",
     "loading": "lazy",
     "variants": 0,
@@ -8211,9 +8162,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "107×125",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "377×441",
+    "screen": "1x",
     "area": "main",
     "loading": "lazy",
     "variants": 0,
@@ -8242,9 +8193,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
+    "view": "phone",
     "drawn": "203×216",
-    "screen": "1x",
+    "screen": "3x",
     "area": "ChatGPT Image Jul 5, 2026, 03_02_46 PM 3",
     "loading": "lazy",
     "variants": 0,
@@ -8253,9 +8204,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
+    "view": "large",
     "drawn": "203×216",
-    "screen": "3x",
+    "screen": "1x",
     "area": "ChatGPT Image Jul 5, 2026, 03_02_46 PM 3",
     "loading": "lazy",
     "variants": 0,
@@ -8454,9 +8405,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "384×480",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "390×488",
+    "screen": "3x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 0,
@@ -8465,9 +8416,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "390×488",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 0,
@@ -8488,11 +8439,11 @@
   ]
  },
  {
-  "file": "/img/nsH8fDKT0gbSp0z4LbmN4XVjw28.webp",
-  "pixels": "1403×1387",
-  "kb": 494,
+  "file": "/img/nsH8fDKT0gbSp0z4LbmN4XVjw28-810.webp",
+  "pixels": "810×801",
+  "kb": 175,
   "format": "webp",
-  "shape": 1.012,
+  "shape": 1.011,
   "uses": [
    {
     "route": "about",
@@ -8501,9 +8452,9 @@
     "screen": "2x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8512,9 +8463,9 @@
     "screen": "2x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8523,9 +8474,9 @@
     "screen": "2x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8534,9 +8485,9 @@
     "screen": "2x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8545,9 +8496,9 @@
     "screen": "2x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8556,9 +8507,9 @@
     "screen": "2x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8567,9 +8518,9 @@
     "screen": "2x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8578,9 +8529,9 @@
     "screen": "2x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8589,9 +8540,9 @@
     "screen": "1x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8600,9 +8551,9 @@
     "screen": "1x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8611,9 +8562,9 @@
     "screen": "1x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8622,9 +8573,9 @@
     "screen": "1x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8633,9 +8584,9 @@
     "screen": "1x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8644,9 +8595,9 @@
     "screen": "1x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8655,9 +8606,9 @@
     "screen": "1x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    },
    {
     "route": "about",
@@ -8666,9 +8617,9 @@
     "screen": "1x",
     "area": "overlay",
     "loading": "lazy",
-    "variants": 0,
+    "variants": 2,
     "alt": "",
-    "decorative": false
+    "decorative": true
    }
   ]
  },
@@ -9094,9 +9045,9 @@
    },
    {
     "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×239",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "440×330",
+    "screen": "1x",
     "area": "Group 634318",
     "loading": "lazy",
     "variants": 4,
@@ -9105,9 +9056,9 @@
    },
    {
     "route": "allcampus",
-    "view": "large",
-    "drawn": "440×330",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "319×239",
+    "screen": "3x",
     "area": "Group 634318",
     "loading": "lazy",
     "variants": 4,
@@ -9240,9 +9191,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "1200×675",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "390×219",
+    "screen": "3x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -9251,9 +9202,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "390×219",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "1200×675",
+    "screen": "1x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -9311,9 +9262,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "281×157",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "166×93",
+    "screen": "3x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -9322,9 +9273,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "166×93",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "281×157",
+    "screen": "1x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -9530,9 +9481,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "281×151",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "166×89",
+    "screen": "3x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -9541,9 +9492,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "166×89",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "281×151",
+    "screen": "1x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -9603,9 +9554,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "1200×637",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "390×260",
+    "screen": "3x",
     "area": "main",
     "loading": "lazy",
     "variants": 4,
@@ -9614,9 +9565,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "390×260",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "1200×637",
+    "screen": "1x",
     "area": "main",
     "loading": "lazy",
     "variants": 4,
@@ -10247,6 +10198,17 @@
   "uses": [
    {
     "route": "healthy-mind-map",
+    "view": "phone",
+    "drawn": "312×416",
+    "screen": "3x",
+    "area": "580 1x_shots_so",
+    "loading": "lazy",
+    "variants": 3,
+    "alt": "The mind map as a road",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
     "view": "large",
     "drawn": "568×757",
     "screen": "1x",
@@ -10288,17 +10250,6 @@
     "variants": 3,
     "alt": "",
     "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "312×416",
-    "screen": "3x",
-    "area": "580 1x_shots_so",
-    "loading": "lazy",
-    "variants": 3,
-    "alt": "The mind map as a road",
-    "decorative": false
    },
    {
     "route": "healthy-mind-map",
@@ -10397,9 +10348,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "1200×800",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "390×260",
+    "screen": "3x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -10408,9 +10359,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "390×260",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "1200×800",
+    "screen": "1x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -10501,50 +10452,6 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "1200×900",
-    "screen": "1x",
-    "area": "205 2x_shots_so",
-    "loading": "auto",
-    "variants": 4,
-    "alt": "Healthy Mind Map onboarding screens",
-    "decorative": false
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "640×480",
-    "screen": "1x",
-    "area": "205 2x_shots_so",
-    "loading": "auto",
-    "variants": 4,
-    "alt": "Healthy Mind Map onboarding screens",
-    "decorative": false
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "640×480",
-    "screen": "1x",
-    "area": "205 2x_shots_so",
-    "loading": "auto",
-    "variants": 4,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "640×480",
-    "screen": "1x",
-    "area": "205 2x_shots_so",
-    "loading": "auto",
-    "variants": 4,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
     "view": "phone",
     "drawn": "390×293",
     "screen": "3x",
@@ -10581,6 +10488,50 @@
     "view": "phone",
     "drawn": "320×240",
     "screen": "3x",
+    "area": "205 2x_shots_so",
+    "loading": "auto",
+    "variants": 4,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "1200×900",
+    "screen": "1x",
+    "area": "205 2x_shots_so",
+    "loading": "auto",
+    "variants": 4,
+    "alt": "Healthy Mind Map onboarding screens",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "640×480",
+    "screen": "1x",
+    "area": "205 2x_shots_so",
+    "loading": "auto",
+    "variants": 4,
+    "alt": "Healthy Mind Map onboarding screens",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "640×480",
+    "screen": "1x",
+    "area": "205 2x_shots_so",
+    "loading": "auto",
+    "variants": 4,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "640×480",
+    "screen": "1x",
     "area": "205 2x_shots_so",
     "loading": "auto",
     "variants": 4,
@@ -10724,17 +10675,6 @@
   "uses": [
    {
     "route": "healthy-mind-map-summary",
-    "view": "large",
-    "drawn": "453×567",
-    "screen": "1x",
-    "area": "448 2x_shots_so",
-    "loading": "lazy",
-    "variants": 3,
-    "alt": "Mental health assessment screen",
-    "decorative": false
-   },
-   {
-    "route": "healthy-mind-map-summary",
     "view": "desktop",
     "drawn": "405×506",
     "screen": "2x",
@@ -10745,37 +10685,15 @@
     "decorative": false
    },
    {
-    "route": "healthy-mind-map",
+    "route": "healthy-mind-map-summary",
     "view": "large",
-    "drawn": "384×480",
+    "drawn": "453×567",
     "screen": "1x",
     "area": "448 2x_shots_so",
     "loading": "lazy",
     "variants": 3,
     "alt": "Mental health assessment screen",
     "decorative": false
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "384×480",
-    "screen": "1x",
-    "area": "448 2x_shots_so",
-    "loading": "lazy",
-    "variants": 3,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "384×480",
-    "screen": "1x",
-    "area": "448 2x_shots_so",
-    "loading": "lazy",
-    "variants": 3,
-    "alt": "",
-    "decorative": true
    },
    {
     "route": "healthy-mind-map",
@@ -10804,6 +10722,39 @@
     "view": "phone",
     "drawn": "192×240",
     "screen": "3x",
+    "area": "448 2x_shots_so",
+    "loading": "lazy",
+    "variants": 3,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
+    "area": "448 2x_shots_so",
+    "loading": "lazy",
+    "variants": 3,
+    "alt": "Mental health assessment screen",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
+    "area": "448 2x_shots_so",
+    "loading": "lazy",
+    "variants": 3,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
     "area": "448 2x_shots_so",
     "loading": "lazy",
     "variants": 3,
@@ -10854,9 +10805,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "281×159",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "166×94",
+    "screen": "3x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -10865,9 +10816,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "166×94",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "281×159",
+    "screen": "1x",
     "area": "plates",
     "loading": "lazy",
     "variants": 0,
@@ -10896,9 +10847,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
+    "view": "phone",
     "drawn": "224×122",
-    "screen": "1x",
+    "screen": "3x",
     "area": "License plate cover Design",
     "loading": "lazy",
     "variants": 0,
@@ -10907,9 +10858,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
+    "view": "large",
     "drawn": "224×122",
-    "screen": "3x",
+    "screen": "1x",
     "area": "License plate cover Design",
     "loading": "lazy",
     "variants": 0,
@@ -11252,28 +11203,6 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "384×480",
-    "screen": "1x",
-    "area": "580 1x_shots_so",
-    "loading": "lazy",
-    "variants": 0,
-    "alt": "Therapy prep summary",
-    "decorative": false
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "384×480",
-    "screen": "1x",
-    "area": "580 1x_shots_so",
-    "loading": "lazy",
-    "variants": 0,
-    "alt": "Therapy prep summary",
-    "decorative": false
-   },
-   {
-    "route": "healthy-mind-map",
     "view": "phone",
     "drawn": "390×488",
     "screen": "3x",
@@ -11288,6 +11217,28 @@
     "view": "phone",
     "drawn": "390×488",
     "screen": "3x",
+    "area": "580 1x_shots_so",
+    "loading": "lazy",
+    "variants": 0,
+    "alt": "Therapy prep summary",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
+    "area": "580 1x_shots_so",
+    "loading": "lazy",
+    "variants": 0,
+    "alt": "Therapy prep summary",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 0,
@@ -11695,17 +11646,6 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "207×216",
-    "screen": "1x",
-    "area": "ChatGPT Image Jul 5, 2026, 02_59_42 PM 3",
-    "loading": "lazy",
-    "variants": 0,
-    "alt": "Sticker reading “Good adventures”",
-    "decorative": false
-   },
-   {
-    "route": "healthy-mind-map",
     "view": "phone",
     "drawn": "207×216",
     "screen": "3x",
@@ -11717,6 +11657,17 @@
    },
    {
     "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "207×216",
+    "screen": "1x",
+    "area": "ChatGPT Image Jul 5, 2026, 02_59_42 PM 3",
+    "loading": "lazy",
+    "variants": 0,
+    "alt": "Sticker reading “Good adventures”",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
     "view": "desktop",
     "drawn": "207×216",
     "screen": "2x",
@@ -11724,77 +11675,6 @@
     "loading": "lazy",
     "variants": 0,
     "alt": "Sticker reading “Good adventures”",
-    "decorative": false
-   }
-  ]
- },
- {
-  "file": "/img/szxkcv3hnVrY1VaOXg0dg7Ped4.svg",
-  "pixels": "1440×1080",
-  "kb": 826,
-  "format": "svg",
-  "shape": 1.333,
-  "uses": [
-   {
-    "route": "vbss-2026",
-    "view": "large",
-    "drawn": "800×600",
-    "screen": "1x",
-    "area": "new invoce",
-    "loading": "lazy",
-    "variants": 0,
-    "alt": "The redesigned invoice screen",
-    "decorative": false
-   },
-   {
-    "route": "vbss-2026",
-    "view": "desktop",
-    "drawn": "800×600",
-    "screen": "2x",
-    "area": "new invoce",
-    "loading": "lazy",
-    "variants": 0,
-    "alt": "The redesigned invoice screen",
-    "decorative": false
-   }
-  ]
- },
- {
-  "file": "/img/T48pRigXLbGVRa7QQeQmAFJ48zY-1024.webp",
-  "pixels": "1024×715",
-  "kb": 51,
-  "format": "webp",
-  "shape": 1.432,
-  "uses": [
-   {
-    "route": "vbss-2026",
-    "view": "large",
-    "drawn": "800×572",
-    "screen": "1x",
-    "area": "new dashboard",
-    "loading": "lazy",
-    "variants": 2,
-    "alt": "The redesigned dashboard",
-    "decorative": false
-   }
-  ]
- },
- {
-  "file": "/img/T48pRigXLbGVRa7QQeQmAFJ48zY.webp",
-  "pixels": "1440×1005",
-  "kb": 79,
-  "format": "webp",
-  "shape": 1.433,
-  "uses": [
-   {
-    "route": "vbss-2026",
-    "view": "desktop",
-    "drawn": "800×572",
-    "screen": "2x",
-    "area": "new dashboard",
-    "loading": "lazy",
-    "variants": 2,
-    "alt": "The redesigned dashboard",
     "decorative": false
    }
   ]
@@ -11881,9 +11761,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "377×442",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "107×126",
+    "screen": "3x",
     "area": "main",
     "loading": "lazy",
     "variants": 0,
@@ -11892,9 +11772,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "107×126",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "377×442",
+    "screen": "1x",
     "area": "main",
     "loading": "lazy",
     "variants": 0,
@@ -11998,9 +11878,9 @@
   "uses": [
    {
     "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×239",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "899×674",
+    "screen": "1x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -12009,9 +11889,9 @@
    },
    {
     "route": "allcampus",
-    "view": "large",
-    "drawn": "899×674",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "319×239",
+    "screen": "3x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -12060,9 +11940,9 @@
    },
    {
     "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×213",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "441×294",
+    "screen": "1x",
     "area": "850shots so",
     "loading": "lazy",
     "variants": 3,
@@ -12071,9 +11951,9 @@
    },
    {
     "route": "allcampus",
-    "view": "large",
-    "drawn": "441×294",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "319×213",
+    "screen": "3x",
     "area": "850shots so",
     "loading": "lazy",
     "variants": 3,
@@ -12133,17 +12013,6 @@
   "uses": [
    {
     "route": "healthy-mind-map-summary",
-    "view": "large",
-    "drawn": "453×567",
-    "screen": "1x",
-    "area": "93 2x_shots_so",
-    "loading": "lazy",
-    "variants": 3,
-    "alt": "Changing the color of the camper van",
-    "decorative": false
-   },
-   {
-    "route": "healthy-mind-map-summary",
     "view": "desktop",
     "drawn": "405×506",
     "screen": "2x",
@@ -12154,37 +12023,15 @@
     "decorative": false
    },
    {
-    "route": "healthy-mind-map",
+    "route": "healthy-mind-map-summary",
     "view": "large",
-    "drawn": "384×480",
+    "drawn": "453×567",
     "screen": "1x",
     "area": "93 2x_shots_so",
     "loading": "lazy",
     "variants": 3,
     "alt": "Changing the color of the camper van",
     "decorative": false
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "384×480",
-    "screen": "1x",
-    "area": "93 2x_shots_so",
-    "loading": "lazy",
-    "variants": 3,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "384×480",
-    "screen": "1x",
-    "area": "93 2x_shots_so",
-    "loading": "lazy",
-    "variants": 3,
-    "alt": "",
-    "decorative": true
    },
    {
     "route": "healthy-mind-map",
@@ -12213,6 +12060,39 @@
     "view": "phone",
     "drawn": "192×240",
     "screen": "3x",
+    "area": "93 2x_shots_so",
+    "loading": "lazy",
+    "variants": 3,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
+    "area": "93 2x_shots_so",
+    "loading": "lazy",
+    "variants": 3,
+    "alt": "Changing the color of the camper van",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
+    "area": "93 2x_shots_so",
+    "loading": "lazy",
+    "variants": 3,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
     "area": "93 2x_shots_so",
     "loading": "lazy",
     "variants": 3,
@@ -12274,9 +12154,9 @@
    },
    {
     "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×319",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "442×442",
+    "screen": "1x",
     "area": "Fixed acc 4",
     "loading": "lazy",
     "variants": 4,
@@ -12285,9 +12165,9 @@
    },
    {
     "route": "allcampus",
-    "view": "large",
-    "drawn": "442×442",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "319×319",
+    "screen": "3x",
     "area": "Fixed acc 4",
     "loading": "lazy",
     "variants": 4,
@@ -12378,9 +12258,9 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "1200×800",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "390×260",
+    "screen": "3x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -12389,9 +12269,9 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "phone",
-    "drawn": "390×260",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "1200×800",
+    "screen": "1x",
     "area": "580 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -12816,9 +12696,9 @@
   "uses": [
    {
     "route": "healthy-mind-map-summary",
-    "view": "large",
-    "drawn": "453×453",
-    "screen": "1x",
+    "view": "desktop",
+    "drawn": "405×405",
+    "screen": "2x",
     "area": "477 2x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -12827,9 +12707,9 @@
    },
    {
     "route": "healthy-mind-map-summary",
-    "view": "desktop",
-    "drawn": "405×405",
-    "screen": "2x",
+    "view": "large",
+    "drawn": "453×453",
+    "screen": "1x",
     "area": "477 2x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -12849,39 +12729,6 @@
    },
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "480×480",
-    "screen": "1x",
-    "area": "477 2x_shots_so",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "“What’s been on your mind?” screen",
-    "decorative": false
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "480×480",
-    "screen": "1x",
-    "area": "477 2x_shots_so",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "480×480",
-    "screen": "1x",
-    "area": "477 2x_shots_so",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
     "view": "phone",
     "drawn": "240×240",
     "screen": "3x",
@@ -12907,6 +12754,39 @@
     "view": "phone",
     "drawn": "240×240",
     "screen": "3x",
+    "area": "477 2x_shots_so",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "480×480",
+    "screen": "1x",
+    "area": "477 2x_shots_so",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "“What’s been on your mind?” screen",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "480×480",
+    "screen": "1x",
+    "area": "477 2x_shots_so",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "480×480",
+    "screen": "1x",
     "area": "477 2x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -13039,50 +12919,6 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "1200×800",
-    "screen": "1x",
-    "area": "580 1x_shots_so",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "Roadside event: the radio",
-    "decorative": false
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "720×480",
-    "screen": "1x",
-    "area": "899 2x_shots_so",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "Roadside event: the radio",
-    "decorative": false
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "720×480",
-    "screen": "1x",
-    "area": "899 2x_shots_so",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "720×480",
-    "screen": "1x",
-    "area": "899 2x_shots_so",
-    "loading": "lazy",
-    "variants": 4,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
     "view": "phone",
     "drawn": "390×260",
     "screen": "3x",
@@ -13119,6 +12955,50 @@
     "view": "phone",
     "drawn": "360×240",
     "screen": "3x",
+    "area": "899 2x_shots_so",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "1200×800",
+    "screen": "1x",
+    "area": "580 1x_shots_so",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "Roadside event: the radio",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "720×480",
+    "screen": "1x",
+    "area": "899 2x_shots_so",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "Roadside event: the radio",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "720×480",
+    "screen": "1x",
+    "area": "899 2x_shots_so",
+    "loading": "lazy",
+    "variants": 4,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "720×480",
+    "screen": "1x",
     "area": "899 2x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -13251,9 +13131,9 @@
    },
    {
     "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×317",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "440×437",
+    "screen": "1x",
     "area": "Group 634318",
     "loading": "lazy",
     "variants": 0,
@@ -13262,9 +13142,9 @@
    },
    {
     "route": "allcampus",
-    "view": "large",
-    "drawn": "440×437",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "319×317",
+    "screen": "3x",
     "area": "Group 634318",
     "loading": "lazy",
     "variants": 0,
@@ -13560,9 +13440,9 @@
   "uses": [
    {
     "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×239",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "899×674",
+    "screen": "1x",
     "area": "131 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -13571,9 +13451,9 @@
    },
    {
     "route": "allcampus",
-    "view": "large",
-    "drawn": "899×674",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "319×239",
+    "screen": "3x",
     "area": "131 1x_shots_so",
     "loading": "lazy",
     "variants": 4,
@@ -13918,39 +13798,6 @@
   "uses": [
    {
     "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "384×480",
-    "screen": "1x",
-    "area": "189 2x_shots_so",
-    "loading": "lazy",
-    "variants": 3,
-    "alt": "Bike rack for the van",
-    "decorative": false
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "384×480",
-    "screen": "1x",
-    "area": "189 2x_shots_so",
-    "loading": "lazy",
-    "variants": 3,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
-    "view": "large",
-    "drawn": "384×480",
-    "screen": "1x",
-    "area": "189 2x_shots_so",
-    "loading": "lazy",
-    "variants": 3,
-    "alt": "",
-    "decorative": true
-   },
-   {
-    "route": "healthy-mind-map",
     "view": "phone",
     "drawn": "192×240",
     "screen": "3x",
@@ -13976,6 +13823,39 @@
     "view": "phone",
     "drawn": "192×240",
     "screen": "3x",
+    "area": "189 2x_shots_so",
+    "loading": "lazy",
+    "variants": 3,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
+    "area": "189 2x_shots_so",
+    "loading": "lazy",
+    "variants": 3,
+    "alt": "Bike rack for the van",
+    "decorative": false
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
+    "area": "189 2x_shots_so",
+    "loading": "lazy",
+    "variants": 3,
+    "alt": "",
+    "decorative": true
+   },
+   {
+    "route": "healthy-mind-map",
+    "view": "large",
+    "drawn": "384×480",
+    "screen": "1x",
     "area": "189 2x_shots_so",
     "loading": "lazy",
     "variants": 3,
@@ -14143,9 +14023,9 @@
   "uses": [
    {
     "route": "allcampus",
-    "view": "phone",
-    "drawn": "319×239",
-    "screen": "3x",
+    "view": "large",
+    "drawn": "899×674",
+    "screen": "1x",
     "area": "850shots so",
     "loading": "lazy",
     "variants": 4,
@@ -14154,9 +14034,9 @@
    },
    {
     "route": "allcampus",
-    "view": "large",
-    "drawn": "899×674",
-    "screen": "1x",
+    "view": "phone",
+    "drawn": "319×239",
+    "screen": "3x",
     "area": "850shots so",
     "loading": "lazy",
     "variants": 4,
