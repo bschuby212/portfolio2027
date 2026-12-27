@@ -1,6 +1,7 @@
 import { reducedMotion } from '../motion/spring.js';
 
 const SPEED = 14;                                     // px a second
+const CALM = 0.65;                                    // the small moving studies play slower than they were recorded
 const TUCK = 28;                                      // the sheets above and below each cover this much of the window
 
 /** Three rows of designs drifting sideways, every other row the other way, behind the page.
@@ -52,7 +53,10 @@ export function mount(win) {
     y = goal();
     lift();
     put();
-    wall.querySelectorAll('video').forEach((v) => eye.observe(v));
+    wall.querySelectorAll('video').forEach((v) => {
+      if (v.poster.includes('/motion-')) v.defaultPlaybackRate = v.playbackRate = CALM;
+      eye.observe(v);
+    });
     document.dispatchEvent(new Event('flow:watch'));             // new copies need their light drawn too
   };
   const tick = (now) => {
