@@ -11,3 +11,5 @@ a:hover > * > .framer-tmfVv .framer-g596sg, .framer-tmfVv:hover .framer-g596sg {
 [data-c="section-index"] nav { transition: width .35s cubic-bezier(.2, .8, .2, 1), height .35s cubic-bezier(.2, .8, .2, 1), border-radius .35s cubic-bezier(.2, .8, .2, 1), padding .35s, gap .35s; }
 [data-c="section-index"] nav.is-open { width: 232px !important; height: var(--open-height) !important; border-radius: 20px !important; padding: 16px 10px !important; gap: 16px !important; }
 [data-c="section-index"] nav > :last-child { transition: opacity .25s, transform .25s; }
+header :has([data-c="next-link"]) { overflow: visible !important; }   /* room for the label when a visitor spaces text out */
+@media (max-width: 359.98px) { [data-c="section-index"] nav:not(.is-open) { width: 144px !important; } }   /* leaves air beside the X and Next */

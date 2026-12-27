@@ -18,13 +18,15 @@ const partials = {
 
 /** The real address: canonical link, share card URLs, sitemap.xml and robots.txt. */
 const SITE = 'https://blakeschubert.com';
-const UNLISTED = ['404', 'test'];
+const UNLISTED = ['404', 'test', 'inspect'];
+/** Pages that show the same thing as another one point search engines there. */
+const SAME_AS = { inspect: 'glyph' };
 const seo = {
   name: 'seo',
   transformIndexHtml: { order: 'pre', handler(html, { filename }) {
     const name = filename.split('/').pop().replace('.html', '');
     if (name === '404') return html;
-    const url = `${SITE}/${name === 'index' ? '' : name}`;
+    const url = `${SITE}/${name === 'index' ? '' : SAME_AS[name] || name}`;
     return html
       .replace('property="og:image" content="/', `property="og:image" content="${SITE}/`)
       .replace('</head>', `  <link rel="canonical" href="${url}">\n  <meta property="og:url" content="${url}">\n</head>`);

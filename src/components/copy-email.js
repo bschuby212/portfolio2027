@@ -4,7 +4,7 @@ const CHECK = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" style
 export function mount(button) {
   const [icon, label] = button.children;
   const rest = { name: button.getAttribute('aria-label'), icon: icon.innerHTML, label: label.textContent };
-  const email = rest.name.replace('Copy ', '');
+  const email = rest.name.match(/\S+@\S+/)[0];
   let timer = 0;
   button.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(email); } catch { location.href = `mailto:${email}`; return; }

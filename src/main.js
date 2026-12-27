@@ -21,6 +21,7 @@ const COMPONENTS = {
   compare: () => import('./components/compare.js'),
   testimonials: () => import('./components/testimonials.js'),
   'loop-video': () => import('./components/loop-video.js'),
+  'hero-video': () => import('./components/hero-video.js'),
   'selected-work': () => import('./components/selected-work.js'),
   playground: () => import('./components/playground.js'),
   showcase: () => import('./components/showcase.js'),

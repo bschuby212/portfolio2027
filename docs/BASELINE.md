@@ -7,7 +7,7 @@
 - **Case studies** `/vbss-2026`, `/healthy-mind-map`, `/allcampus`, `/american-first-finance`, `/iridium-outcomes`, `/altrionconnect`, `/blossom`, `/saturday-design-system`
 - **Summaries** `/vendor-bridge-summary`, `/healthy-mind-map-summary`
 - **Playground** `/buddy`, `/robot-animation`, `/test` (unlisted)
-- **Full-window embeds** `/blossom-full`, `/saturday-design-system-full`, `/promentor`, `/digital-bookshelf`, `/retrotv`, `/invoicegenerator`, `/glpyh`, `/inspect`, `/uirate`, `/inspo`, `/commands`. These show a tool hosted elsewhere, as on the live site.
+- **Full-window embeds** `/blossom-full`, `/saturday-design-system-full`, `/promentor`, `/digital-bookshelf`, `/retrotv`, `/invoicegenerator`, `/glyph`, `/inspect`, `/uirate`, `/inspo`, `/commands`. These show a tool hosted elsewhere, as on the live site.
 
 ## Components
 

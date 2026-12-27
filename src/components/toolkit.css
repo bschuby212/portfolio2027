@@ -3,3 +3,4 @@
   .framer-j30kgy > .framer-1jgfemv { display: none !important; }
   .framer-j30kgy > .framer-n7loto-container.hidden-b3k1tn { display: block !important; }
 }
+@media (prefers-reduced-motion: reduce) { [data-c="toolkit"] * { transition: none !important; } }

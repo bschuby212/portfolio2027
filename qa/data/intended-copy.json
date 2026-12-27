@@ -1,0 +1,520 @@
+{
+ "changed": [
+  {
+   "from": "Satuday",
+   "to": "Saturday",
+   "why": "Spelling"
+  },
+  {
+   "from": "Designing an 3D",
+   "to": "Designing a 3D",
+   "why": "Grammar"
+  },
+  {
+   "from": "gamfied",
+   "to": "gamified",
+   "why": "Spelling"
+  },
+  {
+   "from": "There was also a very limited amount of focus areas for a user to chose.",
+   "to": "There was also a very limited number of focus areas for a user to choose from.",
+   "why": "Spelling and grammar"
+  },
+  {
+   "from": "already underway..",
+   "to": "already underway.",
+   "why": "Double full stop"
+  },
+  {
+   "from": "I'm open roles in Cleveland, Ohio or I'm open to relocation opportunities in Columbus, Ohio, as well as",
+   "to": "I'm open to roles in Cleveland, Ohio, or to relocation opportunities in Columbus, Ohio, as well as",
+   "why": "Missing word"
+  },
+  {
+   "from": "standard two-week notice and I'm open",
+   "to": "standard two-week notice, and I'm open",
+   "why": "Punctuation"
+  },
+  {
+   "from": "streamlined, workflows, and aligned",
+   "to": "streamlined workflows, and aligned",
+   "why": "Stray comma"
+  },
+  {
+   "from": "high quality releases",
+   "to": "high-quality releases",
+   "why": "Hyphen"
+  },
+  {
+   "from": "in a fast paced manufacturing environment, shaped digital tools",
+   "to": "in a fast-paced manufacturing environment and shaped digital tools",
+   "why": "Hyphen and grammar"
+  },
+  {
+   "from": "client invoices, expenses, and payment information",
+   "to": "client invoices, expenses, and payment information.",
+   "why": "Missing full stop"
+  },
+  {
+   "from": "6+ years experience",
+   "to": "6+ years of experience",
+   "why": "Grammar"
+  },
+  {
+   "from": "Prototyping W/ Cursor",
+   "to": "Prototyping with Cursor",
+   "why": "Abbreviation"
+  },
+  {
+   "from": "with kling ai",
+   "to": "with Kling AI.",
+   "why": "Product name"
+  },
+  {
+   "from": "Chat GPT",
+   "to": "ChatGPT",
+   "why": "Product name"
+  },
+  {
+   "from": "Github",
+   "to": "GitHub",
+   "why": "Product name"
+  },
+  {
+   "from": "Design Refinement & components/tokens creation",
+   "to": "Design Refinement & Component and Token Creation",
+   "why": "Matches the labels beside it"
+  },
+  {
+   "from": "Publish code base",
+   "to": "Publish Codebase",
+   "why": "Matches the labels beside it"
+  },
+  {
+   "from": "Take Aways",
+   "to": "Takeaways",
+   "why": "Spelling"
+  },
+  {
+   "from": "journey themed",
+   "to": "journey-themed",
+   "why": "Hyphen"
+  },
+  {
+   "from": "van and road trip themed",
+   "to": "van and road-trip-themed",
+   "why": "Hyphen"
+  },
+  {
+   "from": "a road trip themed",
+   "to": "a road-trip-themed",
+   "why": "Hyphen"
+  },
+  {
+   "from": "Feature Focused Instead of User Focused",
+   "to": "Feature-Focused Instead of User-Focused",
+   "why": "Same as on the other screen sizes"
+  },
+  {
+   "from": "invoicing but after a year of dev led design it was",
+   "to": "invoicing, but after a year of dev-led design it was",
+   "why": "Punctuation and hyphen"
+  },
+  {
+   "from": "dev led design",
+   "to": "dev-led design",
+   "why": "Hyphen"
+  },
+  {
+   "from": "multimillion dollar",
+   "to": "multimillion-dollar",
+   "why": "Hyphen"
+  },
+  {
+   "from": "Mayo Clinic set up a 2-day on-site",
+   "to": "Mayo Clinic set up a two-day on-site",
+   "why": "Written the same way everywhere"
+  },
+  {
+   "from": "of Vendorbridge",
+   "to": "of VendorBridge",
+   "why": "Product name"
+  },
+  {
+   "from": "Vendor Bridge",
+   "to": "VendorBridge",
+   "why": "Product name"
+  },
+  {
+   "from": "Our Plan For Rebuilding",
+   "to": "Our Plan for Rebuilding",
+   "why": "Title case"
+  },
+  {
+   "from": "Why it Mattered",
+   "to": "Why It Mattered",
+   "why": "Title case"
+  },
+  {
+   "from": "custom ux/ui roles",
+   "to": "custom UX/UI roles",
+   "why": "Capitals"
+  },
+  {
+   "from": "Approve, deny, or dispute invoices sent by suppliers.",
+   "to": "Approves, denies, or disputes invoices sent by suppliers.",
+   "why": "Matches the other two roles"
+  },
+  {
+   "from": "If a dispute is created, resolve the dispute by working with the supplier.",
+   "to": "If a dispute is created, resolves it by working with the supplier.",
+   "why": "Matches the other two roles"
+  },
+  {
+   "from": "to answer questions, unblock work, and spoke with developers",
+   "to": "to answer questions and unblock work, and I spoke with developers",
+   "why": "Grammar"
+  },
+  {
+   "from": "The plan was to start the redesign with these 3 to create feature parity then present to our client for feedback. After the client approved the design we would advance to redesign the rest of the application and new features.",
+   "to": "The plan was to start the redesign with these three to create feature parity, then present to our client for feedback.",
+   "why": "The last sentence was repeated in the paragraph right below"
+  },
+  {
+   "from": "After the client approved the design we would advance",
+   "to": "After the client approved the design, we would advance",
+   "why": "Punctuation"
+  },
+  {
+   "from": "Before I had joined the project our client had a two day onsite feedback session to review current state of the product. One outcome of this onsite was they wanted a new designer, and that is where I came in.",
+   "to": "Before I joined the project, our client had a two-day on-site feedback session to review the current state of the product. One outcome of this on-site was that they wanted a new designer, and that is where I came in.",
+   "why": "Grammar and punctuation"
+  },
+  {
+   "from": "to encourage insight into action",
+   "to": "to turn insight into action",
+   "why": "Garbled phrase"
+  },
+  {
+   "from": "highest priority tasks",
+   "to": "highest-priority tasks",
+   "why": "Hyphen"
+  },
+  {
+   "from": "Users could upload an invoice, where OCR automatically extracted key information from the document, then users could quickly review",
+   "to": "Users could upload an invoice, OCR automatically extracted key information from the document, and users could quickly review",
+   "why": "Grammar"
+  },
+  {
+   "from": "reupload",
+   "to": "re-upload",
+   "why": "Written the same way everywhere"
+  },
+  {
+   "from": "users’s experience",
+   "to": "users’ experience",
+   "why": "Grammar"
+  },
+  {
+   "from": "Blake - thank you",
+   "to": "Blake – thank you",
+   "why": "Dash"
+  },
+  {
+   "from": "Blossom - Landing Page",
+   "to": "Blossom – Landing Page",
+   "why": "Dash"
+  },
+  {
+   "from": "Director Product Delivery",
+   "to": "Director of Product",
+   "why": "Title corrected by Blake"
+  },
+  {
+   "from": "Senior Product Manager @ Vizient Inc.",
+   "to": "Director of Product @ Vizient Inc.",
+   "why": "Title corrected by Blake"
+  },
+  {
+   "from": "Call of duty",
+   "to": "Call of Duty",
+   "why": "Capitals"
+  },
+  {
+   "from": "11/25-Current",
+   "to": "11/25–Current",
+   "why": "Date ranges use an en dash"
+  },
+  {
+   "from": "2020-2021",
+   "to": "2020–2021",
+   "why": "Date ranges use an en dash"
+  },
+  {
+   "from": "2021-2022",
+   "to": "2021–2022",
+   "why": "Date ranges use an en dash"
+  },
+  {
+   "from": "2022 - Current",
+   "to": "2022–Current",
+   "why": "Date ranges use an en dash"
+  },
+  {
+   "from": "2025 - Current",
+   "to": "2025–Current",
+   "why": "Date ranges use an en dash"
+  },
+  {
+   "from": "8/25 - Current",
+   "to": "8/25–Current",
+   "why": "Date ranges use an en dash"
+  },
+  {
+   "from": "8/25-10/25",
+   "to": "8/25–10/25",
+   "why": "Date ranges use an en dash"
+  },
+  {
+   "from": "9/26 - 11/26",
+   "to": "9/26–11/26",
+   "why": "Date ranges use an en dash"
+  },
+  {
+   "from": "Tool Exploration:Learned",
+   "to": "Tool Exploration: Learned",
+   "why": "Missing space"
+  },
+  {
+   "from": "More Connected Workflow:Established",
+   "to": "More Connected Workflow: Established",
+   "why": "Missing space"
+  }
+ ],
+ "removed": {
+  "altrionconnect": [
+   {
+    "text": "Redesigning All Campus's Website to Drive Growth",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   },
+   {
+    "text": "All Campus needed a website overhaul as its university partner network grew. I replaced a dated site with a modern, credible experience built for a higher education audience.",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   },
+   {
+    "text": "We extended the design into a targeted email system to socialize new benefits. This unified approach transformed the browsing experience into a high-conversion gateway.",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   },
+   {
+    "text": "10/25",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   },
+   {
+    "text": "Web Design, Brand Design",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   }
+  ],
+  "american-first-finance": [
+   {
+    "text": "Redesigning All Campus's Website to Drive Growth",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   },
+   {
+    "text": "All Campus needed a website overhaul as its university partner network grew. I replaced a dated site with a modern, credible experience built for a higher education audience.",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   },
+   {
+    "text": "We extended the design into a targeted email system to socialize new benefits. This unified approach transformed the browsing experience into a high-conversion gateway.",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   },
+   {
+    "text": "10/25",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   },
+   {
+    "text": "Responsibilities",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   },
+   {
+    "text": "Web Design, Brand Design",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   }
+  ],
+  "healthy-mind-map-summary": [
+   {
+    "text": "Redesigning the Healthy Mind Map mobile app to support mental health journeys.",
+    "why": "Older wording that only the tablet layout had, inside an 8,000px empty column. Tablet now has the same introduction as the other sizes."
+   },
+   {
+    "text": "I helped transform Healthy Mind Map into a more intuitive mental health experience through clearer navigation, stronger hierarchy, and a cohesive visual system.",
+    "why": "Older wording that only the tablet layout had, inside an 8,000px empty column. Tablet now has the same introduction as the other sizes."
+   },
+   {
+    "picture": "cSmkPIgFT0Tr",
+    "why": "App icon that only the old tablet introduction had. Other sizes never showed it, and it is still on the home page."
+   },
+   {
+    "picture": "M7BtNn0aZkyi",
+    "why": "App icon that only the old tablet introduction had. Other sizes never showed it, and it is still on the home page."
+   }
+  ],
+  "index": [
+   {
+    "text": "Selected Product Design Work",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Mobile Design",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Interaction Design",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Legacy Redesign",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Partnering with Cooper Carlo's creative director to reimagine the Healthy Mind Map mobile app, introducing journey-based gamification and better supporting user's mental health journeys.",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "View Full Case Study",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Summary & Final UI",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "SaaS",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "I led a full course correction of Vendor Bridge, simplifying workflows, improving invoicing clarity, and bringing the experience up to the expectations of a large healthcare client.",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Complex Workflows",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Data Intensive",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Latest Project",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "I led the redesign of Altrion Connect, making it easier for teams to manage connected systems, monitor scheduled data transfers, and troubleshoot issues across hundreds of healthcare facilities.",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Beyond Product Design",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "While product design is my main focus, agency work and collaborations have expanded my experience across web and brand design.",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Web Design",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Brand Design",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Web Design, Brand Design",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Iridium Outcomes",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Blossom",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "American First Finance",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Pro Mentor",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Design Playground",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "A collection of experiments, interactions, and ideas I've built to explore new tools and creative approaches.",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "https://framer.link/isaacdsign",
+    "why": "Placeholder link in the FAQ, not visible content"
+   },
+   {
+    "text": "3",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Helped shape Iridium Outcomes' healthcare brand identity, creating a more polished and professional look.",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Explored a new brand identity for a national finance company, making financial services feel more welcoming.",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Designed a website & brand concept for a healthcare SaaS product focused on care coordination.",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Redesigned the AllCampus website to better communicate its value, increasing conversions and client satisfaction.",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   },
+   {
+    "text": "Redesigned a sports coaching homepage with clearer content and improved visuals, then built it using Cursor and Figma MCP.",
+    "why": "Part of the home page redesign Blake asked for: the old project cards became Selected Work, and Beyond Product Design was taken off the home page. The project pages remain."
+   }
+  ],
+  "iridium-outcomes": [
+   {
+    "text": "Redesigning All Campus's Website to Drive Growth",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   },
+   {
+    "text": "All Campus needed a website overhaul as its university partner network grew. I replaced a dated site with a modern, credible experience built for a higher education audience.",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   },
+   {
+    "text": "We extended the design into a targeted email system to socialize new benefits. This unified approach transformed the browsing experience into a high-conversion gateway.",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   },
+   {
+    "text": "10/25",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   },
+   {
+    "text": "Responsibilities",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   },
+   {
+    "text": "Web Design, Brand Design",
+    "why": "The tablet layout showed the All Campus introduction by mistake. It now has this project’s own."
+   }
+  ],
+  "test": [
+   {
+    "text": "Scroll through a sequence of projects. Add your own images, story, and destination in the component properties.",
+    "why": "Placeholder instructions from the Framer component."
+   }
+  ]
+ }
+}

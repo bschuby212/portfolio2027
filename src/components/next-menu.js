@@ -1,4 +1,5 @@
 import markup from './partials/next-menu.html?raw';
+import { menuKeys } from './menu-keys.js';
 
 const EDGE = 20, GAP = 16;
 
@@ -39,5 +40,5 @@ export function mount(link) {
 
   const toggle = (e) => { e.preventDefault(); if (panel) close(); else open(); };
   link.addEventListener('click', toggle);
-  link.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') toggle(e); });
+  link.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; toggle(e); if (panel) menuKeys(panel, link, close); });
 }

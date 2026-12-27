@@ -12,6 +12,7 @@ export function mount(album) {
     album.classList.toggle(REST, !play);
     album.classList.toggle(PLAYING, play);
     album.classList.remove('hover');
+    album.firstElementChild.setAttribute('aria-pressed', play);
     if (!play) { label.replaceChildren(); return; }
     const player = document.createElement('div');
     player.className = 'framer-308d0p-container';
@@ -20,5 +21,5 @@ export function mount(album) {
     label.replaceChildren(player);
   };
   album.addEventListener('click', toggle);
-  album.addEventListener('keydown', (e) => { if (e.key === 'Enter') toggle(); });
+  album.addEventListener('keydown', (e) => { if (e.target.tagName !== 'IFRAME' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); } });
 }

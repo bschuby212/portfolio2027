@@ -50,5 +50,9 @@ export function mount(card) {
     }
     busy = false;
   };
+  // A card that also links somewhere: the first tap shows the answer, the next one follows the link.
+  let touch = false;
+  card.addEventListener('pointerdown', (e) => { touch = e.pointerType === 'touch'; });
+  card.addEventListener('click', (e) => { if (touch && !inside) e.preventDefault(); });
   hover(card.parentElement, (over) => { inside = over; run(); });
 }

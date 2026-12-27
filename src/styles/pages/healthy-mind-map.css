@@ -259,3 +259,12 @@
 .framer-9h8dh .framer-lw35q8{-webkit-user-select:none;user-select:none;white-space:pre;z-index:1;flex:none;width:auto;height:auto;position:absolute;top:50%;right:-20px}
 .framer-9h8dh .framer-1osx7sa{-webkit-user-select:none;user-select:none;white-space:pre;z-index:1;flex:none;width:auto;height:auto;position:absolute;top:50%;left:-20px}
 .framer-9h8dh[data-border=true]:after,.framer-9h8dh [data-border=true]:after{content:"";border-width:var(--border-top-width,0) var(--border-right-width,0) var(--border-bottom-width,0) var(--border-left-width,0);border-color:var(--border-color,none);border-style:var(--border-style,none);box-sizing:border-box;border-radius:inherit;corner-shape:inherit;pointer-events:none;width:100%;height:100%;position:absolute;top:0;left:0}
+
+/* Corrections to the exported layout */
+@media (max-width: 809.98px) { .framer-XSr4F .framer-18osaqb { order: 18; } }   /* "Beyond Gamification" introduces Therapy Prep, as on the other sizes */
+@media (min-width: 810px) and (max-width: 1199.98px) { .framer-XSr4F .framer-1p2v5qy { height: auto; gap: 48px; padding: 120px 0 80px; } }
+.framer-XSr4F .framer-1f8mdpv, .framer-XSr4F .framer-1d2s2yd { max-width: 100%; }
+@media (max-width: 809.98px) {
+  .framer-XSr4F .framer-j1ngil { max-width: 100%; }
+  .framer-XSr4F .framer-ykhlmt { flex-wrap: wrap; row-gap: 24px; }
+}

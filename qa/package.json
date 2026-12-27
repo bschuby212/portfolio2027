@@ -1,0 +1,15 @@
+{
+  "name": "portfolio2027-qa",
+  "private": true,
+  "type": "module",
+  "description": "QA tooling only. Kept apart from the site so nothing here is installed or shipped with it.",
+  "scripts": {
+    "qa": "node scripts/run.mjs",
+    "test": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "lighthouse": "^13.0.0",
+    "playwright": "1.63.0"
+  }
+}

@@ -3,6 +3,7 @@
 @import './fonts.css';
 @import './base.css';
 @import './motion.css';
+@import './access.css';
 @import '../components/button.css';
 @import '../components/go.css';
 @import '../components/header.css';

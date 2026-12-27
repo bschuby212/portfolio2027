@@ -1,13 +1,13 @@
 /** Quote with three faces under it. Clicking a face shows that person's quote. */
 const PEOPLE = [
-  { name: 'Waseem H.', role: 'Director Product Delivery', tracking: '0.01em', slot: 'framer-1ngfowq',
-    quote: 'Blake - thank you for jumping in with such enthusiasm and making an immediate impact since joining the team. Your dedication to enhancing the UI and UX has not gone unnoticed. I truly appreciate your thoughtfulness and hard work you bring to improving our users’s experience, and I value your partnership every step of the way.',
+  { name: 'Waseem H.', role: 'Director of Product', tracking: '0.01em', slot: 'framer-1ngfowq',
+    quote: 'Blake - thank you for jumping in with such enthusiasm and making an immediate impact since joining the team. Your dedication to enhancing the UI and UX has not gone unnoticed. I truly appreciate your thoughtfulness and hard work you bring to improving our users’ experience, and I value your partnership every step of the way.',
     on: { variant: 'framer-v-1nm58ne', img: '/img/XjGOZwXo3Tdf29HMEKZLQzyhIqo.webp' }, off: { variant: 'framer-v-1lds2hm', img: '/img/XjGOZwXo3Tdf29HMEKZLQzyhIqo.webp' } },
   { name: 'Matt C', role: 'AVP Finance Delivery', tracking: '0.02em', slot: 'framer-6v3dg9',
-    quote: 'Thank you for being a UX design weapon on the Service Sync project. I want to recognize you for: Raising the bar on Service Sync design, providing high quality design iterations in a timely manner, being a true advocate of the customer by leading VoC sessions and incorporating their feedback into our solutions, leading client facing UX presentations, collaborating with the engineering team to address design feedback, and being a great design partner. Looking forward to our continued collaboration.',
+    quote: 'Thank you for being a UX design weapon on the Service Sync project. I want to recognize you for: Raising the bar on Service Sync design, providing high-quality design iterations in a timely manner, being a true advocate of the customer by leading VoC sessions and incorporating their feedback into our solutions, leading client-facing UX presentations, collaborating with the engineering team to address design feedback, and being a great design partner. Looking forward to our continued collaboration.',
     on: { variant: 'framer-v-i1dwrp', img: '/img/QfS0Z2D8aYu934EzHKVvOXdfh4.webp' }, off: { variant: 'framer-v-1atwz20', img: '/img/tCJ21q1Ur3AwvF7kQ1c0nn27iU.webp' } },
   { name: 'Joseph D.', role: 'Mayo Clinic', tracking: '-0.025em', slot: 'framer-1ngfowq',
-    quote: 'Now this feels like a product I would actually pay for. We are very excited with this direction',
+    quote: 'Now this feels like a product I would actually pay for. We are very excited with this direction.',
     on: { variant: 'framer-v-161ogvt', img: '/img/Oad3yjWfQ3tR44Rn8gtrMXIrgC8.webp' }, off: { variant: 'framer-v-md4pxw', img: '/img/Oad3yjWfQ3tR44Rn8gtrMXIrgC8.webp' } },
 ];
 /** The case study uses the large card, the summary the small one. */

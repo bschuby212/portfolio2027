@@ -35,7 +35,8 @@ function ease(x) {
 
 export async function depthScan(canvas, zone) {
   const gl = canvas.getContext('webgl', { antialias: true, preserveDrawingBuffer: true });
-  const [photo, depth] = await Promise.all([image(PHOTO), image(DEPTH)]);
+  const [photo, depth] = await Promise.all([image(PHOTO), image(DEPTH)]).catch(() => []);
+  if (!photo) return;                                 // the card still reads without its picture
   if (!gl) { canvas.replaceWith(Object.assign(photo, { alt: '', style: 'width:100%;height:100%;object-fit:cover;display:block' })); return; }
 
   const program = gl.createProgram();

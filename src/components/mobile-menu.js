@@ -1,14 +1,16 @@
 import markup from './partials/mobile-menu.html?raw';
+import { menuKeys } from './menu-keys.js';
 
 const EDGE = 24, GAP = 20;
 const REST = 'framer-v-nvlul7', OPEN = 'framer-v-uv0yvf';
 
-/** The "+" in the mobile header. Opens on hover or tap, closes when the pointer leaves or you tap elsewhere. */
+/** The "+" in the mobile header. Opens on hover, tap or Enter. Closes on a second tap (it is an X by then), when the pointer
+    leaves, or when you tap elsewhere. */
 export function mount(button) {
   const plus = button.querySelector('.framer-UuBcx');
   const [v, h] = plus.firstElementChild.children;
   const rest = [v.style.transform, h.style.transform];
-  let panel, timer = 0;
+  let panel, timer = 0, since = 0;
   button.setAttribute('aria-expanded', 'false');
 
   const state = (open) => {
@@ -36,6 +38,7 @@ export function mount(button) {
   const open = () => {
     stay();
     if (panel) return;
+    since = performance.now();
     const holder = document.createElement('div');
     holder.innerHTML = markup;
     panel = holder.firstElementChild;
@@ -53,5 +56,9 @@ export function mount(button) {
   };
   button.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') open(); });
   button.addEventListener('pointerleave', leave);
-  button.addEventListener('click', open);
+  button.addEventListener('click', (e) => {
+    if (panel && performance.now() - since > 350) return close();   // a mouse opens it on the way in, so its first click must not close it
+    open();
+    if (e.detail === 0) menuKeys(panel, button, close);              // pressed from the keyboard
+  });
 }
