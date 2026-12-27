@@ -4,6 +4,7 @@
 @import './base.css';
 @import './motion.css';
 @import '../components/button.css';
+@import '../components/go.css';
 @import '../components/header.css';
 @import '../components/mobile-menu.css';
 @import '../components/selected-work.css';
