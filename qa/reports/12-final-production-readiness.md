@@ -1,6 +1,6 @@
 # Production readiness
 
-**Ready to publish, once Blake approves it. No critical or serious defect is open. Embedded sites and real devices could not be tested here.**
+**Published on the Vercel address; ready for the domain. No critical or serious defect is open. Embedded sites and real devices could not be tested here.**
 
 ## Dashboard
 
@@ -63,7 +63,7 @@
 - The LinkedIn link: LinkedIn refuses automated visitors. Spotify links and players were confirmed after pass 3.
 - Real phones, Safari on a Mac, Edge, and a screen reader.
 - Live music with Spotify keys: needs keys that are not in this repository.
-- Behaviour on the live domain: nothing was deployed.
+- Behaviour on blakeschubert.com itself: the domain has not been switched.
 - Whether claims, dates and numbers are true: only Blake can say.
 
 
@@ -119,7 +119,7 @@ Average 8.3 out of 10. Judged as a hiring design lead would, not as the person w
 
 ## Before going live
 
-- Your approval: nothing has been deployed.
+- Published on the Vercel address on 27 December 2026, with Blake’s approval. The domain still points at Framer.
 - Set `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` on Vercel if the player should play your music.
 - Open the site on your own phone and click through the embedded prototypes.
-- Publish this version on Vercel first, then change the domain: `docs/GO-LIVE.md`. Neither has been done.
+- Change the domain: `docs/GO-LIVE.md`. Not done yet.
