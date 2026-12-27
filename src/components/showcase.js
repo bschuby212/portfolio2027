@@ -31,9 +31,10 @@ export function mount(win) {
       el.querySelectorAll('[data-copy]').forEach((c) => { eye.unobserve(c); seen.delete(c); c.remove(); });
       const set = [...el.children], w = el.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap);
       for (let n = Math.ceil(innerWidth / w); n > 0; n--) set.forEach((c) => {
-        const copy = c.cloneNode();
+        const copy = c.cloneNode(true);
         copy.dataset.copy = '';
         if (copy.matches('img')) copy.alt = '';
+        else if (copy.dataset.flow) copy.firstElementChild.alt = '';
         else { copy.muted = true; copy.removeAttribute('role'); copy.removeAttribute('aria-label'); copy.setAttribute('aria-hidden', 'true'); }
         el.append(copy);
       });
@@ -41,6 +42,7 @@ export function mount(win) {
     });
     put();
     wall.querySelectorAll('video').forEach((v) => eye.observe(v));
+    document.dispatchEvent(new Event('flow:watch'));             // new copies need their light drawn too
   };
   const tick = (now) => {
     if (!on) return;
@@ -56,8 +58,10 @@ export function mount(win) {
     on = e.isIntersecting;
     wall.classList.toggle('is-on', on);
     wall.querySelectorAll('video').forEach(play);
+    if (on && !was) document.dispatchEvent(new Event('flow:watch'));
     if (on && !was && !reducedMotion()) { last = performance.now(); requestAnimationFrame(tick); }
   }, { rootMargin: '20% 0px' }).observe(win);
   addEventListener('resize', lay);
   lay();
+  if (wall.querySelector('[data-flow]')) import('./flow.js');
 }
