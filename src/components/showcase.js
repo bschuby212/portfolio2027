@@ -83,7 +83,7 @@ export function mount(win) {
       return { el, w, dir: i % 2 ? 1 : -1, v: 0, x: rows[i] ? rows[i].x : [-gap, set[0].offsetWidth * 0.4, set[0].offsetWidth * 0.5][i % 3] };   // staggered, so the gaps never line up
     });
     const end = wall.lastElementChild;
-    tall = Math.max(0, end.offsetTop + end.offsetHeight + parseFloat(getComputedStyle(wall).rowGap) - wall.clientHeight);
+    tall = Math.max(0, end.offsetTop + end.offsetHeight + parseFloat(getComputedStyle(wall).paddingBottom) - wall.clientHeight);
     y = goal();
     lift();
     put();

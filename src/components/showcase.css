@@ -1,9 +1,10 @@
 /* 3-row grid of designs, from the Fable Creative site. The wall is fixed behind the page; .under is the window onto it. */
 .under { position: relative; z-index: 1; order: 3; flex: none; width: 100%; height: calc(128vh + 56px); height: calc(128svh + 56px); clip-path: inset(0); background: #0b0d12; }   /* 56px: the sheets above and below each cover 28 */
-.under-wall { --h: max(calc((100lvh - 3 * var(--g)) / 2 * .83), 19.6vw); --y: 0px; --g: clamp(10px, 1.5vw, 24px); position: fixed; inset: 0; box-sizing: border-box; height: 100vh; height: 100lvh; display: flex; flex-direction: column; justify-content: safe center; padding: var(--g) 0; gap: var(--g); background: #0b0d12; overflow: hidden; visibility: hidden; }
+.under-wall { --h: max(calc((100lvh - 3 * var(--g)) / 2 * .83), 19.6vw); --y: 0px; --g: clamp(10px, 1.5vw, 24px); --foot: clamp(56px, 6vw, 112px); position: fixed; inset: 0; box-sizing: border-box; height: 100vh; height: 100lvh; display: flex; flex-direction: column; justify-content: safe center; padding: var(--g) 0 var(--foot); gap: var(--g); background: #0b0d12; overflow: hidden; visibility: hidden; }
 /* on wide screens the three rows are taller than the screen, so there is room to glide from the first to the last; upright screens fit all three */
 @media (orientation: landscape) { .under { height: calc(150vh + 56px); height: calc(150svh + 56px); } }
-@media (orientation: portrait) { .under-wall { --h: calc((100lvh - 4 * var(--g)) / 3); } }
+@media (orientation: portrait) { .under-wall { --h: calc((100lvh - 3 * var(--g) - var(--foot)) / 3); } }
+/* --foot is the dark space under the last row */
 .under-wall.is-on { visibility: visible; }
 .under-row { display: flex; flex: none; gap: var(--g); width: max-content; height: var(--h); will-change: transform; }
 /* drag a row sideways, see showcase.js; up and down still scrolls the page */
