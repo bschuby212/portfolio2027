@@ -14,7 +14,7 @@
 
 .work h3 a { color: inherit; text-decoration: none; }
 .work p { margin: 12px 0 0; color: rgb(65, 68, 73); max-width: 360px; font-size: 16px; line-height: 24px; letter-spacing: .16px; text-wrap: balance; }
-.work .work-no { margin-top: 24px; font-size: 14px; line-height: 20px; }   /* 01 / Name */
+.work .work-name { margin-top: 24px; font-size: 14px; line-height: 20px; }
 .work-copy .go { margin-top: 28px; }
 .work-shots { display: flex; gap: 12px; height: var(--h); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; border-radius: 12px; }
 .work-shots::-webkit-scrollbar { display: none; }
