@@ -1,4 +1,4 @@
-.mobile-menu { position: absolute; z-index: 11; width: 189px; height: 156px; padding: 2px 0; box-sizing: border-box; overflow: hidden; background: #fff; border-radius: 12px; box-shadow: rgba(5, 5, 5, .5) 0 4px 12px 0, rgba(255, 255, 255, .05) 0 0 0 1px; transform-origin: 0 0; }
+.mobile-menu { position: absolute; z-index: 11; width: 189px; padding: 2px 0; box-sizing: border-box; overflow: hidden; background: #fff; border-radius: 12px; box-shadow: rgba(5, 5, 5, .5) 0 4px 12px 0, rgba(255, 255, 255, .05) 0 0 0 1px; transform-origin: 0 0; }
 .mobile-menu a { display: flex; align-items: center; gap: 10px; height: 38px; padding-left: 16px; color: rgb(33, 35, 36); font: 500 14px/1.2 Geist, sans-serif; text-decoration: none; }
 .mobile-menu svg { flex: none; }
 .mobile-menu svg[width="13"] { margin: 0 2px; }   /* same box as the widest icon, so the labels line up */

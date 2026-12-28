@@ -14,7 +14,7 @@
 | Component | Used for |
 | --- | --- |
 | `nav/` | Glass nav and music player (desktop) |
-| `mobile-menu`, `copy-email` | "+" menu and email pill (phone and tablet) |
+| `mobile-menu`, `copy-email` | "+" menu (Home, About, Work; no Playground) and email pill (phone and tablet) |
 | `button`, `next-menu`, `section-index` | Buttons, the Next menu, the black index pill |
 | `marquee`, `logo-row` | Moving image rows and client logos |
 | `toolkit` | Building My Toolkit, pinned while you scroll |

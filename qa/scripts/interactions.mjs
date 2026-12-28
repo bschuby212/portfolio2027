@@ -87,7 +87,7 @@ test('MUSIC-OPEN', 'Interactive components', 'index', 'Music pill', 'desktop', '
 for (const r of ['index', 'about', 'playground']) {
   test(`MENU-TAP-${r}`, 'Mobile usability', r, 'Phone menu', 'phone', 'Opens on tap, fits the screen, closes by tapping outside', async (page) => {
     const b = page.locator('[data-c="mobile-menu"]:visible'); await b.tap(); const m = page.locator('.mobile-menu'); await until(() => m.count(), 'It does not open'); await wait(300);
-    const box = await m.boundingBox(); ok(box.x >= 0 && box.x + box.width <= page.viewportSize().width, 'It runs off the screen'); ok(await m.locator('a').count() >= 4, 'Links are missing');
+    const box = await m.boundingBox(); ok(box.x >= 0 && box.x + box.width <= page.viewportSize().width, 'It runs off the screen'); ok(await m.locator('a').count() === 3, 'It should list Home, About and Work');
     for (const h of await m.locator('a').evaluateAll((l) => l.map((a) => a.getBoundingClientRect().height))) ok(h >= 24, `A row is only ${h}px high`);
     await page.touchscreen.tap(40, page.viewportSize().height - 40); await until(async () => !(await m.count()), 'Tapping outside does not close it');
   });
@@ -101,7 +101,7 @@ for (const r of ['index', 'about', 'playground']) {
   test(`MENU-LINKS-${r}`, 'Navigation', r, 'Phone menu', 'phone', 'Every menu link opens its page', async (page) => {
     const start = page.url(); await page.locator('[data-c="mobile-menu"]:visible').tap(); await wait(200);
     const all = await page.locator('.mobile-menu a').evaluateAll((l) => l.map((a) => a.getAttribute('href')));
-    for (const h of ['/', '/about', '/playground']) ok(all.includes(h), `No link to ${h}`);
+    for (const h of ['/', '/about']) ok(all.includes(h), `No link to ${h}`); ok(!all.includes('/playground'), 'Playground is still listed (left out on phones on purpose)');
     for (const h of all.filter((h) => !h.includes('#'))) { if (page.url() !== start) await page.goto(start); await wait(200); if (!(await page.locator('.mobile-menu').count())) await page.locator('[data-c="mobile-menu"]:visible').tap(); await wait(250); await page.locator(`.mobile-menu a[href="${h}"]`).tap(); await page.waitForURL(BASE + h, { timeout: 4000 }); await wait(150); }
   });
   test(`MENU-KEYS-${r}`, 'Accessibility', r, 'Phone menu', 'phone', 'Works by keyboard: Enter opens, Tab reaches the links, Escape closes and returns focus', async (page) => {
