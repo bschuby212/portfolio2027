@@ -6,6 +6,9 @@
 @media (orientation: portrait) { .under-wall { --h: calc((100lvh - 4 * var(--g)) / 3); } }
 .under-wall.is-on { visibility: visible; }
 .under-row { display: flex; flex: none; gap: var(--g); width: max-content; height: var(--h); will-change: transform; }
+/* drag a row sideways, see showcase.js; up and down still scrolls the page */
+.under { cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.under.is-dragging { cursor: grabbing; }
 .under-row > * { display: block; flex: none; height: 100%; width: auto; max-width: none; aspect-ratio: var(--r); object-fit: cover; object-position: top; background: center top / cover; border-radius: clamp(6px, .7vw, 12px); }
 /* a clear picture of the product over moving light, see flow.js; the still behind it shows where shaders cannot run */
 .under-live { position: relative; overflow: hidden; background: #22554a url("/img/showcase/flow-folds.webp") center / cover; }
@@ -13,8 +16,14 @@
 .under-live[data-flow="mesh"] { background: #1f55d8 url("/img/showcase/flow-mesh.webp") center / cover; }
 .under-live > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 
-/* Place in the page. Framer orders the sections differently at each width; the second grid always sits before the FAQ. */
-.under ~ .under { order: 5; }
+/* Place in the page. Framer orders the sections differently at each width; the second grid sits before the FAQ.
+   Phones have no toolkit between the two grids, so there the FAQ comes between them and Let's Talk slides over the second. */
+.under ~ .under { order: 9; }
+@media (max-width: 809.98px) {
+  .framer-kdm1az[data-layer] { --bottom: 28px; margin-bottom: -28px; order: 5 !important; }
+  .framer-nv2m0b[data-layer] { --top: 28px; margin-top: -28px; }
+  .framer-nv2m0b[data-layer] .framer-1fj3893 { border-radius: 28px 28px 0 0; }
+}
 @media (min-width: 810px) { .under ~ .under { order: 12; } }
 @media (min-width: 1200px) { .under ~ .under { order: 11; } }
 @media (min-width: 1440px) {

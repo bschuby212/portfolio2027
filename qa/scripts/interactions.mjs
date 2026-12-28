@@ -171,8 +171,27 @@ test('TOOLKIT-CLICK', 'Interactive components', 'index', 'Toolkit wheel', 'deskt
   const card = s.locator('[role="region"] a').first(), href = await card.getAttribute('href'); await wait(500); await card.click(); await wait(800); const pages = page.context().pages(); ok(pages.some((p) => p.url().endsWith(href)), `The card does not open ${href}`);
 });
 test('TOOLKIT-KEYS', 'Accessibility', 'index', 'Toolkit wheel', 'desktop', 'Arrow keys turn the wheel', async (page) => { const s = page.locator('[data-c="toolkit"]'); await s.locator('nav button').first().click(); await wait(900); await s.locator('[role="region"] a').first().focus(); await page.keyboard.press('ArrowDown'); await until(async () => await s.locator('nav button').nth(1).getAttribute('aria-pressed') === 'true', 'Nothing turns', 3000); });
-for (const v of ['tablet', 'phone']) test(`TOOLKIT-GRID-${v}`, 'Responsive design', 'index', 'Toolkit grid', v, 'Below 1200px every tool is a plain card that opens its page', async (page) => {
+for (const v of ['tablet']) test(`TOOLKIT-GRID-${v}`, 'Responsive design', 'index', 'Toolkit grid', v, 'Below 1200px every tool is a plain card that opens its page', async (page) => {
   const want = ['/inspo', '/glyph', '/invoicegenerator', '/commands', '/uirate']; const all = await page.locator('a:visible').evaluateAll((l) => l.map((a) => a.getAttribute('href').replace('/glyph', '/glyph'))); for (const h of want) ok(all.includes(h), `No card opens ${h}`); ok(all.some((h) => h.startsWith('/saturday-design-system')), 'No card opens the design system'); const c = page.locator('a[href="/inspo"]:visible').first(); await show(c); await c.click(); await wait(900); ok(page.context().pages().some((p) => p.url().endsWith('/inspo')), 'The card does not open');
+});
+test('TOOLKIT-PHONE', 'Responsive design', 'index', 'Toolkit', 'phone', 'Phones do not show the toolkit; a section sits between the two design grids', async (page) => {
+  ok(!await page.evaluate(() => [...document.querySelectorAll('h2')].some((h) => h.checkVisibility() && /toolkit/i.test(h.innerText))), 'The toolkit still shows');
+  const gap = await page.evaluate(() => { const [a, b] = [...document.querySelectorAll('.under')].map((e) => e.getBoundingClientRect()); return b.top - a.bottom; }); ok(gap > 300, `Only ${Math.round(gap)}px between the grids`);
+});
+for (const v of ['desktop', 'phone']) test(`SHOWCASE-DRAG-${v}`, 'Interactive components', 'index', 'Design grid', v, 'Dragging moves the row under the pointer and no other; up and down still scrolls', async (page) => {
+  const cdp = await page.context().newCDPSession(page), touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  const swipe = async (x, y, dx, dy) => { if (v === 'desktop') { await page.mouse.move(x, y); await page.mouse.down(); } else await touch('touchStart', x, y); for (let i = 1; i <= 12; i++) { const at = [x + dx * i / 12, y + dy * i / 12]; await (v === 'desktop' ? page.mouse.move(...at) : touch('touchMove', ...at)); await wait(16); } await wait(120); };
+  const end = () => (v === 'desktop' ? page.mouse.up() : touch('touchEnd'));
+  const xs = (g) => g.evaluate((e) => [...e.querySelectorAll('.under-row')].map((r) => new DOMMatrix(getComputedStyle(r).transform).e));
+  for (const g of await page.locator('[data-c="showcase"]').all()) {
+    await g.evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY + 100, behavior: 'instant' })); await wait(700); const w = page.viewportSize().width, y = Math.round(page.viewportSize().height / 2);
+    const k = await g.evaluate((e, [x, y]) => [...e.querySelectorAll('.under-row')].findIndex((r) => r.contains(document.elementFromPoint(x, y))), [Math.round(w * 0.3), y]); ok(k >= 0, 'No row under the pointer');
+    const a = await xs(g), top = await page.evaluate(() => scrollY), far = Math.round(w * 0.35); await swipe(Math.round(w * 0.3), y, far, 0); const b = await xs(g); await end();
+    const wrap = await g.evaluate((e, k) => { const r = e.querySelectorAll('.under-row')[k], c = r.querySelector('[data-copy]'); return c.offsetLeft - r.firstElementChild.offsetLeft; }, k); const moved = ((b[k] - a[k]) % wrap + wrap) % wrap; ok(Math.abs(moved - far) < 30, `Dragged ${far}px, the row moved ${Math.round(moved)}px`);
+    b.forEach((x, i) => i !== k && ok(Math.min(Math.abs(x - a[i]), wrap) < 60 || Math.abs(x - a[i]) > 900, `Row ${i + 1} moved too`)); ok(await page.evaluate(() => scrollY) === top, 'The page scrolled');
+    const c = await xs(g); await wait(600); ok(c[k] !== (await xs(g))[k], 'The row stands still after letting go');
+    if (v === 'phone') { await swipe(Math.round(w / 2), y, 0, -200); await end(); await wait(400); ok(await page.evaluate(() => scrollY) > top + 100, 'Swiping up no longer scrolls the page'); }
+  }
 });
 for (const v of ['desktop', 'phone']) test(`SHOWCASE-${v}`, 'Animation', 'index', 'Design grid', v, 'Rows drift, clips play only while on screen', async (page) => {
   for (const g of await page.locator('[data-c="showcase"]').all()) {
