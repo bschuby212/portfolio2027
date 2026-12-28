@@ -1,18 +1,17 @@
 # Moving blakeschubert.com here
 
-Prep is done: the domain is attached to the Vercel project, but DNS still points at Framer (checked 27 December 2026; the values below are the ones Vercel asks for).
+**Switched on 28 December 2026 (UTC).** blakeschubert.com and `www` point at Vercel, and both HTTPS certificates are issued and renew by themselves. `www` redirects to the bare domain.
 
-The reviewed version is published on Vercel (27 December 2026), so the DNS change is the only step left.
+For about an hour after the switch some networks still remember the old address. A page can then load from Vercel while a few of its files are asked of Framer and come back 404. It clears when the old records expire (1 hour).
 
-## Switch (in Wix, Domains, DNS records)
+## Records (in Wix, Domains, DNS records)
 
-1. Note the current values first, including `www`. They are the way back.
-2. Change the two `A` records for `blakeschubert.com` from `31.43.161.6` and `31.43.160.6` to `216.198.79.1` and `64.29.17.1`.
-3. Change the `CNAME` for `www` to `f9737ba75c1ee63d.vercel-dns-017.com`.
-4. Leave everything else alone, above all `MX` and `TXT` (email).
-5. Keep the Framer site published for a few days while DNS updates everywhere.
+| Record | Now | Before (Framer) |
+|---|---|---|
+| `A` blakeschubert.com | `216.198.79.1`, `64.29.17.1` | `31.43.161.6`, `31.43.160.6` |
+| `CNAME` www | `f9737ba75c1ee63d.vercel-dns-017.com` | `sites.framer.app` |
 
-Vercel issues the HTTPS certificate once DNS points here. `www` redirects to the bare domain.
+`NS`, `SOA` and DNSSEC were left alone. The domain has no `MX` or `TXT` records. Keep the Framer site published for a few days.
 
 **To undo:** put the old values back.
 
