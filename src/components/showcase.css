@@ -5,6 +5,7 @@
 @media (orientation: landscape) { .under { height: calc(150vh + 56px); height: calc(150svh + 56px); } }
 @media (orientation: portrait) { .under-wall { --h: calc((100lvh - 3 * var(--g) - var(--foot)) / 3); } }
 /* --foot is the dark space under the last row */
+@media (orientation: landscape) and (min-width: 1024px) { .under-wall { --foot: clamp(120px, 7vw, 160px); } }
 .under-wall.is-on { visibility: visible; }
 .under-row { display: flex; flex: none; gap: var(--g); width: max-content; height: var(--h); will-change: transform; }
 /* drag a row sideways, see showcase.js; up and down still scrolls the page */
